@@ -1,0 +1,35 @@
+name: FALCON MCX history health
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check protected historical endpoint
+        env:
+          REFRESH_SECRET: ${{ secrets.REFRESH_SECRET }}
+          FALCON_BYPASS_SECRET: ${{ secrets.FALCON_BYPASS_SECRET }}
+        run: |
+          python - <<'PY'
+          import os, urllib.request, urllib.error, json
+          assert os.environ['REFRESH_SECRET'], 'Missing refresh secret'
+          assert os.environ['FALCON_BYPASS_SECRET'], 'Missing bypass secret'
+          url='https://ngmcx-7182-git-scorpio-ng-20-prateekj17.vercel.app/api/vault/mcx-history'
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['REFRESH_SECRET'],'x-vercel-protection-bypass':os.environ['FALCON_BYPASS_SECRET'],'Accept':'application/json'})
+          try:
+              with urllib.request.build_opener(NoRedirect()).open(req,timeout=60) as res:
+                  result=json.load(res)
+                  print('HTTP',res.status)
+                  print(json.dumps(result))
+                  assert result['status']=='OK'
+          except urllib.error.HTTPError as e:
+              print('HTTP',e.code)
+              print('Content-Type:',e.headers.get('Content-Type'))
+              print('Server:',e.headers.get('Server'))
+              raise SystemExit(1)
+          PY
