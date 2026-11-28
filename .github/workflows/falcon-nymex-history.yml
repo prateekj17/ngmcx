@@ -16,7 +16,7 @@ jobs:
         run: |
           python - <<'PY'
           import urllib.request, json, hashlib, os, datetime, collections, xlrd, math
-          url='https://www.eia.gov/dnav/ng/hist_xls/NG_PRI_FUT_S1_D.xls'
+          url='https://www.eia.gov/dnav/ng/xls/NG_PRI_FUT_S1_D.xls'
           with urllib.request.urlopen(url,timeout=60) as r:
               raw=r.read(10000001)
           assert len(raw)<=10000000
