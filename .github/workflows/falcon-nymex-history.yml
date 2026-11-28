@@ -1,0 +1,62 @@
+name: FALCON NYMEX historical import
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      REFRESH_SECRET: ${{ secrets.REFRESH_SECRET }}
+      FALCON_BYPASS_SECRET: ${{ secrets.FALCON_BYPASS_SECRET }}
+    steps:
+      - run: pip install xlrd==2.0.1
+      - name: Fetch official EIA workbook and import
+        run: |
+          python - <<'PY'
+          import urllib.request, json, hashlib, os, datetime, collections, xlrd, math
+          url='https://www.eia.gov/dnav/ng/hist_xls/NG_PRI_FUT_S1_D.xls'
+          with urllib.request.urlopen(url,timeout=60) as r:
+              raw=r.read(10000001)
+          assert len(raw)<=10000000
+          book=xlrd.open_workbook(file_contents=raw)
+          rows=[]
+          codes={'RNGWHHD','RNGC1','RNGC2','RNGC3','RNGC4'}
+          for sheet in book.sheets():
+              for i in range(min(10,sheet.nrows)):
+                  cols={j:str(sheet.cell_value(i,j)).strip() for j in range(sheet.ncols) if str(sheet.cell_value(i,j)).strip() in codes}
+                  if not cols: continue
+                  for k in range(i+1,sheet.nrows):
+                      if sheet.cell_type(k,0)!=xlrd.XL_CELL_DATE: continue
+                      day=xlrd.xldate_as_datetime(sheet.cell_value(k,0),book.datemode).date().isoformat()
+                      for j,code in cols.items():
+                          v=sheet.cell_value(k,j)
+                          if v in ('','NA','--','-'): continue
+                          assert isinstance(v,(float,int)) and math.isfinite(v) and v>0,(code,day,v)
+                          rows.append(dict(series=code,day=day,price=v))
+                  break
+          counts=collections.Counter(r['series'] for r in rows)
+          print('Source counts:',dict(counts),flush=True)
+          assert set(counts)==codes and min(counts.values())>5000
+          assert len({(r['series'],r['day']) for r in rows})==len(rows)
+          endpoint='https://ngmcx-7182-git-scorpio-ng-20-prateekj17.vercel.app/api/vault/nymex-history'
+          headers={'Authorization':'Bearer '+os.environ['REFRESH_SECRET'],'x-vercel-protection-bypass':os.environ['FALCON_BYPASS_SECRET'],'Content-Type':'application/json'}
+          def call(body=None):
+              req=urllib.request.Request(endpoint,data=None if body is None else json.dumps(body).encode(),headers=headers)
+              with urllib.request.urlopen(req,timeout=60) as res: result=json.load(res)
+              assert result['ok'],result
+              return result
+          print('Before:',call(),flush=True)
+          digest=hashlib.sha256(raw).hexdigest()
+          for i in range(0,len(rows),1000):
+              batch=rows[i:i+1000]
+              result=call(dict(source_sha256=digest,rows=batch))
+              assert result['received']==len(batch)
+              print(i,result,flush=True)
+          final=call()
+          print('After:',final,flush=True)
+          actual={r['series']:r['days'] for r in final['rows']}
+          assert all(actual.get(k,0)>=v for k,v in counts.items())
+          print('Coverage check passed; source hash:',digest)
+          PY
