@@ -1,0 +1,80 @@
+name: FALCON MCX historical import
+on:
+  workflow_dispatch:
+    inputs:
+      csv_path:
+        description: Audited CSV path in private repository
+        required: true
+        default: data/falcon_mcx_audited.csv
+      dry_run:
+        description: Validate CSV without database writes
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: falcon-mcx-history
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and import
+        env:
+          CSV_PATH: ${{ inputs.csv_path }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          REFRESH_SECRET: ${{ secrets.REFRESH_SECRET }}
+          FALCON_BYPASS_SECRET: ${{ secrets.FALCON_BYPASS_SECRET }}
+        run: |
+          python - <<'PY'
+          import csv, json, os, math, hashlib, datetime, re, collections, urllib.request, pathlib
+          path=pathlib.Path(os.environ['CSV_PATH']).resolve()
+          assert path.is_relative_to(pathlib.Path.cwd()) and path.is_file(), 'CSV missing'
+          raw=path.read_bytes()
+          print('CSV SHA256:',hashlib.sha256(raw).hexdigest())
+          rows=[]; keys=set(); counts=collections.Counter(); contracts=collections.defaultdict(set)
+          with path.open(encoding='utf-8-sig',newline='') as f:
+              for r in csv.DictReader(f):
+                  assert r['Symbol'] in ('NATURALGAS','NATGASMINI') and r['Instrument Name']=='FUTCOM'
+                  day=datetime.date.fromisoformat(r['day']); expiry=datetime.date.fromisoformat(r['expiry'])
+                  assert day<=expiry and day<=datetime.date.today()
+                  assert re.fullmatch('[a-f0-9]{64}',r['sha256'])
+                  key=(r['Symbol'],r['expiry'],r['day'])
+                  assert key not in keys, 'Duplicate key'
+                  keys.add(key)
+                  for k in ('Open','High','Low','Close','Previous Close','Volume(Lots)','Open Interest(Lots)'):
+                      v=r[k].strip()
+                      r[k]=float(v) if v else None
+                      assert r[k] is None or (math.isfinite(r[k]) and r[k]>=0)
+                  assert r['Close'] is not None
+                  for k in ('Volume(Lots)','Open Interest(Lots)'):
+                      assert r[k] is not None and r[k].is_integer()
+                      r[k]=int(r[k])
+                  counts[r['Symbol']]+=1; contracts[r['Symbol']].add(r['expiry'])
+                  rows.append(r)
+          assert counts=={'NATURALGAS':6036,'NATGASMINI':5021}, counts
+          assert {k:len(v) for k,v in contracts.items()}=={'NATURALGAS':65,'NATGASMINI':50}
+          print('Validated:',dict(counts))
+          if os.environ['DRY_RUN']=='true':
+              print('DRY RUN: no database writes'); exit(0)
+          assert os.environ['REFRESH_SECRET'] and os.environ['FALCON_BYPASS_SECRET']
+          url='https://ngmcx-7182-git-scorpio-ng-20-prateekj17.vercel.app/api/vault/mcx-history'
+          headers={'Authorization':'Bearer '+os.environ['REFRESH_SECRET'],'x-vercel-protection-bypass':os.environ['FALCON_BYPASS_SECRET'],'Content-Type':'application/json'}
+          def request(data=None):
+              with urllib.request.urlopen(urllib.request.Request(url,data=data,headers=headers),timeout=90) as res:
+                  return json.load(res)
+          print('Before:',request())
+          for i in range(0,len(rows),500):
+              batch=rows[i:i+500]
+              result=request(json.dumps({'rows':batch},allow_nan=False).encode())
+              assert result['status']=='OK' and result['matched']==len(batch), result
+              print('Batch',i//500+1,result)
+          after=request()
+          print('After:',after)
+          assert after['status']=='OK'
+          assert {r['symbol']:r['records'] for r in after['rows']}==dict(counts)
+          assert {r['symbol']:r['contracts'] for r in after['rows']}=={k:len(v) for k,v in contracts.items()}
+          print('All source records matched database values.')
+          PY
