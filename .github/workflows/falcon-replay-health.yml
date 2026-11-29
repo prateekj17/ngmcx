@@ -1,0 +1,71 @@
+name: FALCON Replay health
+on:
+  workflow_dispatch:
+    inputs:
+      expiry:
+        description: "Known MCX contract expiry (YYYY-MM-DD)"
+        required: true
+        type: string
+      as_of:
+        description: "Historical session cutoff (YYYY-MM-DD)"
+        required: true
+        type: string
+      symbol:
+        description: "Contract symbol"
+        type: choice
+        options:
+          - NATURALGAS
+          - NATGASMINI
+        default: NATURALGAS
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Validate protected replay endpoint
+        env:
+          REFRESH_SECRET: ${{ secrets.REFRESH_SECRET }}
+          FALCON_BYPASS_SECRET: ${{ secrets.FALCON_BYPASS_SECRET }}
+          EXPIRY: ${{ inputs.expiry }}
+          AS_OF: ${{ inputs.as_of }}
+          SYMBOL: ${{ inputs.symbol }}
+        run: |
+          python - <<'PY'
+          import os, json, urllib.request, urllib.parse, urllib.error, datetime
+          for k in ('REFRESH_SECRET','FALCON_BYPASS_SECRET'):
+              assert os.environ[k], 'Missing '+k
+          expiry, cutoff, symbol = (os.environ[k] for k in ('EXPIRY','AS_OF','SYMBOL'))
+          assert datetime.date.fromisoformat(cutoff) <= datetime.date.fromisoformat(expiry)
+          base='https://ngmcx-7182-git-scorpio-ng-20-prateekj17.vercel.app/api/research/replay'
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          headers={'x-vercel-protection-bypass':os.environ['FALCON_BYPASS_SECRET'],'Accept':'application/json'}
+          url=base+'?'+urllib.parse.urlencode(dict(symbol=symbol,expiry=expiry,as_of=cutoff))
+          def request(url, authenticated, expected):
+              h=dict(headers)
+              if authenticated: h['Authorization']='Bearer '+os.environ['REFRESH_SECRET']
+              try:
+                  with opener.open(urllib.request.Request(url,headers=h),timeout=60) as r:
+                      assert r.status==expected
+                      return json.load(r)
+              except urllib.error.HTTPError as e:
+                  assert e.code==expected, 'Unexpected HTTP '+str(e.code)
+                  return json.load(e)
+          assert request(url,False,401)['status']=='UNAUTHORIZED'
+          assert request(base,True,400)['status']=='INVALID_PARAMETERS'
+          data=request(url,True,200)
+          assert data['status']=='OK', 'No records: verify selected contract and cutoff'
+          assert data['research_only'] is True and data['decision']=='NO_TRADE'
+          rows=data['rows']
+          assert 0<len(rows)<=250
+          days=[r['day'] for r in rows]
+          assert days==sorted(set(days))
+          for r in rows:
+              assert r['symbol']==symbol and r['expiry']==expiry and r['day']<=cutoff
+              assert all(k in r for k in ('open','high','low','close','volume','oi','execution_flag'))
+          print('PASS: authentication, validation, nonempty records, contract identity, unique chronological dates, cutoff, research-only gate')
+          print('Record count:',len(rows))
+          PY
