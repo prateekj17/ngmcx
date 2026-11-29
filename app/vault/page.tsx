@@ -33,15 +33,15 @@ export default function Vault(){
  <p style={{color:s.status==="OK"&&s.rows.some(r=>Number(r.records)>0)?"#86efac":"#fbbf24"}}>{s.status==="OK"?(s.rows.some(r=>Number(r.records)>0)?"QUERY OK":s.name==="NOAA documented gaps"?"NO DOCUMENTED GAPS":"NO RECORDS"):"QUERY UNAVAILABLE"}</p>
  {s.rows.map((r,i)=><div key={i} style={{borderTop:"1px solid #334155",padding:"12px 0"}}>
  <div style={{display:"flex",justifyContent:"space-between",gap:12}}><strong>{r.series||"Records"}</strong><strong>{Number(r.records).toLocaleString("en-IN")}</strong></div>
- {r.earliest&&<p>From: {r.earliest}</p>}{r.latest&&<p>{s.name==="NOAA weather captures"?"Latest forecast target":"Latest observation"}: {r.latest}</p>}
+ {r.earliest&&<p>From: {r.earliest}</p>}{r.latest&&<p>{(s.name==="NOAA weather captures"||s.name==="NOAA history")?"Latest forecast target":"Latest observation"}: {r.latest}</p>}
  {r.unique_periods!==undefined&&<p>Unique periods: {r.unique_periods}</p>}
- {r.publication_times!==undefined&&<p>Recorded publication times: {r.publication_times}</p>}
+ {r.publication_times!==undefined&&<p>{s.name==="NOAA history"?"Recorded availability times":"Recorded publication times"}: {r.publication_times}</p>}
  {s.name in thresholds&&<><p>Last capture: {ist(r.last_capture)}</p><p style={{color:freshness(r.last_capture,data?.checked_at||"",thresholds[s.name]).color}}>{freshness(r.last_capture,data?.checked_at||"",thresholds[s.name]).label}</p></>}
  </div>)}</section>;}
  return <main style={{maxWidth:1250,margin:"auto",padding:24,color:"#e2e8f0",background:"#0b1220",minHeight:"100vh"}}>
  <a href="/" style={{color:"#93c5fd"}}>← Dashboard</a>
  <p style={{color:"#94a3b8",letterSpacing:3,marginTop:24}}>FALCON / SENTINEL</p>
- <h1 style={{fontSize:32,fontWeight:800}}>DATA VAULT 2.1</h1>
+ <h1 style={{fontSize:32,fontWeight:800}}>DATA VAULT 2.2</h1>
  <p>Database inventory and collection health · Refresh every 60 seconds</p>
  <p>Last successful dashboard response: {data?ist(data.checked_at):"Waiting"}</p>
  {error&&<p role="alert" style={{color:"#fbbf24"}}>Refresh failed. Any displayed results are from the previous successful response.</p>}
@@ -57,6 +57,6 @@ export default function Vault(){
  <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",alignItems:"start",gap:12,marginTop:12}}>{captures.map(section)}</div>
  <h2 style={{fontSize:24,margin:"20px 0"}}>Research limitations</h2>
  {sources.filter(s=>s.name==="NOAA documented gaps").map(section)}
- <div style={{...panel,marginTop:12}}><p>Individual NYMEX expiry history after April 2024 remains incomplete. Continuous futures are not a substitute for the futures curve.</p><p>Historical publication times, rollover methodology, market-calendar completeness and automated MCX/NYMEX collection require verification.</p><p>No validated trading edge. No live trade authorization.</p></div>
+ <div style={{...panel,marginTop:12}}><p>NOAA historical forecast dates describe targets, not verified publication times. Documented gaps are not a complete calendar audit.</p><p>Individual NYMEX expiry history after April 2024 remains incomplete. Continuous futures are not a substitute for the futures curve.</p><p>Historical publication times, rollover methodology, market-calendar completeness and automated MCX/NYMEX collection require verification.</p><p>No validated trading edge. No live trade authorization.</p></div>
  </main>;
 }
