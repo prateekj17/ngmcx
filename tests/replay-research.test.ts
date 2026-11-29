@@ -1,0 +1,15 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {qualifyReplay,type ReplayRow} from "../lib/replay-research";
+const symbol="NATURALGAS",expiry="2025-04-25",cutoff="2025-04-20";
+const rows:ReplayRow[]=Array.from({length:60},(_,i)=>({day:new Date(Date.UTC(2025,0,1+i)).toISOString().slice(0,10),symbol,expiry,open:300,high:310,low:290,close:305,volume:100,oi:200,execution_flag:"UNVERIFIED_EXECUTION"}));
+const run=(r:ReplayRow[])=>qualifyReplay(r,symbol,expiry,cutoff);
+test("clean synthetic series qualifies for prototype only",()=>{const r=run(rows);assert.equal(r.eligibleForPrototype,true);assert.equal(r.researchOnly,true);assert.equal(r.candles.length,60);});
+test("mixed contract rejected",()=>assert.throws(()=>run([{...rows[0],expiry:"2025-05-25"}])));
+test("future session rejected",()=>assert.throws(()=>run([{...rows[0],day:"2025-04-21"}])));
+test("duplicate rejected",()=>assert.throws(()=>run([rows[0],rows[0]])));
+test("unordered sessions rejected",()=>assert.throws(()=>run([rows[1],rows[0]])));
+test("zero volume blocks prototype",()=>{const r=run([{...rows[0],volume:0},...rows.slice(1)]);assert.equal(r.eligibleForPrototype,false);assert.equal(r.rejected.length,1);});
+test("invalid OHLC excluded",()=>assert.equal(run([{...rows[0],close:400}]).rejected[0].reason,"INVALID_OHLC"));
+test("source flag respected",()=>assert.equal(run([{...rows[0],execution_flag:"NO_VOLUME"}]).rejected.length,1));
+test("short history not eligible",()=>assert.equal(run(rows.slice(0,59)).eligibleForPrototype,false));
