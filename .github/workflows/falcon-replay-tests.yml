@@ -1,0 +1,27 @@
+name: FALCON Replay tests
+on:
+  push:
+    branches: [scorpio-ng-2.0]
+    paths:
+      - 'lib/replay-research.ts'
+      - 'tests/replay-research.test.ts'
+      - '.github/workflows/falcon-replay-tests.yml'
+  pull_request:
+    paths:
+      - 'lib/replay-research.ts'
+      - 'tests/replay-research.test.ts'
+      - '.github/workflows/falcon-replay-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false tsx@4.19.3
+      - run: npx --no-install tsx --test tests/replay-research.test.ts
