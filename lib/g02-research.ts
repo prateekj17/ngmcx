@@ -1,10 +1,24 @@
 export type ResearchBar={day:string;expiry:string;symbol:string;record:Record<string,unknown>};
 export type DailyReference={day:string;value:number};
 
+export type ExecutionException = {
+ group:string;
+ symbol:string;
+ expiry:string;
+ signalDay:string;
+ plannedEntryDay:string|null;
+ expectedDay:string|null;
+ nextContractBarDay:string|null;
+ lastUsableDay:string|null;
+ reason:"DATASET_END"|"EXPIRY_BOUNDARY"|"MISSING_CONTRACT_BAR"|"INVALID_CONTRACT_BAR"|"INVALID_RISK";
+ stage:"ENTRY"|"EXIT";
+};
+
 export function runG02(
  rows:readonly ResearchBar[], us:DailyReference[], fx:DailyReference[],
  mode:"FULL"|"TECHNICAL_ONLY"="FULL",
  cohort:"LEGACY"|"CALENDAR_YEAR"="LEGACY",
+ exceptions?:ExecutionException[],
 ) {
  const lag=(a:DailyReference[],day:string)=>{const b=a.filter(r=>r.day<day).slice(-2);return b.length===2&&(Date.parse(day)-Date.parse(b[1].day))/86400000<=4&&(Date.parse(b[1].day)-Date.parse(b[0].day))/86400000<=4?b:null;};
  const coverage={usable:0,missing:0};
@@ -70,17 +84,24 @@ export function runG02(
  const period=periodOf(expected??c.day);
  const key=name+"|"+horizon+"|"+period;
  const b=books[key]??(books[key]={trades:0,wins:0,losses:0,net:0,peak:0,drawdown:0,stressNet:0,stressPeak:0,stressDrawdown:0,lastDay:"",overlapSkipped:0,unresolved:0,grossGain:0,grossLoss:0,sumNetSquared:0,topNet:-Infinity});
+ function recordException(stage:ExecutionException["stage"], day:string|undefined, bar:Bar|undefined, lastUsableDay:string|null, invalidRisk=false) {
+  if(!exceptions)return;
+  const reason=invalidRisk?"INVALID_RISK":!day?"DATASET_END":day>=c.expiry?"EXPIRY_BOUNDARY"
+   :bar?.day!==day?"MISSING_CONTRACT_BAR":"INVALID_CONTRACT_BAR";
+  exceptions.push({group:key,symbol:c.symbol,expiry:c.expiry,signalDay:c.day,
+   plannedEntryDay:expected??null,expectedDay:day??null,nextContractBarDay:bar?.day??null,lastUsableDay,stage,reason});
+ }
  const blocked=last.get(name+"|"+horizon)??"";
- if(!expected){b.unresolved++;continue;}
+ if(!expected){b.unresolved++;recordException("ENTRY",undefined,g[i+1],null);continue;}
  if(expected<=blocked){b.overlapSkipped++;continue;}
  const n=g[i+1];
- if(!n||n.day!==expected||!valid(n)){b.unresolved++;integrity.missingEntry++;continue;}
+ if(!n||n.day!==expected||!valid(n)){b.unresolved++;integrity.missingEntry++;recordException("ENTRY",expected,n,null);continue;}
  const entry=Number(n.record.Open),stop=entry-dir*1.5*avgRange,target=entry+dir*3*avgRange;
- if(avgRange<=0||Math.min(stop,target)<=0){b.unresolved++;integrity.invalidRisk++;continue;}
+ if(avgRange<=0||Math.min(stop,target)<=0){b.unresolved++;integrity.invalidRisk++;recordException("ENTRY",expected,n,null,true);continue;}
  let exit=entry,end=expected,complete=false,previous=c.day;
  for(let j=1;j<=horizon;j++){
  const bar=g[i+j],day=nextSession.get(previous);
- if(!day||!bar||bar.day!==day||!valid(bar)){if(day&&day>=c.expiry)integrity.expiryExit++;else integrity.missingExit++;break;}
+ if(!day||!bar||bar.day!==day||!valid(bar)){if(day&&day>=c.expiry)integrity.expiryExit++;else integrity.missingExit++;recordException("EXIT",day,bar,previous);break;}
  end=day;previous=day;
  const o=Number(bar.record.Open),h=Number(bar.record.High),l=Number(bar.record.Low);
  if(dir*(o-stop)<=0){exit=o;complete=true;break;}
