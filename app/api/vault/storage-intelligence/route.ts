@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { fetchEiaReport } from "@/lib/eia-storage-report";
 import { neon } from "@neondatabase/serverless";
 export const dynamic = "force-dynamic";
 const DAY = 86400000;
@@ -35,10 +36,16 @@ export async function GET() {
         comparisonWeeks:prior};
     }
     const latest=compare(rows[0]);
+    const published=await fetchEiaReport().catch(()=>null);
+    const official=published?.report ?? null;
+    const reconciliation=official?.period===latest.period ? {
+      inventoryDeltaBcf: latest.bcf-official.inventoryBcf,
+      benchmarkDeltaBcf: latest.fiveYearAverageBcf===null ? null : latest.fiveYearAverageBcf-official.fiveYearAverageBcf,
+    } : null;
     const ageDays=(Date.now()-Date.parse(latest.period))/DAY;
     return NextResponse.json({status:"OK",source:"Neon archive of EIA Lower 48 working gas storage",units:"Bcf",
       archiveSelection:raw.length?"LATEST_RETRIEVAL":"FIRST_SEEN_FALLBACK",retrievedAt:new Date().toISOString(),observationAgeDays:Math.floor(ageDays),freshness:ageDays<0?"INVALID":ageDays>14?"STALE":"RECENT_OBSERVATION",
-      latest,history:rows.slice(0,52).reverse().map(compare),
+      official, reconciliation, latest,history:rows.slice(0,52).reverse().map(compare),
       methodology:"Nearest weekly observation within three days of each prior calendar-year anniversary; all five years required. Calculated comparison, not official EIA five-year benchmark.",
       warning:"Observation date is not release time. Archive may include revisions; latest retrieval selection captures observed reversions only when ingestion ran. Not point-in-time backtest data or a trading signal."});
   } catch {
