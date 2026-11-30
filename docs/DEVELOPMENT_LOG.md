@@ -14,3 +14,8 @@ G05 storage intelligence; G06 event impact research; G07 integrated dashboard; G
 
 ## Log protocol
 For each subsequent milestone append date, objective, branch, commit, source evidence, tests actually performed, limitations, decisions and next steps. Keep failed experiments. Never record credentials or personal account details. This retrospective baseline is not a complete independently reconstructed commit history.
+
+## 2026-11-30 — G05A storage API
+- Branch falcon-g05-storage, isolated from G04. Initial endpoint commit 887b4abc077f43f954addd232cb624271b58bfe3; existing EIA_API_KEY reuse 12f6d4324783bfac9a97416ebf0656df94820acd; safe diagnostics 97a42d6aa1da6ffff23c5f694db2d9b506411a93.
+- User screenshot confirms runtime status OK, series NW2_EPG0_SWO_R48_BCF, Bcf, 400 observations. Week ending 2026-11-20: 3858; prior 3882; change -24; 52-week-offset five-year proxy 3754.8; surplus 103.2 (2.75%). Observation age 10 days. Consensus and publication time null. Earlier NOT_CONFIGURED and generic upstream error observed; exact cause of latter not established.
+- Limitations: screenshot-based runtime evidence, not independent source reconciliation. Proxy is not official EIA average. No verified publication schedule, consensus, persistence or event-impact validation. Dashboard and automated storage capture pending. Research only; no trade.
