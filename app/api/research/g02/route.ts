@@ -1,3 +1,4 @@
+import {runG02,type ResearchBar} from "@/lib/g02-research";
 import {NextResponse} from "next/server";
 import {getDb} from "@/lib/db";
 export const dynamic="force-dynamic";
@@ -15,98 +16,6 @@ export async function GET(req:Request){
  const us=parse(globalRows,["close","price","settlement","value"]);
  const fx=parse(fxRows,["value","price","DEXINUS","rate","close"]);
  if(us.length!==globalRows.length||fx.length!==fxRows.length||!us.length||!fx.length||new Set(us.map(r=>r.day)).size!==us.length||new Set(fx.map(r=>r.day)).size!==fx.length)return reply({status:"GLOBAL_SCHEMA_OR_DATA_CHECK",usRows:globalRows.length,fxRows:fxRows.length,usValid:us.length,fxValid:fx.length,usFields:Object.keys(globalRows[0]?.record??{}),fxFields:Object.keys(fxRows[0]?.record??{})},422);
- const lag=(a:typeof us,day:string)=>{const b=a.filter(r=>r.day<day).slice(-2);return b.length===2&&(Date.parse(day)-Date.parse(b[1].day))/86400000<=4&&(Date.parse(b[1].day)-Date.parse(b[0].day))/86400000<=4?b:null;};
- const coverage={usable:0,missing:0};
- type Bar={day:string;expiry:string;symbol:string;record:Record<string,unknown>};
- const groups=new Map<string,Bar[]>();
- for(const raw of rows){const r=raw as Bar;const key=r.symbol+"|"+r.expiry;const g=groups.get(key)||[];g.push(r);groups.set(key,g);}
- const valid=(r:Bar)=>{const a=r.record;const o=Number(a.Open),h=Number(a.High),l=Number(a.Low),c=Number(a.Close);return r.day<r.expiry&&a.execution_flag==="UNVERIFIED_EXECUTION"&&[a.Open,a.High,a.Low,a.Close].every(x=>typeof x==="number"&&Number.isFinite(x)&&x>0)&&l<=Math.min(o,c)&&h>=Math.max(o,c)&&Number(a["Volume(Lots)"])>0;};
- const universe=new Map<string,Bar>();
- const rank=(a:Bar)=>Number(a.record["Volume(Lots)"])*(a.symbol==="NATURALGAS"?1250:250);
- const oiRank=(a:Bar)=>Number(a.record["Open Interest(Lots)"])*(a.symbol==="NATURALGAS"?1250:250);
- const sessions=[...new Set([...groups.values()].flat().map(a=>a.day))].sort();
- const nextSession=new Map(sessions.slice(0,-1).map((d,i)=>[d,sessions[i+1]]));
- for(const g of groups.values())for(const a of g){
- if(!valid(a)||!Number.isFinite(rank(a))||!Number.isFinite(oiRank(a))||oiRank(a)<=0)continue;
- const b=universe.get(a.day);
- if(!b||rank(a)>rank(b)||(rank(a)===rank(b)&&oiRank(a)>oiRank(b)))universe.set(a.day,a);
- }
- const last=new Map<string,string>();
- const integrity={crossPeriod:0,missingEntry:0,missingExit:0,expiryExit:0,ambiguousBars:0,invalidRisk:0};
- const periodOf=(d:string)=>d<"2025-01-01"?"development":d<"2026-01-01"?"validation":"examined_2026";
- const names=["global_momentum","global_divergence","trend_pullback","exhaustion_reversal"];
- const horizons=[1,2,3,5,10];
- const books:Record<string,{trades:number;wins:number;losses:number;net:number;peak:number;drawdown:number;stressNet:number;stressPeak:number;stressDrawdown:number;lastDay:string;overlapSkipped:number;unresolved:number;grossGain:number;grossLoss:number}>={};
- const audit={selectedDays:universe.size,insufficientHistory:0,invalidHistory:0,missingExecutionSignals:0,invalidExecutionSignals:0,pendingSignals:0};
- for(const a of universe.values()){const g=groups.get(a.symbol+"|"+a.expiry)!;if(g.indexOf(a)<20)audit.insufficientHistory++;}
- for(const c of [...universe.values()].sort((a,b)=>a.day.localeCompare(b.day))){
- const g=groups.get(c.symbol+"|"+c.expiry)!;
- const i=g.indexOf(c);if(i<20)continue;
- const p=g.slice(i-20,i);
- if(![...p,c].every(valid)){audit.invalidHistory++;continue;}
- const expected=nextSession.get(c.day);
- const close=Number(c.record.Close);
- const breakout=close>Math.max(...p.map(r=>Number(r.record.High)))?1:close<Math.min(...p.map(r=>Number(r.record.Low)))?-1:0;
- const closes=p.map(r=>Number(r.record.Close));
- const path=closes.slice(1).reduce((a,v,j)=>a+Math.abs(v-closes[j]),0);
- const efficiency=path? (closes[19]-closes[0])/path:0;
- const avgVol=p.reduce((a,r)=>a+Number(r.record["Volume(Lots)"]),0)/20;
- const oi=c.record["Open Interest(Lots)"],priorOI=p[19].record["Open Interest(Lots)"];
- const days=(Date.parse(c.expiry)-Date.parse(c.day))/86400000;
- const mean=closes.reduce((a,v)=>a+v,0)/20;
- const sd=Math.sqrt(closes.reduce((a,v)=>a+(v-mean)**2,0)/20);
- const ranges=p.map(r=>Number(r.record.High)-Number(r.record.Low));
- const recent=ranges.slice(-5).reduce((a,v)=>a+v,0)/5;
- const older=ranges.slice(0,15).reduce((a,v)=>a+v,0)/15;
- const upper=Math.max(...p.map(r=>Number(r.record.High))),lower=Math.min(...p.map(r=>Number(r.record.Low)));
- const high=Number(c.record.High),low=Number(c.record.Low),open=Number(c.record.Open);
- const span=high-low,avgRange=ranges.reduce((a,v)=>a+v,0)/20;
- const u=lag(us,c.day),f=lag(fx,c.day);
- if(!u||!f)coverage.missing++;else coverage.usable++;
- const ur=u&&f?u[1].value/u[0].value-1:0;
- const direction=Math.abs(ur)>=0.02?Math.sign(ur):0;
- const local=close/closes[19]-1;
- const signals:Record<string,number>={
- global_momentum:direction,
- global_divergence:direction&&direction*local<0?direction:0,
- trend_pullback:efficiency>=0.35&&close<closes[19]&&close>mean?1:efficiency<=-0.35&&close>closes[19]&&close<mean?-1:0,
- exhaustion_reversal:span>0&&avgRange>0&&span>=2*avgRange?(close<mean&&close>open&&(close-low)/span>=0.75?1:close>mean&&close<open&&(high-close)/span>=0.75?-1:0):0
- };
- for(const name of names)for(const horizon of horizons){
- const dir=signals[name];if(!dir)continue;
- const period=(expected??c.day)<"2025-01-01"?"development":(expected??c.day)<"2026-01-01"?"validation":"examined_2026";
- const key=name+"|"+horizon+"|"+period;
- const b=books[key]??(books[key]={trades:0,wins:0,losses:0,net:0,peak:0,drawdown:0,stressNet:0,stressPeak:0,stressDrawdown:0,lastDay:"",overlapSkipped:0,unresolved:0,grossGain:0,grossLoss:0});
- const blocked=last.get(name+"|"+horizon)??"";
- if(!expected){b.unresolved++;continue;}
- if(expected<=blocked){b.overlapSkipped++;continue;}
- const n=g[i+1];
- if(!n||n.day!==expected||!valid(n)){b.unresolved++;integrity.missingEntry++;continue;}
- const entry=Number(n.record.Open),stop=entry-dir*1.5*avgRange,target=entry+dir*3*avgRange;
- if(avgRange<=0||Math.min(stop,target)<=0){b.unresolved++;integrity.invalidRisk++;continue;}
- let exit=entry,end=expected,complete=false,previous=c.day;
- for(let j=1;j<=horizon;j++){
- const bar=g[i+j],day=nextSession.get(previous);
- if(!day||!bar||bar.day!==day||!valid(bar)){if(day&&day>=c.expiry)integrity.expiryExit++;else integrity.missingExit++;break;}
- end=day;previous=day;
- const o=Number(bar.record.Open),h=Number(bar.record.High),l=Number(bar.record.Low);
- if(dir*(o-stop)<=0){exit=o;complete=true;break;}
- if(dir*(o-target)>=0){exit=target;complete=true;break;}
- if((dir>0?l<=stop:h>=stop)&&(dir>0?h>=target:l<=target))integrity.ambiguousBars++;
- if(dir>0?l<=stop:h>=stop){exit=stop;complete=true;break;}
- if(dir>0?h>=target:l<=target){exit=target;complete=true;break;}
- if(j===horizon){exit=Number(bar.record.Close);complete=true;break;}
- }
- if(!complete){b.unresolved++;last.set(name+"|"+horizon,sessions[Math.min(sessions.length-1,sessions.indexOf(expected)+horizon-1)]);continue;}
- last.set(name+"|"+horizon,end);
- if(periodOf(end)!==period){integrity.crossPeriod++;continue;}
- const units=c.symbol==="NATURALGAS"?1250:250;
- const net=(dir*(exit-entry)-0.4)*units-100,stress=net-0.4*units-100;
- b.lastDay=end;b.trades++;b.net+=net;b.peak=Math.max(b.peak,b.net);b.drawdown=Math.max(b.drawdown,b.peak-b.net);
- b.stressNet+=stress;b.stressPeak=Math.max(b.stressPeak,b.stressNet);b.stressDrawdown=Math.max(b.stressDrawdown,b.stressPeak-b.stressNet);
- if(net>0){b.wins++;b.grossGain+=net;}else if(net<0){b.losses++;b.grossLoss-=net;}
- }
- }
- return reply({status:"OK",research_only:true,decision:"NO_TRADE",records:rows.length,contracts:groups.size,audit,integrity,coverage,executionComparison:Object.entries(books).map(([group,b])=>({group,...b,expectancy:b.trades?b.net/b.trades:null,profitFactor:b.grossLoss?b.grossGain/b.grossLoss:null})),assumptions:["Fixed 1/2/3/5/10 session horizons; same original entry rules; global strategies require both lagged sources as in G01","Stop gaps filled at opening price; favorable target gaps capped at target; stop first on ambiguous bars","Same contract throughout; no rollover; unresolved positions excluded from P&L and block subsequent entries for planned horizon; this can bias results","Cross-period completed trades excluded and counted; closed-trade drawdown resets per period; integrity counters are strategy-horizon events, not unique trades or days","No margin or verified publication times; continuous roll effects unverified; costs illustrative; 2026 examined"]});
+ return reply(runG02(rows as ResearchBar[], us, fx));
  }catch{return reply({status:"BACKTEST_FAILED"},503);}
 }
