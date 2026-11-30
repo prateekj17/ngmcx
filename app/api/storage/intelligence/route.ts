@@ -6,11 +6,15 @@ const SERIES="NW2_EPG0_SWO_R48_BCF";
 const DAY=86400000;
 const date=(s:string)=>Date.parse(s+"T00:00:00Z");
 export async function GET(){
- const base=process.env.EIA_STORAGE_API_URL;
+ const key=process.env.EIA_API_KEY;
+ const base=key?"https://api.eia.gov/v2/natural-gas/stor/wkly/data/":process.env.EIA_STORAGE_API_URL;
  if(!base)return NextResponse.json({status:"NOT_CONFIGURED",researchOnly:true,decision:"NO_TRADE"},{status:503});
  try{
   const url=new URL(base);
   if(url.protocol!=="https:"||url.hostname!=="api.eia.gov")throw new Error("Expected official EIA HTTPS API");
+  if(key)url.searchParams.set("api_key",key);
+  url.searchParams.set("data[0]","value");
+  url.searchParams.set("facets[series][]",SERIES);
   url.searchParams.set("frequency","weekly");
   url.searchParams.set("length","400");
   url.searchParams.set("offset","0");
