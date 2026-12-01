@@ -1,4 +1,8 @@
 export type ResearchBar={day:string;expiry:string;symbol:string;record:Record<string,unknown>};
+export type StrategyIntent = {
+ strategy:string; horizon:number; signalDay:string; entryDay:string; symbol:string; expiry:string; side:1|-1;
+};
+export type ClosedStrategyTrade = StrategyIntent & {exitDay:string; netInr:number; stressNetInr:number; regime:string};
 export type DailyReference={day:string;value:number};
 
 export type ExecutionException = {
@@ -27,6 +31,8 @@ export function runG02(
  cohort:"LEGACY"|"CALENDAR_YEAR"="LEGACY",
  exceptions?:ExecutionException[],
  sensitivity?:ExpirySensitivity,
+ observeIntent?:(intent:StrategyIntent)=>void,
+ observeClose?:(trade:ClosedStrategyTrade)=>void,
 ) {
  if(sensitivity && (!Number.isInteger(sensitivity.calendarDays) || sensitivity.calendarDays<1
   || ![sensitivity.roundTripSlippagePoints,sensitivity.roundTripFeesInr,sensitivity.minPriorVolumeLots]
@@ -100,6 +106,9 @@ export function runG02(
  };
  for(const name of names)for(const horizon of horizons){
  const dir=signals[name];if(!dir)continue;
+ if(observeIntent&&expected&&expected<c.expiry){
+  observeIntent({strategy:name,horizon,signalDay:c.day,entryDay:expected,symbol:c.symbol,expiry:c.expiry,side:dir>0?1:-1});
+ }
  const period=periodOf(expected??c.day);
  const regime=older>0&&recent>=1.5*older?"HIGH_VOL":"STANDARD_VOL";
  const key=name+"|"+horizon+"|"+period+(mode==="FIXED_HYPOTHESES"?"|"+regime:"");
@@ -147,6 +156,8 @@ export function runG02(
  const slippage=sensitivity?.roundTripSlippagePoints??0.4;
  const fees=sensitivity?.roundTripFeesInr??100;
  const net=(dir*(exit-entry)-slippage)*units-fees,stress=net-slippage*units-fees;
+ if(observeClose)observeClose({strategy:name,horizon,signalDay:c.day,entryDay:expected,
+  symbol:c.symbol,expiry:c.expiry,side:dir>0?1:-1,exitDay:end,netInr:net,stressNetInr:stress,regime});
  b.lastDay=end;b.trades++;b.net+=net;b.peak=Math.max(b.peak,b.net);b.drawdown=Math.max(b.drawdown,b.peak-b.net);
  b.stressNet+=stress;b.stressPeak=Math.max(b.stressPeak,b.stressNet);b.stressDrawdown=Math.max(b.stressDrawdown,b.stressPeak-b.stressNet);
  b.sumNetSquared+=net**2;

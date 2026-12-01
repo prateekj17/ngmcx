@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { NO_TRADE, type Factor } from "@/lib/research-decision";
 
-type Intelligence = {asOf:string; decision:string; factors:Factor[]; blockers:string[]; calendarStatus:string;
+type Intelligence = {asOf:string; decision:string; factors:Factor[]; blockers:string[]; calendarStatus:string; databaseStatus:string; factorAgreement:string;
   contracts:{symbol:string;expiry:string;last_observation:string}[];
   upcoming:{name:string;next:string;source:string}[]};
 
@@ -37,6 +37,9 @@ export default function IntelligencePage() {
           <h2>{factor.label}</h2><p>{factor.status.replaceAll("_"," ")}{factor.asOf&&` · ${factor.asOf}`}</p><p>{factor.detail}</p>
         </section>)}
       </div>
+      <h2>Evidence and system health</h2>
+      <p>Database {data.databaseStatus.replaceAll("_"," ").toLowerCase()} · Factor agreement {data.factorAgreement.toLowerCase()}</p>
+      <p>Factor cards show their own observation periods. Comparable release-vintage evidence is required for an agreement assessment.</p>
       <h2>Upcoming published events</h2>
       {data.upcoming.length ? <ul>{data.upcoming.map(event=><li key={event.name}>
         {event.name} · {new Date(event.next).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})} IST · <a href={event.source}>Source</a>
@@ -50,7 +53,7 @@ export default function IntelligencePage() {
       <h2>Historical replay quality</h2>
       <p>200 Cycle 2 result rows reproduced. The 27 November official bhavcopy resolved the four missing-bar exceptions.</p>
       <p>The reconciled legacy replay still has 169 expiry-boundary exits and six dataset-end exceptions across strategy-horizon cases.</p>
-      <p>Research qualification pending verified fills, margin and independent forward validation.</p>
+      <p>Funded replay requires verified fills, marks and margin. Forward qualification status is pending independent evidence.</p>
       <h2>Decision blockers</h2>
       <ul>{data.blockers.map(blocker=><li key={blocker}>{blocker}</li>)}</ul>
     </>}

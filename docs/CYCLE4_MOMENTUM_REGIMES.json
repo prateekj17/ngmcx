@@ -1,0 +1,86 @@
+{
+  "originalSha256": "4ada2017fcddb5504c0375009d061eed37fff4f839e2518f0296f0560a8f609a",
+  "supplementSha256": "fc9210cd5bdfdbb9460c32fe24b04ede488a28eb1da4a3080318c8cbd09cbb05",
+  "inputSha256": "a3b4278fbb2ddd158da6dc97f2bd16cd4152de165cc06689c4bc01825a8249cf",
+  "qualification": "EXAMINED_DATA_DESCRIPTIVE_ONLY",
+  "groups": {
+    "2025|WINTER|HIGH_VOL|LONG": {
+      "trades": 4,
+      "netInr": 88668.75000000003,
+      "stressNetInr": 86268.75000000003,
+      "wins": 3
+    },
+    "2025|WINTER|STANDARD_VOL|LONG": {
+      "trades": 12,
+      "netInr": 74353.12499999994,
+      "stressNetInr": 67153.12499999994,
+      "wins": 7
+    },
+    "2025|OTHER|STANDARD_VOL|LONG": {
+      "trades": 7,
+      "netInr": -10328.12499999996,
+      "stressNetInr": -14528.12499999996,
+      "wins": 3
+    },
+    "2025|OTHER|HIGH_VOL|LONG": {
+      "trades": 1,
+      "netInr": -36215.62500000001,
+      "stressNetInr": -36815.62500000001,
+      "wins": 0
+    },
+    "2025|OTHER|STANDARD_VOL|SHORT": {
+      "trades": 21,
+      "netInr": 9178.124999999884,
+      "stressNetInr": -3421.875000000109,
+      "wins": 11
+    },
+    "2025|WINTER|HIGH_VOL|SHORT": {
+      "trades": 1,
+      "netInr": 30274.99999999999,
+      "stressNetInr": 29674.99999999999,
+      "wins": 1
+    },
+    "2025|WINTER|STANDARD_VOL|SHORT": {
+      "trades": 3,
+      "netInr": 37903.12500000006,
+      "stressNetInr": 36103.12500000006,
+      "wins": 2
+    },
+    "2026|WINTER|STANDARD_VOL|SHORT": {
+      "trades": 8,
+      "netInr": -81221.87500000006,
+      "stressNetInr": -86021.87500000006,
+      "wins": 2
+    },
+    "2026|WINTER|STANDARD_VOL|LONG": {
+      "trades": 3,
+      "netInr": 37193.74999999998,
+      "stressNetInr": 35393.74999999998,
+      "wins": 1
+    },
+    "2026|WINTER|HIGH_VOL|LONG": {
+      "trades": 4,
+      "netInr": -18728.12499999992,
+      "stressNetInr": -21128.12499999992,
+      "wins": 1
+    },
+    "2026|OTHER|STANDARD_VOL|SHORT": {
+      "trades": 16,
+      "netInr": -4624.999999999833,
+      "stressNetInr": -14224.999999999833,
+      "wins": 8
+    },
+    "2026|OTHER|HIGH_VOL|LONG": {
+      "trades": 3,
+      "netInr": -63665.62499999994,
+      "stressNetInr": -65465.62499999994,
+      "wins": 0
+    },
+    "2026|OTHER|STANDARD_VOL|LONG": {
+      "trades": 11,
+      "netInr": -78009.375,
+      "stressNetInr": -84609.375,
+      "wins": 2
+    }
+  }
+}

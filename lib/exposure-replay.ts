@@ -4,7 +4,7 @@ export type Fill = {contract:string; price:number; costInr:number; source:string
 export type Position = {id:string; side:1|-1; lots:number; fill:Fill};
 export type Session = {
   day:string; source:string;
-  marks:Record<string,{price:number; marginPerLotInr:number|null; source:string}>;
+  marks:Record<string,{price:number; marginPerLotInr:number|null; source:string; marginSource?:string}>;
   actions:(
     {kind:"OPEN"; position:Position}
     | {kind:"CLOSE"; positionId:string; fill:Fill}
@@ -99,7 +99,7 @@ export function replayExposure(initialCapitalInr:number, contracts:readonly Cont
       observedDrawdownInr=Math.max(observedDrawdownInr,peak-equityInr);
     }
     const requiredMarginInr=missingMargins?null:knownMarginInr;
-    return {day,equityInr,realizedInr,requiredMarginInr,knownMarginInr,missingMarks,missingMargins,
+    return {day,equityInr,realizedInr,unrealizedInr:missingMarks?null:unrealizedInr,requiredMarginInr,knownMarginInr,missingMarks,missingMargins,
       marginShortfallInr:equityInr===null||requiredMarginInr===null?null:Math.max(0,requiredMarginInr-equityInr)};
   });
 
