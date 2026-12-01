@@ -42,15 +42,22 @@ export async function GET() {
   ]);
   const comparable = (weatherData?.results ?? []).filter((city: {days: {hddDelta: number|null}[]}) =>
     city.days.some(day => day.hddDelta !== null));
-  const recent = comparable.filter((city: {capturedAt:string}) => {
-    const age = now-Date.parse(city.capturedAt);
-    return age >= 0 && age <= 24*3600000;
+  // Capture recency alone does not prove that the underlying NWS forecast is fresh.
+  // Both the original issuance and retrieval times must be valid and recent.
+  const recent = comparable.filter((city: {capturedAt:string;issuedAt:string}) => {
+    const captureAge = now - Date.parse(city.capturedAt);
+    const issueAge = now - Date.parse(city.issuedAt);
+    const issueToCapture = Date.parse(city.capturedAt) - Date.parse(city.issuedAt);
+    return Number.isFinite(captureAge) && Number.isFinite(issueAge) && Number.isFinite(issueToCapture)
+      && captureAge >= 0 && captureAge <= 24*3600000
+      && issueAge >= 0 && issueAge <= 24*3600000
+      && issueToCapture >= 0;
   });
   const expiry = calendarData?.mcx?.contracts?.[0]?.expiry ?? null;
   const storageAge = storage ? (now-Date.parse(storage.period))/86400000 : null;
   const reports: Factor[] = [
     {label:"US weather revisions", status:recent.length?"CITY_SAMPLE":comparable.length?"STALE":"UNAVAILABLE",
-     detail:`${recent.length} recently captured city samples with matched dates. Demand weighting unavailable.`, asOf:null},
+     detail:`${recent.length} recent city forecast issuances and captures with matched dates. Demand weighting unavailable.`, asOf:null},
     {label:"EIA storage",status:storageAge===null?"UNAVAILABLE":storageAge<0?"INVALID":storageAge>14?"STALE":"PUBLISHED_WEEKLY",
      detail:storage?`${storage.inventoryBcf} Bcf · ${storage.netChangeBcf} Bcf weekly · ${storage.surplusBcf} Bcf vs published five-year average`:"Official release unavailable",
      asOf:storage?.period??null},
