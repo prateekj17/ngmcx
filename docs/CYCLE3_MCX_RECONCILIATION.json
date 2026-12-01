@@ -1,0 +1,163 @@
+{
+  "day": "2026-11-27",
+  "sha256": "fc9210cd5bdfdbb9460c32fe24b04ede488a28eb1da4a3080318c8cbd09cbb05",
+  "added": 11,
+  "matched": 1,
+  "source": "https://www.mcxindia.com/market-data/bhavcopy",
+  "records": [
+    {
+      "symbol": "NATGASMINI",
+      "expiry": "2026-12-28",
+      "day": "2026-11-27",
+      "record": {
+        "Open": 334.5,
+        "High": 339.4,
+        "Low": 323.0,
+        "Close": 327.4,
+        "Volume(Lots)": 186922.0,
+        "Open Interest(Lots)": 40684.0,
+        "execution_flag": "UNVERIFIED_EXECUTION"
+      }
+    },
+    {
+      "symbol": "NATGASMINI",
+      "expiry": "2027-01-25",
+      "day": "2026-11-27",
+      "record": {
+        "Open": 295.6,
+        "High": 298.9,
+        "Low": 287.7,
+        "Close": 292.9,
+        "Volume(Lots)": 33538.0,
+        "Open Interest(Lots)": 26403.0,
+        "execution_flag": "UNVERIFIED_EXECUTION"
+      }
+    },
+    {
+      "symbol": "NATGASMINI",
+      "expiry": "2027-02-23",
+      "day": "2026-11-27",
+      "record": {
+        "Open": 230.3,
+        "High": 232.6,
+        "Low": 226.9,
+        "Close": 228.2,
+        "Volume(Lots)": 8026.0,
+        "Open Interest(Lots)": 15127.0,
+        "execution_flag": "UNVERIFIED_EXECUTION"
+      }
+    },
+    {
+      "symbol": "NATGASMINI",
+      "expiry": "2027-03-25",
+      "day": "2026-11-27",
+      "record": {
+        "Open": 230.4,
+        "High": 232.8,
+        "Low": 227.1,
+        "Close": 228.2,
+        "Volume(Lots)": 979.0,
+        "Open Interest(Lots)": 2076.0,
+        "execution_flag": "UNVERIFIED_EXECUTION"
+      }
+    },
+    {
+      "symbol": "NATGASMINI",
+      "expiry": "2027-04-27",
+      "day": "2026-11-27",
+      "record": {
+        "Open": 233.2,
+        "High": 234.5,
+        "Low": 231.0,
+        "Close": 232.8,
+        "Volume(Lots)": 106.0,
+        "Open Interest(Lots)": 177.0,
+        "execution_flag": "UNVERIFIED_EXECUTION"
+      }
+    },
+    {
+      "symbol": "NATURALGAS",
+      "expiry": "2026-12-28",
+      "day": "2026-11-27",
+      "record": {
+        "Open": 334.9,
+        "High": 339.4,
+        "Low": 322.9,
+        "Close": 327.4,
+        "Volume(Lots)": 121785.0,
+        "Open Interest(Lots)": 25196.0,
+        "execution_flag": "UNVERIFIED_EXECUTION"
+      }
+    },
+    {
+      "symbol": "NATURALGAS",
+      "expiry": "2027-01-25",
+      "day": "2026-11-27",
+      "record": {
+        "Open": 295.7,
+        "High": 298.8,
+        "Low": 287.8,
+        "Close": 292.9,
+        "Volume(Lots)": 21151.0,
+        "Open Interest(Lots)": 16368.0,
+        "execution_flag": "UNVERIFIED_EXECUTION"
+      }
+    },
+    {
+      "symbol": "NATURALGAS",
+      "expiry": "2027-02-23",
+      "day": "2026-11-27",
+      "record": {
+        "Open": 229.9,
+        "High": 232.2,
+        "Low": 226.4,
+        "Close": 227.7,
+        "Volume(Lots)": 4482.0,
+        "Open Interest(Lots)": 11989.0,
+        "execution_flag": "UNVERIFIED_EXECUTION"
+      }
+    },
+    {
+      "symbol": "NATURALGAS",
+      "expiry": "2027-03-25",
+      "day": "2026-11-27",
+      "record": {
+        "Open": 229.0,
+        "High": 232.2,
+        "Low": 227.0,
+        "Close": 228.6,
+        "Volume(Lots)": 369.0,
+        "Open Interest(Lots)": 630.0,
+        "execution_flag": "UNVERIFIED_EXECUTION"
+      }
+    },
+    {
+      "symbol": "NATURALGAS",
+      "expiry": "2027-04-27",
+      "day": "2026-11-27",
+      "record": {
+        "Open": 235.5,
+        "High": 235.5,
+        "Low": 231.0,
+        "Close": 233.3,
+        "Volume(Lots)": 2.0,
+        "Open Interest(Lots)": 9.0,
+        "execution_flag": "UNVERIFIED_EXECUTION"
+      }
+    },
+    {
+      "symbol": "NATURALGAS",
+      "expiry": "2027-05-25",
+      "day": "2026-11-27",
+      "record": {
+        "Open": null,
+        "High": null,
+        "Low": null,
+        "Close": 225.2,
+        "Volume(Lots)": 0.0,
+        "Open Interest(Lots)": 0.0,
+        "execution_flag": "UNVERIFIED_EXECUTION"
+      }
+    }
+  ]
+}

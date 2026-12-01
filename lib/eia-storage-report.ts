@@ -41,7 +41,13 @@ export function parseEiaReport(raw: string) {
   if (!Number.isFinite(fiveYearAverageBcf) || fiveYearAverageBcf <= 0
     || !Number.isFinite(netChangeBcf)) throw new Error("Invalid EIA comparisons");
 
+  const inventoryChangeBcf = inventoryBcf - priorInventoryBcf;
+  const impliedFlow = series.calculated?.implied_flow;
+  const netChangeDeltaBcf = netChangeBcf - inventoryChangeBcf;
   return {
+    inventoryChangeBcf, netChangeDeltaBcf,
+    impliedFlowBcf: typeof impliedFlow === "number" && Number.isFinite(impliedFlow) ? impliedFlow : null,
+    netChangeReconciliation: netChangeDeltaBcf === 0 ? "MATCH" : "DIFFERENCE_RETAINED",
     period, inventoryBcf, priorInventoryBcf, yearAgoBcf,
     fiveYearAverageBcf: fiveYearAverageBcf as number, netChangeBcf: netChangeBcf as number,
     surplusBcf: inventoryBcf - fiveYearAverageBcf,

@@ -47,6 +47,10 @@ export default function IntelligencePage() {
           <td>{contract.expiry}</td><td>{contract.last_observation}</td></tr>)}</tbody></table>
         : <p>Archive coverage {data.calendarStatus.toLowerCase()}.</p>}
       <p><a href="/lab">Strategy research</a> · <a href="/vault">Data coverage and system health</a></p>
+      <h2>Historical replay quality</h2>
+      <p>200 Cycle 2 result rows reproduced. The 27 November official bhavcopy resolved the four missing-bar exceptions.</p>
+      <p>The reconciled legacy replay still has 169 expiry-boundary exits and six dataset-end exceptions across strategy-horizon cases.</p>
+      <p>Research qualification pending verified fills, margin and independent forward validation.</p>
       <h2>Decision blockers</h2>
       <ul>{data.blockers.map(blocker=><li key={blocker}>{blocker}</li>)}</ul>
     </>}

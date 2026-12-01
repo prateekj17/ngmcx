@@ -23,7 +23,7 @@ export type ExpirySensitivity = {
 
 export function runG02(
  rows:readonly ResearchBar[], us:DailyReference[], fx:DailyReference[],
- mode:"FULL"|"TECHNICAL_ONLY"="FULL",
+ mode:"FULL"|"TECHNICAL_ONLY"|"FIXED_HYPOTHESES"="FULL",
  cohort:"LEGACY"|"CALENDAR_YEAR"="LEGACY",
  exceptions?:ExecutionException[],
  sensitivity?:ExpirySensitivity,
@@ -52,8 +52,9 @@ export function runG02(
  const integrity={crossPeriod:0,missingEntry:0,missingExit:0,expiryExit:0,ambiguousBars:0,invalidRisk:0};
  const periodOf=(d:string)=>cohort==="CALENDAR_YEAR"?d.slice(0,4)
    :d<"2025-01-01"?"development":d<"2026-01-01"?"validation":"examined_2026";
- const names=mode==="TECHNICAL_ONLY"?["trend_pullback","exhaustion_reversal","always_long"]:["global_momentum","global_divergence","trend_pullback","exhaustion_reversal"];
- const horizons=[1,2,3,5,10];
+ const names=mode==="FIXED_HYPOTHESES"?["volatility_breakout","momentum_20","mean_reversion","winter_long","always_long"]:
+  mode==="TECHNICAL_ONLY"?["trend_pullback","exhaustion_reversal","always_long"]:["global_momentum","global_divergence","trend_pullback","exhaustion_reversal"];
+ const horizons=mode==="FIXED_HYPOTHESES"?[1,5,10]:[1,2,3,5,10];
  const books:Record<string,{trades:number;wins:number;losses:number;net:number;peak:number;drawdown:number;stressNet:number;stressPeak:number;stressDrawdown:number;lastDay:string;overlapSkipped:number;unresolved:number;grossGain:number;grossLoss:number;sumNetSquared:number;topNet:number}>={};
  const audit={selectedDays:universe.size,insufficientHistory:0,invalidHistory:0,missingExecutionSignals:0,invalidExecutionSignals:0,pendingSignals:0};
  for(const a of universe.values()){const g=groups.get(a.symbol+"|"+a.expiry)!;if(g.indexOf(a)<20)audit.insufficientHistory++;}
@@ -84,7 +85,13 @@ export function runG02(
  const ur=u&&f?u[1].value/u[0].value-1:0;
  const direction=Math.abs(ur)>=0.02?Math.sign(ur):0;
  const local=close/closes[19]-1;
+ const mediumReturn=close/closes[0]-1;
+ const month=Number(c.day.slice(5,7));
  const signals:Record<string,number>={
+ volatility_breakout:older>0&&recent<=0.75*older?breakout:0,
+ momentum_20:Math.abs(mediumReturn)>=0.05?Math.sign(mediumReturn):0,
+ mean_reversion:older>0&&recent<=older&&sd>0&&Math.abs(close-mean)>=2*sd?Math.sign(mean-close):0,
+ winter_long:month>=11||month<=2?1:0,
  always_long:1,
  global_momentum:direction,
  global_divergence:direction&&direction*local<0?direction:0,
@@ -94,7 +101,8 @@ export function runG02(
  for(const name of names)for(const horizon of horizons){
  const dir=signals[name];if(!dir)continue;
  const period=periodOf(expected??c.day);
- const key=name+"|"+horizon+"|"+period;
+ const regime=older>0&&recent>=1.5*older?"HIGH_VOL":"STANDARD_VOL";
+ const key=name+"|"+horizon+"|"+period+(mode==="FIXED_HYPOTHESES"?"|"+regime:"");
  const b=books[key]??(books[key]={trades:0,wins:0,losses:0,net:0,peak:0,drawdown:0,stressNet:0,stressPeak:0,stressDrawdown:0,lastDay:"",overlapSkipped:0,unresolved:0,grossGain:0,grossLoss:0,sumNetSquared:0,topNet:-Infinity});
  function recordException(stage:ExecutionException["stage"], day:string|undefined, bar:Bar|undefined, lastUsableDay:string|null, invalidRisk=false) {
   if(!exceptions)return;

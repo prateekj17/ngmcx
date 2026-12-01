@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useState} from "react";
 type Point={period:string;bcf:number;weeklyChangeBcf:number|null;lastYearBcf:number|null;yearOnYearPct:number|null;fiveYearAverageBcf:number|null;surplusBcf:number|null;surplusPct:number|null};
-type Data={official?:{period:string;inventoryBcf:number;fiveYearAverageBcf:number;surplusBcf:number;source:string}|null;reconciliation?:{inventoryDeltaBcf:number;benchmarkDeltaBcf:number|null}|null;archiveSelection?:string;status:string;latest:Point;history:Point[];freshness:string;retrievedAt:string;methodology:string;warning:string};
+type Data={official?:{period:string;inventoryBcf:number;fiveYearAverageBcf:number;surplusBcf:number;source:string;netChangeBcf:number;inventoryChangeBcf?:number;impliedFlowBcf?:number|null;netChangeDeltaBcf?:number}|null;reconciliation?:{inventoryDeltaBcf:number;benchmarkDeltaBcf:number|null}|null;officialSource?:string;archiveSelection?:string;status:string;latest:Point;history:Point[];freshness:string;retrievedAt:string;methodology:string;warning:string};
 const fmt=(n:number|null|undefined,d=0)=>n==null||!Number.isFinite(n)?"Unavailable":n.toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:d});
 export default function StorageIntelligence(){
  const [data,setData]=useState<Data|null>(null),[error,setError]=useState(""),[loading,setLoading]=useState(true);
@@ -22,7 +22,9 @@ export default function StorageIntelligence(){
  <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:12}}>{cards.map(([label,value])=><section key={label} style={{background:"#111e30",border:"1px solid #26364b",padding:18,borderRadius:10}}><div style={{color:"#94a3b8",fontSize:13}}>{label}</div><h2 style={{margin:"8px 0"}}>{value.replace("Unavailable Bcf","Unavailable").replace("Unavailable%","Unavailable")}</h2></section>)}</div>
  <section style={{background:"#111e30",padding:18,marginTop:20,borderRadius:10}}>
  <h2>Published EIA benchmark</h2>
- {data.official ? <><p>Week ending {data.official.period} · Inventory {fmt(data.official.inventoryBcf)} Bcf · Five-year average {fmt(data.official.fiveYearAverageBcf)} Bcf · Deviation {fmt(data.official.surplusBcf)} Bcf</p>
+ {data.official ? <><p>Week ending {data.official.period} · Inventory {fmt(data.official.inventoryBcf)} Bcf · Five-year average {fmt(data.official.fiveYearAverageBcf)} Bcf · Deviation {fmt(data.official.surplusBcf)} Bcf · {data.officialSource==="ARCHIVED_REPORT"?"Archived release":"Published release"}</p>
+ <p>Published net change {fmt(data.official.netChangeBcf)} Bcf · Inventory change {fmt(data.official.inventoryChangeBcf)} Bcf · Implied flow {fmt(data.official.impliedFlowBcf)} Bcf</p>
+ {Boolean(data.official.netChangeDeltaBcf)&&<p>Published net change differs from the inventory arithmetic by {fmt(data.official.netChangeDeltaBcf)} Bcf.</p>}
  <p>{data.reconciliation ? `Archive minus published inventory ${fmt(data.reconciliation.inventoryDeltaBcf)} Bcf. Calculated minus published benchmark ${data.reconciliation.benchmarkDeltaBcf===null?"unavailable":fmt(data.reconciliation.benchmarkDeltaBcf,1)+" Bcf"}.` : "The latest archive week differs from the published report week."}</p></> : <p>Published report unavailable.</p>}
  </section>
  <section style={{background:"#111e30",padding:18,marginTop:20,borderRadius:10}}><h2>52-week seasonal comparison (research baseline)</h2><p style={{fontSize:13}}><span style={{color:"#38bdf8"}}>● Actual inventory</span>　<span style={{color:"#fbbf24"}}>● Calculated baseline</span>　<span style={{color:"#94a3b8"}}>● Previous year</span></p>

@@ -1,5 +1,5 @@
 import {NextResponse} from "next/server";
-import {forecastFreshness} from "@/lib/forecast-freshness";
+import {capturedForecastFreshness} from "@/lib/forecast-freshness";
 import {getDb} from "@/lib/db";
 export const dynamic="force-dynamic";
 type Day={day:string;hdd:number;cdd:number;lowF:number;highF:number};
@@ -14,7 +14,7 @@ export async function GET(){
  const versions=rows.filter(r=>r.city===city);
  const a=versions[0].payload as City;const b=versions[1]?.payload as City|undefined;
  const days=a.days.map(d=>{const p=b?.days.find(x=>x.day===d.day);return {...d,previousHdd:p?.hdd??null,previousCdd:p?.cdd??null,hddDelta:p?d.hdd-p.hdd:null,cddDelta:p?d.cdd-p.cdd:null};});
- return {city,region:a.region,issuedAt:a.issuedAt,freshness:forecastFreshness(a.issuedAt,now),capturedAt:versions[0].captured_at,previousIssuedAt:b?.issuedAt??null,days};
+ return {city,region:a.region,issuedAt:a.issuedAt,freshness:capturedForecastFreshness(a.issuedAt,new Date(versions[0].captured_at).toISOString(),now),capturedAt:versions[0].captured_at,previousIssuedAt:b?.issuedAt??null,days};
  });
  return NextResponse.json({status:results.length?"OK":"EMPTY",results,research_only:true,decision:"NO_TRADE"},{headers:{"Cache-Control":"no-store"}});
  }catch{return NextResponse.json({status:"UNAVAILABLE",results:[]},{status:503});}

@@ -47,6 +47,7 @@ export async function GET() {
     const official=published?.report ?? archived[0]?.report ?? null;
     const reconciliation=official?.period===latest.period ? {
       inventoryDeltaBcf: latest.bcf-official.inventoryBcf,
+      weeklyChangeDeltaBcf: latest.weeklyChangeBcf===null?null:latest.weeklyChangeBcf-official.netChangeBcf,
       benchmarkDeltaBcf: latest.fiveYearAverageBcf===null ? null : latest.fiveYearAverageBcf-official.fiveYearAverageBcf,
     } : null;
     const ageDays=(Date.now()-Date.parse(latest.period))/DAY;

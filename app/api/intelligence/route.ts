@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { forecastFreshness } from "@/lib/forecast-freshness";
+import { capturedForecastFreshness } from "@/lib/forecast-freshness";
 import { getDb } from "@/lib/db";
 import { fetchEiaReport } from "@/lib/eia-storage-report";
 import { researchDecision, type Factor } from "@/lib/research-decision";
@@ -41,17 +41,17 @@ export async function GET() {
     fundamentals().then(r => r.json()).catch(() => null),
     marketFactors(now),
   ]);
-  const cities: {issuedAt:string;days:{hddDelta:number|null}[]}[] = weatherData?.results ?? [];
+  const cities: {issuedAt:string;capturedAt:string;days:{hddDelta:number|null}[]}[] = weatherData?.results ?? [];
   const comparable = cities.filter(city =>
     city.days.some(day => day.hddDelta !== null));
-  const recent = comparable.filter(city => forecastFreshness(city.issuedAt,now).status==="RECENT");
-  const stale = comparable.filter(city => forecastFreshness(city.issuedAt,now).status==="STALE");
+  const recent = comparable.filter(city => capturedForecastFreshness(city.issuedAt,city.capturedAt,now).status==="RECENT");
+  const stale = comparable.filter(city => capturedForecastFreshness(city.issuedAt,city.capturedAt,now).status==="STALE");
   const issue = recent.map(city=>city.issuedAt).sort((a,b)=>Date.parse(b)-Date.parse(a))[0] ?? null;
   const expiry = calendarData?.mcx?.contracts?.[0]?.expiry ?? null;
   const storageAge = storage ? (now-Date.parse(storage.period))/86400000 : null;
   const reports: Factor[] = [
     {label:"US weather revisions", status:recent.length?"CITY_SAMPLE":stale.length?"STALE":comparable.length?"INVALID":"UNAVAILABLE",
-     detail:`${recent.length} city forecasts issued in the past 24 hours with matched dates. Demand weighting unavailable.`, asOf:issue},
+     detail:`${recent.length} city forecasts issued and captured in the past 24 hours with matched dates. Demand weighting unavailable.`, asOf:issue},
     {label:"EIA storage",status:storageAge===null?"UNAVAILABLE":storageAge<0?"INVALID":storageAge>14?"STALE":"PUBLISHED_WEEKLY",
      detail:storage?`${storage.inventoryBcf} Bcf · ${storage.netChangeBcf} Bcf weekly · ${storage.surplusBcf} Bcf vs published five-year average`:"Official release unavailable",
      asOf:storage?.period??null},

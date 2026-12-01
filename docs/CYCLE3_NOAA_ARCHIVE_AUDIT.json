@@ -1,0 +1,60 @@
+{
+  "counts": {
+    "zip_files_read": 78,
+    "temperature_records": 69800,
+    "documented_gap_records": 2,
+    "daily_records": 17448
+  },
+  "sources": {
+    "weather year - daily.zip": "927dc86d679c88c8672c55b257b4089cfd9bb951a72969d975b27569582582a9",
+    "2026.zip": "0e5df0d5446a5e5383daec8941f272fb96ba6a3af50fdb7129a08d79058edf1b",
+    "falcon-weather-2022-11.zip": "bca5c859d2958cca82d08cbfddd8fe24f78f68d5f0faad74121e19f25855cd30",
+    "falcon-weather-daily.zip": "30be0627159b1cf259fdb81e42077a86939a2d619fe00440d9b476772db6d0b1",
+    "falcon-weather-monthly.zip": "9d968736b48da9f30b8be5450e5ecbaaa51e6d00498326e7c393de54a6becdd9",
+    "falcon-weather-temperatures.zip": "68413f235125a9f70f916e77dc060fe8d234bc227d304a4b2d935e85e81972df"
+  },
+  "coverage": {
+    "temperature": {
+      "keys": 57280,
+      "cities": [
+        "Chicago",
+        "Houston",
+        "Minneapolis",
+        "New York"
+      ],
+      "target_days": 1790,
+      "first": "2022-01-02",
+      "last": "2026-11-27",
+      "conflicting_keys": 0,
+      "availability_labels": 0,
+      "unique_by_target_year": {
+        "2022": 11616,
+        "2023": 11680,
+        "2024": 11712,
+        "2025": 11680,
+        "2026": 10592
+      }
+    },
+    "daily": {
+      "keys": 14320,
+      "cities": [
+        "Chicago",
+        "Houston",
+        "Minneapolis",
+        "New York"
+      ],
+      "target_days": 1790,
+      "first": "2022-01-02",
+      "last": "2026-11-27",
+      "conflicting_keys": 0,
+      "availability_labels": 0,
+      "unique_by_target_year": {
+        "2022": 2904,
+        "2023": 2920,
+        "2024": 2928,
+        "2025": 2920,
+        "2026": 2648
+      }
+    }
+  }
+}
