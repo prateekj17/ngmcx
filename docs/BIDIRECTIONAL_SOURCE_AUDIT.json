@@ -1,0 +1,375 @@
+{
+  "status": "EXPLORED_HISTORY_ONLY",
+  "publicReferenceThrough": "2024-04-05",
+  "mcxOriginalSha256": "4ada2017fcddb5504c0375009d061eed37fff4f839e2518f0296f0560a8f609a",
+  "mcxSupplementSha256": "fc9210cd5bdfdbb9460c32fe24b04ede488a28eb1da4a3080318c8cbd09cbb05",
+  "reconciledInputSha256": "a3b4278fbb2ddd158da6dc97f2bd16cd4152de165cc06689c4bc01825a8249cf",
+  "eiaSha256": "bfd2a12b1a60e3eb25e3caefbff63f5a98f32fbc42a1a9b105983d0ede27b4a4",
+  "fxSha256": "f7808b8da3818bd8dea8e899da3bc64a994dd38f211b46ec2fb6284e7036637f",
+  "bearishFundamentals": "PUBLICATION_EVIDENCE_UNAVAILABLE",
+  "audit": [
+    {
+      "sample": "RECONCILED_TECHNICAL",
+      "product": "MIXED",
+      "portfolio": "COMBINED",
+      "coverage": {
+        "usable": 0,
+        "missing": 1292
+      },
+      "integrity": {
+        "crossPeriod": 0,
+        "missingEntry": 0,
+        "missingExit": 3,
+        "expiryExit": 0,
+        "ambiguousBars": 0,
+        "invalidRisk": 0
+      },
+      "selectedDays": 1312,
+      "exceptions": 8,
+      "closed": 3314
+    },
+    {
+      "sample": "RECONCILED_FIXED",
+      "product": "MIXED",
+      "portfolio": "COMBINED",
+      "coverage": {
+        "usable": 0,
+        "missing": 1292
+      },
+      "integrity": {
+        "crossPeriod": 0,
+        "missingEntry": 0,
+        "missingExit": 4,
+        "expiryExit": 0,
+        "ambiguousBars": 0,
+        "invalidRisk": 0
+      },
+      "selectedDays": 1312,
+      "exceptions": 10,
+      "closed": 3835
+    },
+    {
+      "sample": "PUBLIC_REFERENCE",
+      "product": "MIXED",
+      "portfolio": "COMBINED",
+      "coverage": {
+        "usable": 607,
+        "missing": 2
+      },
+      "integrity": {
+        "crossPeriod": 0,
+        "missingEntry": 0,
+        "missingExit": 0,
+        "expiryExit": 106,
+        "ambiguousBars": 0,
+        "invalidRisk": 0
+      },
+      "selectedDays": 629,
+      "exceptions": 116,
+      "closed": 1837
+    },
+    {
+      "sample": "BEARISH_SUPPLEMENT",
+      "product": "MIXED",
+      "portfolio": "COMBINED",
+      "coverage": {
+        "usable": 0,
+        "missing": 1292
+      },
+      "integrity": {
+        "crossPeriod": 0,
+        "missingEntry": 0,
+        "missingExit": 3,
+        "expiryExit": 0,
+        "ambiguousBars": 0,
+        "invalidRisk": 0
+      },
+      "selectedDays": 1312,
+      "exceptions": 6,
+      "closed": 1225
+    },
+    {
+      "sample": "BEARISH_SUPPLEMENT",
+      "product": "NATURALGAS",
+      "portfolio": "COMBINED",
+      "coverage": {
+        "usable": 0,
+        "missing": 1292
+      },
+      "integrity": {
+        "crossPeriod": 0,
+        "missingEntry": 0,
+        "missingExit": 3,
+        "expiryExit": 0,
+        "ambiguousBars": 0,
+        "invalidRisk": 0
+      },
+      "selectedDays": 1312,
+      "exceptions": 6,
+      "closed": 1225
+    },
+    {
+      "sample": "BEARISH_SUPPLEMENT",
+      "product": "NATGASMINI",
+      "portfolio": "COMBINED",
+      "coverage": {
+        "usable": 0,
+        "missing": 937
+      },
+      "integrity": {
+        "crossPeriod": 0,
+        "missingEntry": 0,
+        "missingExit": 3,
+        "expiryExit": 0,
+        "ambiguousBars": 0,
+        "invalidRisk": 0
+      },
+      "selectedDays": 957,
+      "exceptions": 6,
+      "closed": 889
+    },
+    {
+      "sample": "RECONCILED_TECHNICAL",
+      "product": "MIXED",
+      "portfolio": "LONG",
+      "coverage": {
+        "usable": 0,
+        "missing": 1292
+      },
+      "integrity": {
+        "crossPeriod": 0,
+        "missingEntry": 0,
+        "missingExit": 3,
+        "expiryExit": 0,
+        "ambiguousBars": 0,
+        "invalidRisk": 0
+      },
+      "selectedDays": 1312,
+      "exceptions": 8,
+      "closed": 2965
+    },
+    {
+      "sample": "RECONCILED_FIXED",
+      "product": "MIXED",
+      "portfolio": "LONG",
+      "coverage": {
+        "usable": 0,
+        "missing": 1292
+      },
+      "integrity": {
+        "crossPeriod": 0,
+        "missingEntry": 0,
+        "missingExit": 4,
+        "expiryExit": 0,
+        "ambiguousBars": 0,
+        "invalidRisk": 0
+      },
+      "selectedDays": 1312,
+      "exceptions": 10,
+      "closed": 3022
+    },
+    {
+      "sample": "PUBLIC_REFERENCE",
+      "product": "MIXED",
+      "portfolio": "LONG",
+      "coverage": {
+        "usable": 607,
+        "missing": 2
+      },
+      "integrity": {
+        "crossPeriod": 0,
+        "missingEntry": 0,
+        "missingExit": 1,
+        "expiryExit": 53,
+        "ambiguousBars": 0,
+        "invalidRisk": 0
+      },
+      "selectedDays": 629,
+      "exceptions": 54,
+      "closed": 1062
+    },
+    {
+      "sample": "BEARISH_SUPPLEMENT",
+      "product": "MIXED",
+      "portfolio": "LONG",
+      "coverage": {
+        "usable": 0,
+        "missing": 1292
+      },
+      "integrity": {
+        "crossPeriod": 0,
+        "missingEntry": 0,
+        "missingExit": 2,
+        "expiryExit": 0,
+        "ambiguousBars": 0,
+        "invalidRisk": 0
+      },
+      "selectedDays": 1312,
+      "exceptions": 4,
+      "closed": 578
+    },
+    {
+      "sample": "BEARISH_SUPPLEMENT",
+      "product": "NATURALGAS",
+      "portfolio": "LONG",
+      "coverage": {
+        "usable": 0,
+        "missing": 1292
+      },
+      "integrity": {
+        "crossPeriod": 0,
+        "missingEntry": 0,
+        "missingExit": 2,
+        "expiryExit": 0,
+        "ambiguousBars": 0,
+        "invalidRisk": 0
+      },
+      "selectedDays": 1312,
+      "exceptions": 4,
+      "closed": 578
+    },
+    {
+      "sample": "BEARISH_SUPPLEMENT",
+      "product": "NATGASMINI",
+      "portfolio": "LONG",
+      "coverage": {
+        "usable": 0,
+        "missing": 937
+      },
+      "integrity": {
+        "crossPeriod": 0,
+        "missingEntry": 0,
+        "missingExit": 2,
+        "expiryExit": 0,
+        "ambiguousBars": 0,
+        "invalidRisk": 0
+      },
+      "selectedDays": 957,
+      "exceptions": 4,
+      "closed": 414
+    },
+    {
+      "sample": "RECONCILED_TECHNICAL",
+      "product": "MIXED",
+      "portfolio": "SHORT",
+      "coverage": {
+        "usable": 0,
+        "missing": 1292
+      },
+      "integrity": {
+        "crossPeriod": 0,
+        "missingEntry": 0,
+        "missingExit": 0,
+        "expiryExit": 0,
+        "ambiguousBars": 0,
+        "invalidRisk": 0
+      },
+      "selectedDays": 1312,
+      "exceptions": 0,
+      "closed": 349
+    },
+    {
+      "sample": "RECONCILED_FIXED",
+      "product": "MIXED",
+      "portfolio": "SHORT",
+      "coverage": {
+        "usable": 0,
+        "missing": 1292
+      },
+      "integrity": {
+        "crossPeriod": 0,
+        "missingEntry": 0,
+        "missingExit": 0,
+        "expiryExit": 0,
+        "ambiguousBars": 0,
+        "invalidRisk": 0
+      },
+      "selectedDays": 1312,
+      "exceptions": 0,
+      "closed": 819
+    },
+    {
+      "sample": "PUBLIC_REFERENCE",
+      "product": "MIXED",
+      "portfolio": "SHORT",
+      "coverage": {
+        "usable": 607,
+        "missing": 2
+      },
+      "integrity": {
+        "crossPeriod": 0,
+        "missingEntry": 0,
+        "missingExit": 0,
+        "expiryExit": 90,
+        "ambiguousBars": 0,
+        "invalidRisk": 0
+      },
+      "selectedDays": 629,
+      "exceptions": 100,
+      "closed": 1125
+    },
+    {
+      "sample": "BEARISH_SUPPLEMENT",
+      "product": "MIXED",
+      "portfolio": "SHORT",
+      "coverage": {
+        "usable": 0,
+        "missing": 1292
+      },
+      "integrity": {
+        "crossPeriod": 0,
+        "missingEntry": 0,
+        "missingExit": 1,
+        "expiryExit": 0,
+        "ambiguousBars": 0,
+        "invalidRisk": 0
+      },
+      "selectedDays": 1312,
+      "exceptions": 2,
+      "closed": 648
+    },
+    {
+      "sample": "BEARISH_SUPPLEMENT",
+      "product": "NATURALGAS",
+      "portfolio": "SHORT",
+      "coverage": {
+        "usable": 0,
+        "missing": 1292
+      },
+      "integrity": {
+        "crossPeriod": 0,
+        "missingEntry": 0,
+        "missingExit": 1,
+        "expiryExit": 0,
+        "ambiguousBars": 0,
+        "invalidRisk": 0
+      },
+      "selectedDays": 1312,
+      "exceptions": 2,
+      "closed": 648
+    },
+    {
+      "sample": "BEARISH_SUPPLEMENT",
+      "product": "NATGASMINI",
+      "portfolio": "SHORT",
+      "coverage": {
+        "usable": 0,
+        "missing": 937
+      },
+      "integrity": {
+        "crossPeriod": 0,
+        "missingEntry": 0,
+        "missingExit": 1,
+        "expiryExit": 0,
+        "ambiguousBars": 0,
+        "invalidRisk": 0
+      },
+      "selectedDays": 957,
+      "exceptions": 2,
+      "closed": 477
+    }
+  ],
+  "combinedDecompositionsVerified": 191,
+  "summaryRows": 1069,
+  "regimeRows": 1318
+}

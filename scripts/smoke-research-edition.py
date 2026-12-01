@@ -7,7 +7,7 @@ import urllib.request
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 4399
 assert 1024 <= PORT <= 65535
 BASE = f"http://127.0.0.1:{PORT}"
-PAGES = ("/", "/intelligence", "/research-edition", "/market-events", "/storage",
+PAGES = ("/", "/intelligence", "/research-edition", "/directional-research", "/market-events", "/storage",
          "/storage-intelligence", "/weather", "/weather-intelligence", "/supply-demand", "/lab", "/vault")
 GET_PROTECTED = (
     "/api/cron/storage", "/api/refresh", "/api/vault/audit", "/api/weather/revisions",
@@ -33,7 +33,7 @@ def get(path, method="GET", bad_token=False):
 with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
     for path, (status, body) in zip(PAGES, pool.map(get, PAGES)):
         assert status == 200, (path, status)
-        if path == "/research-edition":
+        if path in ("/research-edition", "/directional-research"):
             assert "NO TRADE — EDGE INSUFFICIENT".encode() in body
 
 checks = [*((path, "GET") for path in GET_PROTECTED), *((path, "POST") for path in POST_PROTECTED)]

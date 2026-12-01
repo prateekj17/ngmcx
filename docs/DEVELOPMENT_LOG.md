@@ -65,3 +65,9 @@ Existing app/storage-intelligence/page.tsx and app/api/vault/storage-intelligenc
 - Added hash-bound forward replay with fixed costs and sizing, signal dispositions, deterministic barrier/horizon/expiry exits and shared base/stress evidence. Preserved legacy research outputs. All 452 committed rows reproduced at table precision.
 - Verified official 2026 MCX contract specification and selected day/night holiday entries. Retrieved official MCXCCL SPAN snapshot and indexed 12 risk references. No claimed historical margin or rollover fill.
 - Added Research Edition page, CI configuration, adversarial tests and authorization smoke. Local optimized build, clean security audit, loopback and fixture checks passed. Hosted CI, live scheduler receipts, actual Neon capacity and independent forward evidence remain outstanding. [Cycle 5 report](CYCLE5_DEVELOPMENT_REPORT.md).
+
+## 2026-12-01 IST — Bidirectional futures research supplement
+- Branch `falcon-bidirectional-research` based on `3349397`. Registered separate bearish hypotheses before replay. The Cycle 5 UAT branch and frozen forward protocol stay unchanged.
+- Source-audited strategy directions and reproduced 452 historical rows. Exported independent side-only and combined portfolios, side decompositions, regime breakdowns, Standard/Mini runs, and an always-short comparator. All 191 combined P&L/count decompositions reconcile.
+- Both sides of five-session momentum were negative in examined 2026. Resistance rejection remained positive after stress in the mixed three periods on a total of 24 closed trades. Mini-only results were mixed. The full tables retain unsuccessful cases. Bearish fundamentals lacked verified matched publication vintages.
+- Added separate qualification cards and tested short-side barriers, gaps, margins, sizing and costs. No direction qualified. See [bidirectional report](BIDIRECTIONAL_DEVELOPMENT_REPORT.md).

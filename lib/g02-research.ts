@@ -2,7 +2,7 @@ export type ResearchBar={day:string;expiry:string;symbol:string;record:Record<st
 export type StrategyIntent = {
  strategy:string; horizon:number; signalDay:string; entryDay:string; symbol:string; expiry:string; side:1|-1;
 };
-export type ClosedStrategyTrade = StrategyIntent & {exitDay:string; netInr:number; stressNetInr:number; regime:string};
+export type ClosedStrategyTrade = StrategyIntent & {exitDay:string; netInr:number; stressNetInr:number; regime:string; trend:"BULLISH"|"BEARISH"|"SIDEWAYS"; season:"WINTER"|"OTHER"};
 export type DailyReference={day:string;value:number};
 
 export type ExecutionException = {
@@ -25,6 +25,19 @@ export type ExpirySensitivity = {
  minPriorVolumeLots: number;
 };
 
+export const strategySets = {
+ FIXED_HYPOTHESES:["volatility_breakout","momentum_20","mean_reversion","winter_long","always_long"],
+ TECHNICAL_ONLY:["trend_pullback","exhaustion_reversal","always_long"],
+ FULL:["global_momentum","global_divergence","trend_pullback","exhaustion_reversal"],
+} as const;
+export const bearishHypotheses=["bearish_breakdown","bearish_momentum","resistance_rejection","always_short"] as const;
+export type DirectionalReplayOptions={
+ side:"LONG"|"SHORT"|"COMBINED";
+ product?:"NATURALGAS"|"NATGASMINI";
+ includeBearishHypotheses?:boolean;
+ horizon?:5;
+};
+
 export function runG02(
  rows:readonly ResearchBar[], us:DailyReference[], fx:DailyReference[],
  mode:"FULL"|"TECHNICAL_ONLY"|"FIXED_HYPOTHESES"="FULL",
@@ -34,6 +47,7 @@ export function runG02(
  observeIntent?:(intent:StrategyIntent)=>void,
  observeClose?:(trade:ClosedStrategyTrade)=>void,
  observePlan?:(plan:Omit<StrategyIntent,"entryDay">&{averageRange:number})=>void,
+ directional?:DirectionalReplayOptions,
 ) {
  if(sensitivity && (!Number.isInteger(sensitivity.calendarDays) || sensitivity.calendarDays<1
   || ![sensitivity.roundTripSlippagePoints,sensitivity.roundTripFeesInr,sensitivity.minPriorVolumeLots]
@@ -51,7 +65,7 @@ export function runG02(
  const sessions=[...new Set([...groups.values()].flat().map(a=>a.day))].sort();
  const nextSession=new Map(sessions.slice(0,-1).map((d,i)=>[d,sessions[i+1]]));
  for(const g of groups.values())for(const a of g){
- if(!valid(a)||!Number.isFinite(rank(a))||!Number.isFinite(oiRank(a))||oiRank(a)<=0)continue;
+ if((directional?.product&&a.symbol!==directional.product)||!valid(a)||!Number.isFinite(rank(a))||!Number.isFinite(oiRank(a))||oiRank(a)<=0)continue;
  const b=universe.get(a.day);
  if(!b||rank(a)>rank(b)||(rank(a)===rank(b)&&oiRank(a)>oiRank(b)))universe.set(a.day,a);
  }
@@ -59,9 +73,8 @@ export function runG02(
  const integrity={crossPeriod:0,missingEntry:0,missingExit:0,expiryExit:0,ambiguousBars:0,invalidRisk:0};
  const periodOf=(d:string)=>cohort==="CALENDAR_YEAR"?d.slice(0,4)
    :d<"2025-01-01"?"development":d<"2026-01-01"?"validation":"examined_2026";
- const names=mode==="FIXED_HYPOTHESES"?["volatility_breakout","momentum_20","mean_reversion","winter_long","always_long"]:
-  mode==="TECHNICAL_ONLY"?["trend_pullback","exhaustion_reversal","always_long"]:["global_momentum","global_divergence","trend_pullback","exhaustion_reversal"];
- const horizons=mode==="FIXED_HYPOTHESES"?[1,5,10]:[1,2,3,5,10];
+ const names=[...strategySets[mode],...(directional?.includeBearishHypotheses?bearishHypotheses:[])];
+ const horizons=directional?.horizon?[5]:mode==="FIXED_HYPOTHESES"?[1,5,10]:[1,2,3,5,10];
  const books:Record<string,{trades:number;wins:number;losses:number;net:number;peak:number;drawdown:number;stressNet:number;stressPeak:number;stressDrawdown:number;lastDay:string;overlapSkipped:number;unresolved:number;grossGain:number;grossLoss:number;sumNetSquared:number;topNet:number}>={};
  const audit={selectedDays:universe.size,insufficientHistory:0,invalidHistory:0,missingExecutionSignals:0,invalidExecutionSignals:0,pendingSignals:0};
  for(const a of universe.values()){const g=groups.get(a.symbol+"|"+a.expiry)!;if(g.indexOf(a)<20)audit.insufficientHistory++;}
@@ -100,13 +113,17 @@ export function runG02(
  mean_reversion:older>0&&recent<=older&&sd>0&&Math.abs(close-mean)>=2*sd?Math.sign(mean-close):0,
  winter_long:month>=11||month<=2?1:0,
  always_long:1,
+ always_short:-1,
+ bearish_breakdown:breakout===-1&&older>0&&recent<=0.75*older?-1:0,
+ bearish_momentum:mediumReturn<=-0.05?-1:0,
+ resistance_rejection:span>0&&high>=upper&&close<upper&&close<open&&(close-low)/span<=0.25?-1:0,
  global_momentum:direction,
  global_divergence:direction&&direction*local<0?direction:0,
  trend_pullback:efficiency>=0.35&&close<closes[19]&&close>mean?1:efficiency<=-0.35&&close>closes[19]&&close<mean?-1:0,
  exhaustion_reversal:span>0&&avgRange>0&&span>=2*avgRange?(close<mean&&close>open&&(close-low)/span>=0.75?1:close>mean&&close<open&&(high-close)/span>=0.75?-1:0):0
  };
  for(const name of names)for(const horizon of horizons){
- const dir=signals[name];if(!dir)continue;
+ const dir=signals[name];if(!dir||(directional?.side==="LONG"&&dir<0)||(directional?.side==="SHORT"&&dir>0))continue;
  if(observePlan)observePlan({strategy:name,horizon,signalDay:c.day,symbol:c.symbol,expiry:c.expiry,side:dir>0?1:-1,averageRange:avgRange});
  if(observeIntent&&expected&&expected<c.expiry){
   observeIntent({strategy:name,horizon,signalDay:c.day,entryDay:expected,symbol:c.symbol,expiry:c.expiry,side:dir>0?1:-1});
@@ -159,7 +176,9 @@ export function runG02(
  const fees=sensitivity?.roundTripFeesInr??100;
  const net=(dir*(exit-entry)-slippage)*units-fees,stress=net-slippage*units-fees;
  if(observeClose)observeClose({strategy:name,horizon,signalDay:c.day,entryDay:expected,
-  symbol:c.symbol,expiry:c.expiry,side:dir>0?1:-1,exitDay:end,netInr:net,stressNetInr:stress,regime});
+  symbol:c.symbol,expiry:c.expiry,side:dir>0?1:-1,exitDay:end,netInr:net,stressNetInr:stress,regime,
+  trend:mediumReturn>=0.05?"BULLISH":mediumReturn<=-0.05?"BEARISH":"SIDEWAYS",
+  season:month>=11||month<=2?"WINTER":"OTHER"});
  b.lastDay=end;b.trades++;b.net+=net;b.peak=Math.max(b.peak,b.net);b.drawdown=Math.max(b.drawdown,b.peak-b.net);
  b.stressNet+=stress;b.stressPeak=Math.max(b.stressPeak,b.stressNet);b.stressDrawdown=Math.max(b.stressDrawdown,b.stressPeak-b.stressNet);
  b.sumNetSquared+=net**2;

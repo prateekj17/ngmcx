@@ -27,7 +27,10 @@ export default function ResearchEdition(){
     <section className="space-y-3">
       <h2 className="text-xl font-semibold">Research and risk</h2>
       <p>Historical comparisons are exploratory. Prospective qualification is pending. The reconciled legacy research has 169 expiry-boundary exits and six dataset-end exceptions across strategy and horizon cases.</p>
-      <a href="/lab">Open strategy research</a>
+      <div className="flex flex-wrap gap-5">
+        <a href="/lab">Open strategy research</a>
+        <a href="/directional-research">Open directional research</a>
+      </div>
     </section>
     <section className="space-y-3">
       <h2 className="text-xl font-semibold">Release checks pending</h2>
