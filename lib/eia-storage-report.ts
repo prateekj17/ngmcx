@@ -40,6 +40,10 @@ export function parseEiaReport(raw: string) {
   const netChangeBcf = series.calculated?.net_change;
   if (!Number.isFinite(fiveYearAverageBcf) || fiveYearAverageBcf <= 0
     || !Number.isFinite(netChangeBcf)) throw new Error("Invalid EIA comparisons");
+  // For total Lower 48 inventory, weekly net change should reconcile with the
+  // two corresponding weekly values. A mismatch is not silently accepted.
+  if (Math.abs((inventoryBcf - priorInventoryBcf) - netChangeBcf) > 0.000001)
+    throw new Error("EIA weekly net change does not reconcile");
 
   return {
     period, inventoryBcf, priorInventoryBcf, yearAgoBcf,
