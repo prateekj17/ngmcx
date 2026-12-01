@@ -59,3 +59,9 @@ Existing app/storage-intelligence/page.tsx and app/api/vault/storage-intelligenc
 - Connected fixed signals to the funded exposure ledger with independent source manifests. Added prospective and independent factor tools, publication/revision guards, CFTC and supply-demand cards and a restricted read-only storage inventory.
 - Independently regenerated all 452 committed historical result rows. Recorded five-session momentum deterioration by season, volatility and side without retuning. No strategy qualified.
 - Embedded PostgreSQL checks exercised storage authorization, duplicate capture and revision/reversion. Audit scope stopped short of live Neon and Vercel scheduler verification. The execution, margin and availability gaps remain explicit. [Cycle 4 report](CYCLE4_DEVELOPMENT_REPORT.md).
+
+## 2026-12-01 IST — Cycle 5 Research Edition candidate
+- Branch `falcon-cycle5-research-rc` based on `13058b7`. Commit titled “Prepare Research Edition and enforce deterministic paper execution”.
+- Added hash-bound forward replay with fixed costs and sizing, signal dispositions, deterministic barrier/horizon/expiry exits and shared base/stress evidence. Preserved legacy research outputs. All 452 committed rows reproduced at table precision.
+- Verified official 2026 MCX contract specification and selected day/night holiday entries. Retrieved official MCXCCL SPAN snapshot and indexed 12 risk references. No claimed historical margin or rollover fill.
+- Added Research Edition page, CI configuration, adversarial tests and authorization smoke. Local optimized build, clean security audit, loopback and fixture checks passed. Hosted CI, live scheduler receipts, actual Neon capacity and independent forward evidence remain outstanding. [Cycle 5 report](CYCLE5_DEVELOPMENT_REPORT.md).

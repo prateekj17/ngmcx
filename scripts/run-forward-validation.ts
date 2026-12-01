@@ -1,28 +1,29 @@
 import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
-import {replayStrategyExposure} from "../lib/strategy-exposure";
+import {replayDeterministicPaper,type FrozenPaperPolicy,type PublishedCalendar,type PublishedEvidence} from "../lib/deterministic-paper";
 import {validateForward} from "../lib/forward-validation";
+import {fixedStrategies} from "../lib/strategy-exposure";
 
-const path=process.argv[2];
-if(!path)throw Error("Supply a paper execution manifest");
-const raw=readFileSync(path);
-const m=JSON.parse(raw.toString("utf8")) as {
- evidence:Omit<Parameters<typeof validateForward>[2],"manifestSha256"|"initialCapitalInr">;
- candidate:Parameters<typeof replayStrategyExposure>;
- benchmark:Parameters<typeof replayStrategyExposure>;
-};
-if(m.candidate[2]!==m.benchmark[2])throw Error("Starting capital must match");
-function run(args:Parameters<typeof replayStrategyExposure>){
- const [strategy,rows,capital,contracts,sessions]=args;
- const stressed=sessions.map(session=>({...session,actions:session.actions.map(action=>{
-  if(action.kind==="OPEN")return {...action,position:{...action.position,fill:{...action.position.fill,costInr:2*action.position.fill.costInr}}};
-  if(action.kind==="CLOSE")return {...action,fill:{...action.fill,costInr:2*action.fill.costInr}};
-  return {...action,close:{...action.close,costInr:2*action.close.costInr},open:{...action.open,costInr:2*action.open.costInr}};
- })}));
- return {base:replayStrategyExposure(strategy,rows,capital,contracts,sessions),
-  stressed:replayStrategyExposure(strategy,rows,capital,contracts,stressed)};
+const [strategy,policyPath,policySha,calendarPath,calendarSha,marketPath,marketSha]=process.argv.slice(2);
+if(process.argv.length!==9||!fixedStrategies.some(name=>name===strategy&&name!=="always_long")){
+  throw Error("Supply a candidate strategy and three path/SHA-256 pairs for the frozen policy, exchange calendar and market evidence");
 }
-const manifestSha256=createHash("sha256").update(raw).digest("hex");
-console.log(JSON.stringify({manifestSha256,...validateForward(run(m.candidate),run(m.benchmark),{
- ...m.evidence,manifestSha256,initialCapitalInr:m.candidate[2],
-})},null,2));
+function pinned<T>(path:string,expected:string):T{
+  const raw=readFileSync(path);
+  if(!/^[0-9a-f]{64}$/.test(expected)||createHash("sha256").update(raw).digest("hex")!==expected){
+    throw Error("Source fingerprint mismatch");
+  }
+  return JSON.parse(raw.toString("utf8")) as T;
+}
+
+const policy=pinned<FrozenPaperPolicy>(policyPath,policySha);
+if(policy.calendarSha256!==calendarSha)throw Error("Calendar differs from the frozen policy fingerprint");
+const calendar=pinned<PublishedCalendar>(calendarPath,calendarSha);
+const market=pinned<PublishedEvidence>(marketPath,marketSha);
+const candidate=replayDeterministicPaper(strategy as typeof fixedStrategies[number],policy,calendar,market);
+const benchmark=replayDeterministicPaper("always_long",policy,calendar,market);
+const manifestSha256=createHash("sha256").update([strategy,policySha,calendarSha,marketSha].join("\n")).digest("hex");
+console.log(JSON.stringify({manifestSha256,policySha,calendarSha,marketSha,
+  ...validateForward(candidate,benchmark,{...policy,manifestSha256}),
+  priceModel:candidate.priceModel,candidate,benchmark,
+},null,2));

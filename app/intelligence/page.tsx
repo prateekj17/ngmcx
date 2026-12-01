@@ -24,6 +24,7 @@ export default function IntelligencePage() {
 
   return <main style={{maxWidth:1060,margin:"auto",padding:24}}>
     <nav style={{display:"flex",gap:16,flexWrap:"wrap"}}>
+      <a href="/research-edition">Research Edition</a>
       <a href="/">FALCON NG</a><a href="/storage-intelligence">Storage</a>
       <a href="/weather-intelligence">Weather</a><a href="/market-events">Calendar</a>
       <a href="/supply-demand">Supply and demand</a>

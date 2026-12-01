@@ -33,6 +33,7 @@ export function runG02(
  sensitivity?:ExpirySensitivity,
  observeIntent?:(intent:StrategyIntent)=>void,
  observeClose?:(trade:ClosedStrategyTrade)=>void,
+ observePlan?:(plan:Omit<StrategyIntent,"entryDay">&{averageRange:number})=>void,
 ) {
  if(sensitivity && (!Number.isInteger(sensitivity.calendarDays) || sensitivity.calendarDays<1
   || ![sensitivity.roundTripSlippagePoints,sensitivity.roundTripFeesInr,sensitivity.minPriorVolumeLots]
@@ -106,6 +107,7 @@ export function runG02(
  };
  for(const name of names)for(const horizon of horizons){
  const dir=signals[name];if(!dir)continue;
+ if(observePlan)observePlan({strategy:name,horizon,signalDay:c.day,symbol:c.symbol,expiry:c.expiry,side:dir>0?1:-1,averageRange:avgRange});
  if(observeIntent&&expected&&expected<c.expiry){
   observeIntent({strategy:name,horizon,signalDay:c.day,entryDay:expected,symbol:c.symbol,expiry:c.expiry,side:dir>0?1:-1});
  }

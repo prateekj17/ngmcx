@@ -1,0 +1,69 @@
+{
+  "status": "RISK_PARAMETER_REFERENCES_ONLY",
+  "file_day": "2026-12-01",
+  "archive_sha256": "c1b333e7f07bb8a164ffd062eefcda7b0359ffa875b2ca6fe35675c33648af25",
+  "member": "MCXRPF-20261201-0610-01-I.spn",
+  "member_sha256": "5b096f6925b4df4ecf932f6b443dc971d63c3afd9d7746414ab4d6a342da3ad3",
+  "rows": [
+    {
+      "product": "NATGASMINI",
+      "expiry": "2026-12-28",
+      "risk_parameter_p_inr": "314.70"
+    },
+    {
+      "product": "NATGASMINI",
+      "expiry": "2027-01-25",
+      "risk_parameter_p_inr": "282.60"
+    },
+    {
+      "product": "NATGASMINI",
+      "expiry": "2027-02-23",
+      "risk_parameter_p_inr": "223.90"
+    },
+    {
+      "product": "NATGASMINI",
+      "expiry": "2027-03-25",
+      "risk_parameter_p_inr": "223.80"
+    },
+    {
+      "product": "NATGASMINI",
+      "expiry": "2027-04-27",
+      "risk_parameter_p_inr": "229.00"
+    },
+    {
+      "product": "NATGASMINI",
+      "expiry": "2027-05-25",
+      "risk_parameter_p_inr": "221.20"
+    },
+    {
+      "product": "NATURALGAS",
+      "expiry": "2026-12-28",
+      "risk_parameter_p_inr": "314.60"
+    },
+    {
+      "product": "NATURALGAS",
+      "expiry": "2027-01-25",
+      "risk_parameter_p_inr": "282.60"
+    },
+    {
+      "product": "NATURALGAS",
+      "expiry": "2027-02-23",
+      "risk_parameter_p_inr": "223.50"
+    },
+    {
+      "product": "NATURALGAS",
+      "expiry": "2027-03-25",
+      "risk_parameter_p_inr": "223.60"
+    },
+    {
+      "product": "NATURALGAS",
+      "expiry": "2027-04-27",
+      "risk_parameter_p_inr": "228.40"
+    },
+    {
+      "product": "NATURALGAS",
+      "expiry": "2027-05-25",
+      "risk_parameter_p_inr": "221.20"
+    }
+  ]
+}

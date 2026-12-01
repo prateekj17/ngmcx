@@ -1,0 +1,50 @@
+name: FALCON Research Edition checks
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main, scorpio-ng-2.0, falcon-cycle5-research-rc]
+
+permissions:
+  contents: read
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm audit --audit-level=low
+      - run: npm run lint
+      - name: Research and import regression suites
+        run: |
+          npx tsc --strict --skipLibCheck --esModuleInterop --target ES2022 --module commonjs --outDir /tmp/falcon-tests tests/*.test.ts
+          node --test /tmp/falcon-tests/tests/*.test.js
+          python -m pip install pandas==2.2.3 lxml==5.3.2 openpyxl==3.1.5 xlrd==2.0.1
+          python -m unittest discover -s tests -p 'test_*.py'
+      - run: npm run build
+      - name: Isolated optimized-server smoke and authorization checks
+        env:
+          REFRESH_SECRET: ci-local-fixture
+          CRON_SECRET: ci-local-cron-fixture
+          EIA_API_KEY: ci-local-key-fixture
+          DATABASE_URL: postgresql://fixture:fixture@127.0.0.1:1/fixture
+        run: |
+          npm run start -- --hostname 127.0.0.1 --port 4399 >/tmp/falcon-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..15}; do
+            if curl -fsS http://127.0.0.1:4399/research-edition >/dev/null; then break; fi
+            sleep 1
+          done
+          python scripts/smoke-research-edition.py 4399

@@ -1,7 +1,8 @@
+import { deterministicEnrollmentEnd } from "./deterministic-paper";
 import type { replayStrategyExposure } from "./strategy-exposure";
 
 type Exposure = ReturnType<typeof replayStrategyExposure>;
-type PaperRun = {base:Exposure; stressed:Exposure};
+type PaperRun = {base:Exposure; stressed:Exposure; fundingExceptions?:readonly unknown[]};
 type ProtocolEvidence = {
   frozenAt:string; manifestSha256:string; protocolCommit:string; seed:number; initialCapitalInr:number;
 };
@@ -43,10 +44,17 @@ export function validateForward(candidate:PaperRun, benchmark:PaperRun, evidence
   if(first<="2026-12-01"||Date.parse(first)<=Date.parse(evidence.frozenAt)) throw Error("Evaluation overlaps frozen or examined history");
 
   const reasons:string[]=[];
+  const enrollmentEnd=deterministicEnrollmentEnd(candidate,benchmark,evidence.initialCapitalInr);
+  if(!enrollmentEnd){
+    reasons.push("Shared deterministic calendar, capital and execution evidence required");
+  }
+  if(runs.some(run=>run.unmatchedCandidates>0)||[candidate,benchmark].some(run=>run.fundingExceptions?.length)){
+    reasons.push("Unresolved signal disposition or missing/insufficient session funding evidence");
+  }
   const anniversary=new Date(first);
   anniversary.setUTCFullYear(anniversary.getUTCFullYear()+1);
   const closes=candidate.base.realizedByDay.filter(fill=>fill.kind==="CLOSE").length;
-  if(Date.parse(last)<anniversary.valueOf())reasons.push("Under 12 calendar months");
+  if(Date.parse(enrollmentEnd??last)<anniversary.valueOf())reasons.push("Under 12 calendar months");
   if(closes<60)reasons.push("Under 60 completed executions");
   if(runs.some(run=>run.exceptions.length||run.unresolvedPositions.length||
     run.equity.some(mark=>mark.equityInr===null||mark.requiredMarginInr===null||
