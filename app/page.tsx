@@ -1,2 +1,10 @@
-import Dashboard from "@/components/Dashboard";
-export default function Page(){return <><nav style={{padding:"12px 24px"}} aria-label="Research"><a href="/intelligence">Market intelligence</a></nav><Dashboard/></>}
+import IntelligenceTerminal from "@/components/IntelligenceTerminal";
+
+export const metadata = {
+  title: "FALCON NG | Natural Gas Intelligence Terminal",
+  description: "MCX Natural Gas research, contract history, fundamentals and source health.",
+};
+
+export default function Page() {
+  return <IntelligenceTerminal />;
+}

@@ -71,3 +71,8 @@ Existing app/storage-intelligence/page.tsx and app/api/vault/storage-intelligenc
 - Source-audited strategy directions and reproduced 452 historical rows. Exported independent side-only and combined portfolios, side decompositions, regime breakdowns, Standard/Mini runs, and an always-short comparator. All 191 combined P&L/count decompositions reconcile.
 - Both sides of five-session momentum were negative in examined 2026. Resistance rejection remained positive after stress in the mixed three periods on a total of 24 closed trades. Mini-only results were mixed. The full tables retain unsuccessful cases. Bearish fundamentals lacked verified matched publication vintages.
 - Added separate qualification cards and tested short-side barriers, gaps, margins, sizing and costs. No direction qualified. See [bidirectional report](BIDIRECTIONAL_DEVELOPMENT_REPORT.md).
+
+## 2026-12-01 IST — V1 Intelligence Terminal
+- Branch `falcon-v1-intelligence-terminal` based on `6427e4b`. Moved the legacy manual dashboard to `/manual-workspace` and promoted a new terminal root with responsive sidebar, contract selection, OHLC/volume, SMA 20, linked research, separate directional qualification and source freshness.
+- Built the dated chart snapshot from the existing audited and reconciled MCX files. Integrated source status through the existing intelligence API. No strategy, data ingestion, authentication, production change or trading qualification.
+- See [V1 integration report](V1_TERMINAL_INTEGRATION.md) for UAT checks, archive provenance, test outcomes and rollback.
