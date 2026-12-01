@@ -22,3 +22,5 @@ assert.equal(report.publicationTime, null);
 assert.throws(() => parseEiaReport(JSON.stringify({...release, current_week: "2026-02-30"})));
 assert.throws(() => parseEiaReport(JSON.stringify({...release, series: [...release.series, ...release.series]})));
 assert.throws(() => parseEiaReport(JSON.stringify({...release, series: [{...release.series[0], unitsshort: "mcf"}]})));
+
+assert.throws(() => parseEiaReport(JSON.stringify({...release, series: [{...release.series[0], calculated:{"5yr-avg": 3778, net_change: -25}}]})), /does not reconcile/);
