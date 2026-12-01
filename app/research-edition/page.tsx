@@ -4,11 +4,7 @@ export const metadata = {title:"FALCON NG V1 Research Edition"};
 
 export default function ResearchEdition(){
   return <main className="mx-auto max-w-5xl space-y-8 px-6 py-10">
-    <nav className="flex flex-wrap gap-5" aria-label="Research edition">
-      <a href="/intelligence">Market intelligence</a>
-      <a href="/market-events">Market events</a>
-      <a href="/vault">Data health</a>
-    </nav>
+
     <header className="space-y-2">
       <p>V1 release candidate</p>
       <h1 className="text-3xl font-semibold">FALCON NG Research Edition</h1>

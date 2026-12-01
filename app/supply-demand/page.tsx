@@ -9,7 +9,7 @@ export default function SupplyDemand(){
  useEffect(()=>{void load();},[]);
  const panel={background:"#111e30",border:"1px solid #26364b",borderRadius:12,padding:20};
  return <main style={{background:"#08111f",color:"#e2e8f0",minHeight:"100vh",padding:24,fontFamily:"system-ui"}}><div style={{maxWidth:1250,margin:"auto"}}>
- <a href="/" style={{color:"#7dd3fc"}}>← FALCON NG</a><h1 style={{fontSize:30,fontWeight:700}}>Supply &amp; Demand Intelligence</h1><p style={{color:"#94a3b8"}}>EIA monthly US natural gas statistics · Bcf/day</p>
+ <h1 style={{fontSize:30,fontWeight:700}}>Supply &amp; Demand Intelligence</h1><p style={{color:"#94a3b8"}}>EIA monthly US natural gas statistics · Bcf/day</p>
  <button disabled={busy} onClick={()=>void load()} style={{background:"#164e63",color:"white",padding:"10px 18px",borderRadius:8,margin:"16px 0"}}>{busy?"Refreshing…":"Refresh data"}</button>
  {error&&<p role="alert" style={{color:"#fbbf24"}}>{error}</p>}
  {data&&<><p>{data.available}/4 indicators available · {data.status} · Retrieved {new Date(data.retrievedAt).toLocaleString()}</p><p style={{color:"#fbbf24",margin:"12px 0"}}>{data.warning}</p>

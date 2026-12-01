@@ -10,7 +10,7 @@ export default function Weather(){
  const panel={background:"#111e30",border:"1px solid #26364b",borderRadius:12,padding:20};
  const f=(v:number)=>v.toFixed(1);
  return <main style={{background:"#08111f",color:"#e2e8f0",minHeight:"100vh",padding:28,fontFamily:"system-ui",fontSize:16,lineHeight:1.5}}><div style={{maxWidth:1250,margin:"auto"}}>
- <a href="/" style={{color:"#7dd3fc"}}>← FALCON NG</a><h1 style={{fontSize:30,fontWeight:700,margin:"16px 0 4px"}}>US Weather Intelligence</h1><p style={{color:"#94a3b8"}}>NOAA / NWS · Regional heating and cooling demand indicators</p>
+ <h1 style={{fontSize:30,fontWeight:700,margin:"16px 0 4px"}}>US Weather Intelligence</h1><p style={{color:"#94a3b8"}}>NOAA / NWS · Regional heating and cooling demand indicators</p>
  <button disabled={busy} onClick={()=>void load()} style={{background:"#164e63",color:"white",padding:"10px 18px",borderRadius:8,margin:"16px 0"}}>{busy?"Refreshing…":"Refresh forecasts"}</button>
  {error&&<p role="alert" style={{color:"#fbbf24"}}>{error}</p>}
  {data&&<><p>{data.available}/{data.total} locations available · {data.status} · Retrieved {new Date(data.retrievedAt).toLocaleString()}</p>

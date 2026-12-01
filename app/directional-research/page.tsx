@@ -1,3 +1,6 @@
+import {readFileSync} from "node:fs";
+import {join} from "node:path";
+import ResearchEvidence from "@/components/ResearchEvidence";
 import {NO_TRADE} from "@/lib/research-decision";
 
 export const metadata={title:"Directional futures research | FALCON NG"};
@@ -10,12 +13,8 @@ const directions=[
 ];
 
 export default function DirectionalResearch(){
-  return <main className="mx-auto max-w-5xl space-y-8 px-6 py-10">
-    <nav className="flex flex-wrap gap-5" aria-label="Research navigation">
-      <a href="/research-edition">Research Edition</a>
-      <a href="/intelligence">Market intelligence</a>
-      <a href="/lab">Historical research</a>
-    </nav>
+  return <main className="ft-module space-y-6">
+
     <header className="space-y-2">
       <h1 className="text-3xl font-semibold">Directional futures research</h1>
       <p>MCX Natural Gas and Natural Gas Mini</p>
@@ -32,5 +31,6 @@ export default function DirectionalResearch(){
       <p>Independent forward evidence, dated margins and executable fill records are required for either side.</p>
       <p>Historical research compares long-only, short-only and combined runs with always-long, always-short and cash.</p>
     </section>
+  <ResearchEvidence csv={readFileSync(join(process.cwd(),"docs/BIDIRECTIONAL_SUMMARY.csv"),"utf8")}/>
   </main>;
 }

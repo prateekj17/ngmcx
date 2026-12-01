@@ -8,7 +8,7 @@ PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 4399
 assert 1024 <= PORT <= 65535
 BASE = f"http://127.0.0.1:{PORT}"
 PAGES = ("/", "/intelligence", "/research-edition", "/directional-research", "/market-events", "/storage",
-         "/storage-intelligence", "/weather", "/weather-intelligence", "/supply-demand", "/lab", "/vault", "/manual-workspace")
+         "/storage-intelligence", "/weather", "/weather-intelligence", "/supply-demand", "/lab", "/vault", "/manual-workspace", "/markets", "/opportunity-scanner", "/positioning", "/risk", "/journal")
 GET_PROTECTED = (
     "/api/cron/storage", "/api/refresh", "/api/vault/audit", "/api/weather/revisions",
     "/api/vault/mcx", "/api/vault/mcx-history", "/api/vault/nymex-history",

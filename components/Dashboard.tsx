@@ -10,8 +10,8 @@ const initial:MarketInputs={mcxPrice:293,henryHub:3.2,usdInr:88.5,previousClose:
 const initialScores:Scores={fundamental:12,weather:10,storage:7,supplyDemand:8,technical:7,positioning:2,eventRisk:2};
 const scoreFields:[keyof Scores,string,number][]=[["fundamental","Fundamental",25],["weather","Weather",20],["storage","Storage",15],["supplyDemand","Supply / demand",15],["technical","Technical",15],["positioning","Positioning",5],["eventRisk","Geopolitical / event",5]];
 const money=(n:number)=>new Intl.NumberFormat("en-IN",{maximumFractionDigits:2}).format(n);
-export default function Dashboard(){
- const [tab,setTab]=useState("overview"),[market,setMarket]=useState(initial),[scores,setScores]=useState(initialScores);
+export default function Dashboard({initialTab="overview"}:{initialTab?:string}){
+ const [tab,setTab]=useState(initialTab),[market,setMarket]=useState(initial),[scores,setScores]=useState(initialScores);
  const [confirmed,setConfirmed]=useState(false),[eventRisk,setEventRisk]=useState(false),[sourcesState,setSourcesState]=useState<any[]>([]);
  const [side,setSide]=useState<"LONG"|"SHORT">("LONG"),[entry,setEntry]=useState(294),[stop,setStop]=useState(289),[target,setTarget]=useState(304),[risk,setRisk]=useState(5000),[lot,setLot]=useState(1250);
  const [journal,setJournal]=useState<JournalEntry[]>([]);

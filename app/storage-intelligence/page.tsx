@@ -15,7 +15,7 @@ export default function StorageIntelligence(){
  const path=(key:"bcf"|"fiveYearAverageBcf"|"lastYearBcf")=>{let open=false;return h.map((r,i)=>{const v=r[key];if(v==null){open=false;return "";}const s=(open?"L":"M")+x(i)+" "+y(v);open=true;return s;}).join(" ");};
  const cards=p?[["Latest inventory",fmt(p.bcf)+" Bcf"],["Weekly net change",fmt(p.weeklyChangeBcf)+" Bcf"],["Calculated five-year baseline",fmt(p.fiveYearAverageBcf,1)+" Bcf"],["Seasonal surplus / deficit",fmt(p.surplusBcf,1)+" Bcf"],["Seasonal deviation",fmt(p.surplusPct,2)+"%"],["Year-on-year change",fmt(p.yearOnYearPct,2)+"%"]]:[];
  return <main style={{background:"#08111f",color:"#e2e8f0",minHeight:"100vh",padding:"28px",fontFamily:"system-ui"}}>
- <div style={{maxWidth:1200,margin:"auto"}}><a href="/" style={{color:"#7dd3fc"}}>← FALCON NG</a><h1>Storage Intelligence</h1><p style={{color:"#94a3b8"}}>US Lower 48 working gas · EIA / Neon archive</p>
+ <div style={{maxWidth:1200,margin:"auto"}}><h1>Storage Intelligence</h1><p style={{color:"#94a3b8"}}>US Lower 48 working gas · EIA / Neon archive</p>
  <button onClick={()=>void load()} disabled={loading} style={{padding:10,background:"#164e63",color:"white",border:0,borderRadius:6}}>{loading?"Refreshing…":"Refresh data"}</button>
  {error&&<p role="alert" style={{color:"#fbbf24"}}>{error}</p>}
  {p&&data&&<><p>Week ending {p.period} · {data.freshness} · {data.archiveSelection??"Archive selection unreported"} · Retrieved {new Date(data.retrievedAt).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST"}</p>

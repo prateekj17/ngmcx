@@ -39,7 +39,7 @@ export default function Vault(){
  {s.name in thresholds&&<><p>Last capture: {ist(r.last_capture)}</p><p style={{color:freshness(r.last_capture,data?.checked_at||"",thresholds[s.name]).color}}>{freshness(r.last_capture,data?.checked_at||"",thresholds[s.name]).label}</p></>}
  </div>)}</section>;}
  return <main style={{maxWidth:1250,margin:"auto",padding:24,color:"#e2e8f0",background:"#0b1220",minHeight:"100vh"}}>
- <a href="/" style={{color:"#93c5fd"}}>← Dashboard</a>
+
  <p style={{color:"#94a3b8",letterSpacing:3,marginTop:24}}>FALCON / SENTINEL</p>
  <h1 style={{fontSize:32,fontWeight:800}}>DATA VAULT 2.2</h1>
  <p>Database inventory and collection health · Refresh every 60 seconds</p>

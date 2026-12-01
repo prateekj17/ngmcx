@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  Activity, ArrowDownRight, ArrowUpRight, BarChart3, CalendarDays, ChevronDown, Database,
-  FlaskConical, Flame, Gauge, Layers, Menu, PanelLeftClose, RefreshCw, ShieldCheck, SlidersHorizontal,
+  Activity, ArrowDownRight, ArrowUpRight, ChevronDown, RefreshCw, ShieldCheck,
 } from "lucide-react";
 import snapshot from "@/lib/terminal-snapshot.json";
+import useMarketArchive from "./useMarketArchive";
 import { NO_TRADE, type Factor } from "@/lib/research-decision";
 import "./intelligence-terminal.css";
 
@@ -19,12 +19,6 @@ const month = new Intl.DateTimeFormat("en-IN", {month: "short", year: "numeric",
 const day = new Intl.DateTimeFormat("en-IN", {day: "2-digit", month: "short", timeZone:"UTC"});
 const formatDay = (value: string) => day.format(new Date(value));
 const price = (value: number) => formatPrice.format(value);
-const nav = [
-  {label:"Overview", href:"/", icon:Gauge}, {label:"Market intelligence",href:"/intelligence",icon:Activity},
-  {label:"Market events",href:"/market-events",icon:CalendarDays}, {label:"Directional research",href:"/directional-research",icon:BarChart3},
-  {label:"Strategy lab",href:"/lab",icon:FlaskConical}, {label:"Research edition",href:"/research-edition",icon:Layers},
-  {label:"Data vault",href:"/vault",icon:Database}, {label:"Manual workspace",href:"/manual-workspace",icon:SlidersHorizontal},
-];
 const sourceLinks: Record<string,string> = {
   "US weather revisions":"/weather-intelligence", "EIA storage":"/storage-intelligence",
   "EIA supply and demand":"/supply-demand", "CFTC managed money positioning":"/intelligence",
@@ -107,8 +101,6 @@ function CandleChart({bars, average, active, setActive}: {bars: Bar[]; average: 
 }
 
 export default function IntelligenceTerminal() {
-  const [collapsed,setCollapsed]=useState(false);
-  const [mobileOpen,setMobileOpen]=useState(false);
   const [product,setProduct]=useState("NATURALGAS");
   const [expiry,setExpiry]=useState(snapshot.contracts.find(c=>c.symbol==="NATURALGAS")?.expiry??"");
   const [range,setRange]=useState(30);
@@ -135,7 +127,8 @@ export default function IntelligenceTerminal() {
     return ()=>{disposed=true;window.clearTimeout(timeout);controller.abort();};
   },[attempt]);
 
-  const contracts=snapshot.contracts.filter(contract=>contract.symbol===product);
+  const {archive,connection}=useMarketArchive();
+  const contracts=archive.contracts.filter(contract=>contract.symbol===product);
   const contract=contracts.find(item=>item.expiry===expiry)??contracts[0];
   const bars=useMemo(()=>(contract?.bars??[]) as Bar[],[contract]);
   const visible=useMemo(()=>bars.slice(-range),[bars,range]);
@@ -151,25 +144,8 @@ export default function IntelligenceTerminal() {
   const keyFactors=["EIA storage","US weather revisions","CFTC managed money positioning"];
   const refreshed=data?new Date(data.asOf).toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" IST":null;
 
-  return <div className={`ft-shell ${collapsed?"ft-collapsed":""}`}>
-    <aside id="ft-sidebar" className={`ft-sidebar ${mobileOpen?"ft-mobile-open":""}`}>
-      <Link className="ft-brand" href="/" aria-label="FALCON NG Overview">
-        <span className="ft-brand-mark"><Flame size={22}/></span><span className="ft-nav-label"><b>FALCON NG</b><small>INTELLIGENCE TERMINAL</small></span>
-      </Link>
-      <nav aria-label="Terminal navigation" className="ft-nav">
-        {nav.map(({icon:Icon,href,label})=><Link key={href} href={href} title={label} aria-label={label} aria-current={href==="/"?"page":undefined}>
-          <Icon size={17} aria-hidden/><span className="ft-nav-label">{label}</span>
-        </Link>)}
-      </nav>
-      <div className="ft-sidebar-footer">
-        <ShieldCheck size={17} aria-hidden/><span className="ft-nav-label">Research only</span>
-        <button type="button" className="ft-icon ft-desktop-toggle" aria-label={collapsed?"Expand sidebar":"Collapse sidebar"} aria-controls="ft-sidebar" aria-expanded={!collapsed} onClick={()=>setCollapsed(!collapsed)}><PanelLeftClose size={17}/></button>
-      </div>
-    </aside>
-    <main className="ft-main">
-      <div className="ft-topbar">
-        <button type="button" className="ft-icon ft-mobile-toggle" aria-label={mobileOpen?"Close navigation":"Open navigation"} aria-controls="ft-sidebar" aria-expanded={mobileOpen} onClick={()=>setMobileOpen(!mobileOpen)}><Menu size={20}/></button>
-        <div><span className="ft-top-section">Markets</span><span className="ft-top-separator">/</span><span>Natural gas</span></div>
+  return <main className="ft-overview">
+      <div className="ft-overview-status">
         <div className="ft-top-actions">
           <span className={`ft-tag ${statusClass(data?.databaseStatus??"UNAVAILABLE")}`}><span className="ft-dot"/>{loading?"Checking sources":failed?"Refresh unavailable":data?.databaseStatus==="OK"?"Vault reachable":"Vault unavailable"}</span>
           <button type="button" className="ft-icon" title="Refresh sources" aria-label="Refresh sources" disabled={loading} onClick={()=>{setLoading(true);setAttempt(attempt+1);}}><RefreshCw size={16}/></button>
@@ -182,13 +158,13 @@ export default function IntelligenceTerminal() {
         </header>
 
         <div className="ft-selectors">
-          <label>Product<span><select aria-label="Product" value={product} onChange={event=>{const value=event.target.value;setProduct(value);setExpiry(snapshot.contracts.find(c=>c.symbol===value)?.expiry??"");setActive(null);}}>
+          <label>Product<span><select aria-label="Product" value={product} onChange={event=>{const value=event.target.value;setProduct(value);setExpiry(archive.contracts.find(c=>c.symbol===value)?.expiry??"");setActive(null);}}>
             <option value="NATURALGAS">Natural Gas</option><option value="NATGASMINI">Natural Gas Mini</option>
           </select><ChevronDown size={14} aria-hidden/></span></label>
           <label>Contract expiry<span><select aria-label="Contract expiry" value={contract?.expiry??""} onChange={event=>{setExpiry(event.target.value);setActive(null);}}>
             {contracts.map(item=><option key={item.expiry} value={item.expiry}>{month.format(new Date(item.expiry))} · {formatDay(item.expiry)}</option>)}
           </select><ChevronDown size={14} aria-hidden/></span></label>
-          <span className="ft-tag caution">Historical archive · {formatDay(snapshot.through)} {snapshot.through.slice(0,4)}</span>
+          <span className="ft-tag caution">{archive.origin==="DATABASE"?"Database archive":"Snapshot fallback"} · {formatDay(archive.through)} {archive.through.slice(0,4)}</span>
         </div>
 
         <div className="ft-stats">
@@ -239,10 +215,11 @@ export default function IntelligenceTerminal() {
             <p className="ft-source-time">{refreshed?`Last successful check · ${refreshed}`:failed?"Source check unavailable":"Source check pending"}
               {failed?" · Refresh failed":loading?" · Refreshing":""}</p>
             <div className="ft-table-wrap"><table><thead><tr><th>Source</th><th>Status</th><th>Observation</th></tr></thead><tbody>
-              <tr><th scope="row">MCX bhavcopy</th><td><span className="ft-tag caution">Archived</span></td><td>{last?.[0]??snapshot.through}</td></tr>
+              <tr><th scope="row">MCX bhavcopy</th><td><span className="ft-tag caution">Archived · {connection.toLowerCase().replaceAll("_"," ")}</span></td><td>{last?.[0]??archive.through}</td></tr>
               {factors.map(factor=><tr key={factor.label}><th scope="row">{sourceLinks[factor.label]?<Link href={sourceLinks[factor.label]}>{factor.label}</Link>:factor.label}</th>
                 <td><span className={`ft-tag ${statusClass(factor.status)}`}>{statusLabel(factor.status)}</span></td><td>{factor.asOf??"—"}</td></tr>)}
             </tbody></table></div>
+            <p className="ft-source-time">Latest archive ingestion · {archive.ingestedAt??"Unavailable for packaged snapshot"}</p>
             {!factors.length&&<p className="ft-source-time">{loading?"Waiting for connected sources…":"Connected source details unavailable."}</p>}
           </section>
           <section className="ft-panel ft-research">
@@ -254,6 +231,5 @@ export default function IntelligenceTerminal() {
           </section>
         </div>
       </div>
-    </main>
-  </div>;
+    </main>;
 }

@@ -76,3 +76,9 @@ Existing app/storage-intelligence/page.tsx and app/api/vault/storage-intelligenc
 - Branch `falcon-v1-intelligence-terminal` based on `6427e4b`. Moved the legacy manual dashboard to `/manual-workspace` and promoted a new terminal root with responsive sidebar, contract selection, OHLC/volume, SMA 20, linked research, separate directional qualification and source freshness.
 - Built the dated chart snapshot from the existing audited and reconciled MCX files. Integrated source status through the existing intelligence API. No strategy, data ingestion, authentication, production change or trading qualification.
 - See [V1 integration report](V1_TERMINAL_INTEGRATION.md) for UAT checks, archive provenance, test outcomes and rollback.
+
+## 2026-12-01 IST — V1.1 Terminal Integration and UAT corrections
+- Branch `falcon-v1-1-terminal-integration` based on `3416729`. Commit titled “Persist terminal navigation and integrate V1.1 research workflows”.
+- App shell now provides four persistent navigation groups across 16 modules. Integrated date-aligned contract curves/spreads, committed directional metrics and filters, a research-only risk calculator, journal workspace and CFTC route. Preserved earlier intelligence and manual routes.
+- Added an opt-in, read-only validated MCX archive path and snapshot validation. The disabled endpoint returned 503 and the snapshot regenerated identically. Database success and source unavailability were checked with browser fixtures.
+- TypeScript, production build, 22 Node test entries, seven Python tests, local authorization checks and desktop/mobile Chromium QA passed. Regenerated 452 committed historical results. Hosted operations and original audit-ID mapping remain outstanding. See [V1.1 UAT report](V1_1_UAT_INTEGRATION.md).
