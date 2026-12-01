@@ -1,0 +1,7 @@
+export function forecastFreshness(issuedAt: string | null, now: number) {
+  const issued = typeof issuedAt === "string" && /(?:Z|[+-]\d\d:\d\d)$/.test(issuedAt)
+    ? Date.parse(issuedAt) : NaN;
+  const ageHours = (now - issued) / 3600000;
+  if (!Number.isFinite(ageHours) || ageHours < 0) return {status:"INVALID" as const, ageHours:null};
+  return {status:ageHours <= 24 ? "RECENT" as const : "STALE" as const, ageHours};
+}

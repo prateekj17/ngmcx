@@ -3,7 +3,9 @@
 import { useEffect, useState } from "react";
 import { NO_TRADE, type Factor } from "@/lib/research-decision";
 
-type Intelligence = {asOf:string; decision:string; factors:Factor[]; blockers:string[]};
+type Intelligence = {asOf:string; decision:string; factors:Factor[]; blockers:string[]; calendarStatus:string;
+  contracts:{symbol:string;expiry:string;last_observation:string}[];
+  upcoming:{name:string;next:string;source:string}[]};
 
 export default function IntelligencePage() {
   const [data,setData] = useState<Intelligence|null>(null);
@@ -35,6 +37,16 @@ export default function IntelligencePage() {
           <h2>{factor.label}</h2><p>{factor.status.replaceAll("_"," ")}{factor.asOf&&` · ${factor.asOf}`}</p><p>{factor.detail}</p>
         </section>)}
       </div>
+      <h2>Upcoming published events</h2>
+      {data.upcoming.length ? <ul>{data.upcoming.map(event=><li key={event.name}>
+        {event.name} · {new Date(event.next).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})} IST · <a href={event.source}>Source</a>
+      </li>)}</ul> : <p>Awaiting a verified upcoming schedule.</p>}
+      <h2>MCX contract archive</h2>
+      {data.contracts.length ? <table><thead><tr><th>Contract</th><th>Archive expiry</th><th>Last observation</th></tr></thead>
+        <tbody>{data.contracts.map(contract=><tr key={contract.symbol+contract.expiry}><td>{contract.symbol}</td>
+          <td>{contract.expiry}</td><td>{contract.last_observation}</td></tr>)}</tbody></table>
+        : <p>Archive coverage {data.calendarStatus.toLowerCase()}.</p>}
+      <p><a href="/lab">Strategy research</a> · <a href="/vault">Data coverage and system health</a></p>
       <h2>Decision blockers</h2>
       <ul>{data.blockers.map(blocker=><li key={blocker}>{blocker}</li>)}</ul>
     </>}

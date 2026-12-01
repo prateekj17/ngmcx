@@ -11,8 +11,12 @@ export async function GET() {
     const sql = neon(url);
     const ready = await sql`SELECT to_regclass('public.falcon_eia_storage_observations') IS NOT NULL AS ready`;
     const raw = ready[0].ready ? await sql`SELECT DISTINCT ON (period) period::text AS period, bcf::float8 AS bcf FROM falcon_eia_storage_observations ORDER BY period DESC, id DESC` : [];
-    const fallback = raw.length ? raw : await sql`SELECT DISTINCT ON (period) period::text AS period, bcf::float8 AS bcf FROM falcon_eia_storage_vintages ORDER BY period DESC, first_seen_at DESC, bcf DESC`;
-    const rows: Observation[] = fallback.map(r=>({period:String(r.period),bcf:Number(r.bcf)}));
+    const vintageTable = await sql`SELECT to_regclass('public.falcon_eia_storage_vintages') IS NOT NULL AS ready`;
+    const vintages = vintageTable[0].ready ? await sql`SELECT DISTINCT ON (period) period::text AS period,
+      bcf::float8 AS bcf FROM falcon_eia_storage_vintages ORDER BY period DESC, first_seen_at DESC, bcf DESC` : [];
+    const observations = new Map([...vintages,...raw].map(r=>[String(r.period),Number(r.bcf)]));
+    const rows: Observation[] = Array.from(observations,([period,bcf])=>({period,bcf}))
+      .sort((a,b)=>b.period.localeCompare(a.period));
     if (!rows.length || rows.some(r=>!Number.isFinite(r.bcf)||r.bcf<0||!Number.isFinite(Date.parse(r.period)))) throw Error("Invalid data");
     const byDate = new Map(rows.map(r=>[r.period,r.bcf]));
     function compare(row:Observation) {
@@ -37,15 +41,18 @@ export async function GET() {
     }
     const latest=compare(rows[0]);
     const published=await fetchEiaReport().catch(()=>null);
-    const official=published?.report ?? null;
+    const reportTable = published ? null : await sql`SELECT to_regclass('public.falcon_eia_storage_reports') IS NOT NULL AS ready`;
+    const archived = reportTable?.[0].ready ? await sql`SELECT report FROM falcon_eia_storage_reports
+      ORDER BY period DESC,captured_at DESC,sha256 DESC LIMIT 1` : [];
+    const official=published?.report ?? archived[0]?.report ?? null;
     const reconciliation=official?.period===latest.period ? {
       inventoryDeltaBcf: latest.bcf-official.inventoryBcf,
       benchmarkDeltaBcf: latest.fiveYearAverageBcf===null ? null : latest.fiveYearAverageBcf-official.fiveYearAverageBcf,
     } : null;
     const ageDays=(Date.now()-Date.parse(latest.period))/DAY;
     return NextResponse.json({status:"OK",source:"Neon archive of EIA Lower 48 working gas storage",units:"Bcf",
-      archiveSelection:raw.length?"LATEST_RETRIEVAL":"FIRST_SEEN_FALLBACK",retrievedAt:new Date().toISOString(),observationAgeDays:Math.floor(ageDays),freshness:ageDays<0?"INVALID":ageDays>14?"STALE":"RECENT_OBSERVATION",
-      official, reconciliation, latest,history:rows.slice(0,52).reverse().map(compare),
+      archiveSelection:raw.length===rows.length?"LATEST_RETRIEVAL":raw.length?"LATEST_WITH_VINTAGE_FALLBACK":"FIRST_SEEN_FALLBACK",retrievedAt:new Date().toISOString(),observationAgeDays:Math.floor(ageDays),freshness:ageDays<0?"INVALID":ageDays>14?"STALE":"RECENT_OBSERVATION",
+      official, officialSource:published?"LIVE_REPORT":official?"ARCHIVED_REPORT":"UNAVAILABLE", reconciliation, latest,history:rows.slice(0,52).reverse().map(compare),
       methodology:"Nearest weekly observation within three days of each prior calendar-year anniversary; all five years required. Calculated comparison, not official EIA five-year benchmark.",
       warning:"Observation date is not release time. Archive may include revisions; latest retrieval selection captures observed reversions only when ingestion ran. Not point-in-time backtest data or a trading signal."});
   } catch {

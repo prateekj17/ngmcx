@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { forecastFreshness } from "@/lib/forecast-freshness";
 import { getDb } from "@/lib/db";
 import { fetchEiaReport } from "@/lib/eia-storage-report";
 import { researchDecision, type Factor } from "@/lib/research-decision";
@@ -40,17 +41,17 @@ export async function GET() {
     fundamentals().then(r => r.json()).catch(() => null),
     marketFactors(now),
   ]);
-  const comparable = (weatherData?.results ?? []).filter((city: {days: {hddDelta: number|null}[]}) =>
+  const cities: {issuedAt:string;days:{hddDelta:number|null}[]}[] = weatherData?.results ?? [];
+  const comparable = cities.filter(city =>
     city.days.some(day => day.hddDelta !== null));
-  const recent = comparable.filter((city: {capturedAt:string}) => {
-    const age = now-Date.parse(city.capturedAt);
-    return age >= 0 && age <= 24*3600000;
-  });
+  const recent = comparable.filter(city => forecastFreshness(city.issuedAt,now).status==="RECENT");
+  const stale = comparable.filter(city => forecastFreshness(city.issuedAt,now).status==="STALE");
+  const issue = recent.map(city=>city.issuedAt).sort((a,b)=>Date.parse(b)-Date.parse(a))[0] ?? null;
   const expiry = calendarData?.mcx?.contracts?.[0]?.expiry ?? null;
   const storageAge = storage ? (now-Date.parse(storage.period))/86400000 : null;
   const reports: Factor[] = [
-    {label:"US weather revisions", status:recent.length?"CITY_SAMPLE":comparable.length?"STALE":"UNAVAILABLE",
-     detail:`${recent.length} recently captured city samples with matched dates. Demand weighting unavailable.`, asOf:null},
+    {label:"US weather revisions", status:recent.length?"CITY_SAMPLE":stale.length?"STALE":comparable.length?"INVALID":"UNAVAILABLE",
+     detail:`${recent.length} city forecasts issued in the past 24 hours with matched dates. Demand weighting unavailable.`, asOf:issue},
     {label:"EIA storage",status:storageAge===null?"UNAVAILABLE":storageAge<0?"INVALID":storageAge>14?"STALE":"PUBLISHED_WEEKLY",
      detail:storage?`${storage.inventoryBcf} Bcf · ${storage.netChangeBcf} Bcf weekly · ${storage.surplusBcf} Bcf vs published five-year average`:"Official release unavailable",
      asOf:storage?.period??null},
@@ -60,5 +61,9 @@ export async function GET() {
      detail:"Production, consumption, power and LNG archive coverage",asOf:null},
     {label:"NYMEX futures",status:"QUALIFICATION_PENDING",detail:"Contract-level publication and rollover evidence pending",asOf:null},
   ];
-  return NextResponse.json({asOf:new Date(now).toISOString(), ...researchDecision(reports)}, {headers:{"Cache-Control":"no-store"}});
+  return NextResponse.json({asOf:new Date(now).toISOString(), ...researchDecision(reports),
+    calendarStatus:calendarData?.mcx?.status??"UNAVAILABLE",
+    contracts:calendarData?.mcx?.contracts??[],
+    upcoming:(calendarData?.events??[]).filter((event:{status:string})=>event.status==="OFFICIAL_SCHEDULE"),
+  }, {headers:{"Cache-Control":"no-store"}});
 }

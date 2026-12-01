@@ -14,12 +14,24 @@ export type ExecutionException = {
  stage:"ENTRY"|"EXIT";
 };
 
+export type ExpirySensitivity = {
+ calendarDays: number;
+ roundTripSlippagePoints: number;
+ roundTripFeesInr: number;
+ minPriorVolumeLots: number;
+};
+
 export function runG02(
  rows:readonly ResearchBar[], us:DailyReference[], fx:DailyReference[],
  mode:"FULL"|"TECHNICAL_ONLY"="FULL",
  cohort:"LEGACY"|"CALENDAR_YEAR"="LEGACY",
  exceptions?:ExecutionException[],
+ sensitivity?:ExpirySensitivity,
 ) {
+ if(sensitivity && (!Number.isInteger(sensitivity.calendarDays) || sensitivity.calendarDays<1
+  || ![sensitivity.roundTripSlippagePoints,sensitivity.roundTripFeesInr,sensitivity.minPriorVolumeLots]
+   .every(value=>Number.isFinite(value)&&value>=0))) throw Error("Invalid research execution assumptions");
+ const sensitivityAudit={expiryEntriesSkipped:0,liquidityEntriesSkipped:0,preExpiryCloses:0,crossPeriodAttributed:0};
  const lag=(a:DailyReference[],day:string)=>{const b=a.filter(r=>r.day<day).slice(-2);return b.length===2&&(Date.parse(day)-Date.parse(b[1].day))/86400000<=4&&(Date.parse(b[1].day)-Date.parse(b[0].day))/86400000<=4?b:null;};
  const coverage={usable:0,missing:0};
  type Bar=ResearchBar;
@@ -94,6 +106,9 @@ export function runG02(
  const blocked=last.get(name+"|"+horizon)??"";
  if(!expected){b.unresolved++;recordException("ENTRY",undefined,g[i+1],null);continue;}
  if(expected<=blocked){b.overlapSkipped++;continue;}
+ const expiryCutoff=Date.parse(c.expiry)-(sensitivity?.calendarDays??0)*86400000;
+ if(sensitivity&&Date.parse(expected)>=expiryCutoff){sensitivityAudit.expiryEntriesSkipped++;continue;}
+ if(sensitivity&&Number(c.record["Volume(Lots)"])<sensitivity.minPriorVolumeLots){sensitivityAudit.liquidityEntriesSkipped++;continue;}
  const n=g[i+1];
  if(!n||n.day!==expected||!valid(n)){b.unresolved++;integrity.missingEntry++;recordException("ENTRY",expected,n,null);continue;}
  const entry=Number(n.record.Open),stop=entry-dir*1.5*avgRange,target=entry+dir*3*avgRange;
@@ -109,13 +124,21 @@ export function runG02(
  if((dir>0?l<=stop:h>=stop)&&(dir>0?h>=target:l<=target))integrity.ambiguousBars++;
  if(dir>0?l<=stop:h>=stop){exit=stop;complete=true;break;}
  if(dir>0?h>=target:l<=target){exit=target;complete=true;break;}
+ if(sensitivity&&Date.parse(day)>=expiryCutoff){
+   exit=Number(bar.record.Close);complete=true;sensitivityAudit.preExpiryCloses++;break;
+ }
  if(j===horizon){exit=Number(bar.record.Close);complete=true;break;}
  }
  if(!complete){b.unresolved++;last.set(name+"|"+horizon,sessions[Math.min(sessions.length-1,sessions.indexOf(expected)+horizon-1)]);continue;}
  last.set(name+"|"+horizon,end);
- if(periodOf(end)!==period){integrity.crossPeriod++;continue;}
+ if(periodOf(end)!==period){
+  if(!sensitivity){integrity.crossPeriod++;continue;}
+  sensitivityAudit.crossPeriodAttributed++;
+ }
  const units=c.symbol==="NATURALGAS"?1250:250;
- const net=(dir*(exit-entry)-0.4)*units-100,stress=net-0.4*units-100;
+ const slippage=sensitivity?.roundTripSlippagePoints??0.4;
+ const fees=sensitivity?.roundTripFeesInr??100;
+ const net=(dir*(exit-entry)-slippage)*units-fees,stress=net-slippage*units-fees;
  b.lastDay=end;b.trades++;b.net+=net;b.peak=Math.max(b.peak,b.net);b.drawdown=Math.max(b.drawdown,b.peak-b.net);
  b.stressNet+=stress;b.stressPeak=Math.max(b.stressPeak,b.stressNet);b.stressDrawdown=Math.max(b.stressDrawdown,b.stressPeak-b.stressNet);
  b.sumNetSquared+=net**2;
@@ -129,5 +152,5 @@ export function runG02(
    return {group,...b,expectancy:mean,profitFactor:b.grossLoss?b.grossGain/b.grossLoss:null,
      winRate:b.trades?b.wins/b.trades:null,withoutBestTrade:b.trades?b.net-topNet:null,
      expectancyToTradeStdDev:variance&&variance>0&&mean!==null?mean/Math.sqrt(variance):null};
- }),mode,cohort,assumptions:["Fixed 1/2/3/5/10 session horizons; same original entry rules; global strategies require both lagged sources as in G01","Stop gaps filled at opening price; favorable target gaps capped at target; stop first on ambiguous bars","Same contract throughout; no rollover; unresolved positions excluded from P&L and block subsequent entries for planned horizon; this can bias results","Cross-period completed trades excluded and counted; closed-trade drawdown resets per period; integrity counters are strategy-horizon events, not unique trades or days","No margin or verified publication times; continuous roll effects unverified; costs illustrative; 2026 examined"]};
+ }),mode,cohort,...(sensitivity?{sensitivity,sensitivityAudit}:{}),assumptions:["Fixed 1/2/3/5/10 session horizons; same original entry rules; global strategies require both lagged sources as in G01","Stop gaps filled at opening price; favorable target gaps capped at target; stop first on ambiguous bars","Same contract throughout; no rollover; unresolved positions excluded from P&L and block subsequent entries for planned horizon; this can bias results",sensitivity?"Completed cross-period trades attributed to entry cohort; drawdown uses closed trades; calendar-day cutoff and archive sessions are exploratory":"Cross-period completed trades excluded and counted; closed-trade drawdown resets per period; integrity counters are strategy-horizon events, not unique trades or days","No margin or verified publication times; continuous roll effects unverified; costs illustrative; 2026 examined"]};
 }
