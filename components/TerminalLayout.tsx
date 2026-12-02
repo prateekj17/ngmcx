@@ -7,7 +7,7 @@ import { ChevronDown, Flame, Menu, PanelLeftClose, ShieldCheck } from "lucide-re
 import "./intelligence-terminal.css";
 
 const groups = [
-  ["Command Centre", [["Overview","/"],["Markets & Contracts","/markets"],["Opportunity Scanner","/opportunity-scanner"]]],
+  ["Command Centre", [["Overview","/"],["Flight Readiness","/flight"],["Markets & Contracts","/markets"],["Opportunity Scanner","/opportunity-scanner"]]],
   ["Market Intelligence", [["Market Overview","/intelligence"],["US Weather Intelligence","/weather-intelligence"],["EIA Storage & Inventory","/storage-intelligence"],["Supply & Demand","/supply-demand"],["CFTC Positioning","/positioning"],["Market Events","/market-events"]]],
   ["Quantitative Research", [["Directional Research","/directional-research"],["Strategy Lab","/lab"],["Research Edition","/research-edition"]]],
   ["Risk & Operations", [["Risk & Position Manager","/risk"],["Research Journal","/journal"],["Data Vault & Health","/vault"],["Manual Workspace","/manual-workspace"]]],

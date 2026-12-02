@@ -87,3 +87,9 @@ Existing app/storage-intelligence/page.tsx and app/api/vault/storage-intelligenc
 - Management provisionally accepted Phase 1–4 and practitioner deliverables and closed broad pre-launch discovery. Frozen findings, reproduction artifacts, negative evidence and prospective protocols are preserved.
 - Registered S01–S06 as deferred research candidates. Quantitative Research moves to implementation support, source qualification, numerical QA and UAT. See [closure and acceptance record](MISSION_TAKE_FLIGHT.md).
 - Owner-only V2.0 target is 6 December 2026 IST, pending authorized API ingestion, connected staging evidence and release acceptance. No trading recommendations or automated execution are authorized.
+
+## 2026-12-02 IST — FRR-01 isolated readiness candidate
+
+- Continued from Take Flight closure 0dd9b0a. Kept previous release branches and frozen studies intact.
+- Integrated the completed daily adapter, dedicated archive ledger, owner gate, Flight view and EWMA research context. Preserved the standalone Upstox intraday pilot and Quant references with tests.
+- Exercised the local synthetic path and regression checks. Authorized hosted and Upstox verification remain gated. See [FRR-01 traceability, blockers and rollback](FRR_01.md).

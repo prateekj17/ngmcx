@@ -157,3 +157,4 @@
 .ft-main > main {background:var(--bg)!important;min-width:0}
 .ft-main > main:not(.ft-overview) h1 {letter-spacing:-.025em}
 .ft-module form .btn {margin-block:12px}
+.ft-table-scroll {overflow-x:auto}

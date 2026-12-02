@@ -1,0 +1,8 @@
+{
+  "evidence_kind": "SYNTHETIC_ONLY",
+  "forecast_cases": [
+    {"product":"STANDARD","model":"EWMA","realized":-4,"previous":9,"config":{"decay":0.94},"variance_pct2":9.42,"band95_upper_pct":6.015525089},
+    {"product":"MINI","model":"STUDENT_T_GARCH","realized":-4,"previous":4,"config":{"omega":0.5,"alpha":0.1,"beta":0.8},"variance_pct2":5.3,"band95_upper_pct":4.600828622}
+  ],
+  "stress_case":{"side":1,"lot":250,"entry":300,"gap_pct":0,"follow_pct":0,"slippage_inr_mmbtu":0.4,"fees":100,"loss_inr":200}
+}

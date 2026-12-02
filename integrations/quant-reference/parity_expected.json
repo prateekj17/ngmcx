@@ -1,0 +1,83 @@
+{
+  "mode": "SYNTHETIC",
+  "policy_version": "case1",
+  "snapshots": [
+    {
+      "key": [
+        "SYNTH-1",
+        "MCX-JAN",
+        "NGF27",
+        "case1",
+        "2026-11-02T15:00:00+00:00"
+      ],
+      "product": "MINI",
+      "status": "VALID",
+      "reference_inr_mmbtu": "340.0",
+      "basis_inr_mmbtu": "2.0",
+      "source_ids": [
+        "0",
+        "1",
+        "2"
+      ],
+      "log_basis": 0.005865119452397316,
+      "prediction_target": {
+        "next_mcx_log_return": 0.023122417420854212,
+        "label_end": "2026-11-02T15:01:00+00:00"
+      }
+    },
+    {
+      "key": [
+        "SYNTH-1",
+        "MCX-JAN",
+        "NGF27",
+        "case1",
+        "2026-11-02T15:01:00+00:00"
+      ],
+      "product": "MINI",
+      "status": "VALID",
+      "reference_inr_mmbtu": "348.5",
+      "basis_inr_mmbtu": "1.5",
+      "source_ids": [
+        "0",
+        "1",
+        "2"
+      ],
+      "log_basis": 0.0042949242828802525,
+      "attribution": {
+        "hh": 0.024692612590371414,
+        "fx": 0.0,
+        "mcx": 0.023122417420854212,
+        "from": "2026-11-02T15:00:00+00:00"
+      },
+      "prediction_target": {
+        "next_mcx_log_return": 0.022599831917240992,
+        "label_end": "2026-11-02T15:02:00+00:00"
+      }
+    },
+    {
+      "key": [
+        "SYNTH-1",
+        "MCX-JAN",
+        "NGF27",
+        "case1",
+        "2026-11-02T15:02:00+00:00"
+      ],
+      "product": "MINI",
+      "status": "VALID",
+      "reference_inr_mmbtu": "357.0",
+      "basis_inr_mmbtu": "1.0",
+      "source_ids": [
+        "0",
+        "1",
+        "2"
+      ],
+      "log_basis": 0.0027972046210607004,
+      "attribution": {
+        "hh": 0.024097551579060524,
+        "fx": 0.0,
+        "mcx": 0.022599831917240992,
+        "from": "2026-11-02T15:01:00+00:00"
+      }
+    }
+  ]
+}

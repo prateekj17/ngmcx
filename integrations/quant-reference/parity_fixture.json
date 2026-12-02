@@ -1,0 +1,161 @@
+{
+  "mode": "SYNTHETIC",
+  "policy": {
+    "version": "case1",
+    "max_age_seconds": 60,
+    "max_skew_seconds": 5,
+    "bar_seconds": 60
+  },
+  "snapshots": [
+    {
+      "session": "SYNTH-1",
+      "product": "MINI",
+      "cutoff": "2026-11-02T15:00:00+00:00",
+      "mapping": {
+        "mcx_id": "MCX-JAN",
+        "ny_id": "NGF27",
+        "delivery": "2027-01",
+        "ny_delivery": "2027-01",
+        "effective_at": "2026-10-01T00:00:00+00:00",
+        "end_at": "2027-01-26T00:00:00+00:00",
+        "published_at": "2026-09-01T00:00:00+00:00",
+        "source_version": "case1"
+      },
+      "observations": [
+        {
+          "kind": "QUOTE_MID",
+          "instrument": "NGF27",
+          "event": "2026-11-02T15:00:00+00:00",
+          "available": "2026-11-02T15:00:00+00:00",
+          "received": "2026-11-02T15:00:00+00:00",
+          "price": "4.0",
+          "unit": "USD/MMBtu",
+          "revision": 0,
+          "source_id": "0"
+        },
+        {
+          "kind": "QUOTE_MID",
+          "instrument": "USDINR",
+          "event": "2026-11-02T15:00:00+00:00",
+          "available": "2026-11-02T15:00:00+00:00",
+          "received": "2026-11-02T15:00:00+00:00",
+          "price": "85",
+          "unit": "INR/USD",
+          "revision": 0,
+          "source_id": "1"
+        },
+        {
+          "kind": "QUOTE_MID",
+          "instrument": "MCX-JAN",
+          "event": "2026-11-02T15:00:00+00:00",
+          "available": "2026-11-02T15:00:00+00:00",
+          "received": "2026-11-02T15:00:00+00:00",
+          "price": "342",
+          "unit": "INR/MMBtu",
+          "revision": 0,
+          "source_id": "2"
+        }
+      ]
+    },
+    {
+      "session": "SYNTH-1",
+      "product": "MINI",
+      "cutoff": "2026-11-02T15:01:00+00:00",
+      "mapping": {
+        "mcx_id": "MCX-JAN",
+        "ny_id": "NGF27",
+        "delivery": "2027-01",
+        "ny_delivery": "2027-01",
+        "effective_at": "2026-10-01T00:00:00+00:00",
+        "end_at": "2027-01-26T00:00:00+00:00",
+        "published_at": "2026-09-01T00:00:00+00:00",
+        "source_version": "case1"
+      },
+      "observations": [
+        {
+          "kind": "QUOTE_MID",
+          "instrument": "NGF27",
+          "event": "2026-11-02T15:01:00+00:00",
+          "available": "2026-11-02T15:01:00+00:00",
+          "received": "2026-11-02T15:01:00+00:00",
+          "price": "4.1",
+          "unit": "USD/MMBtu",
+          "revision": 0,
+          "source_id": "0"
+        },
+        {
+          "kind": "QUOTE_MID",
+          "instrument": "USDINR",
+          "event": "2026-11-02T15:01:00+00:00",
+          "available": "2026-11-02T15:01:00+00:00",
+          "received": "2026-11-02T15:01:00+00:00",
+          "price": "85",
+          "unit": "INR/USD",
+          "revision": 0,
+          "source_id": "1"
+        },
+        {
+          "kind": "QUOTE_MID",
+          "instrument": "MCX-JAN",
+          "event": "2026-11-02T15:01:00+00:00",
+          "available": "2026-11-02T15:01:00+00:00",
+          "received": "2026-11-02T15:01:00+00:00",
+          "price": "350",
+          "unit": "INR/MMBtu",
+          "revision": 0,
+          "source_id": "2"
+        }
+      ]
+    },
+    {
+      "session": "SYNTH-1",
+      "product": "MINI",
+      "cutoff": "2026-11-02T15:02:00+00:00",
+      "mapping": {
+        "mcx_id": "MCX-JAN",
+        "ny_id": "NGF27",
+        "delivery": "2027-01",
+        "ny_delivery": "2027-01",
+        "effective_at": "2026-10-01T00:00:00+00:00",
+        "end_at": "2027-01-26T00:00:00+00:00",
+        "published_at": "2026-09-01T00:00:00+00:00",
+        "source_version": "case1"
+      },
+      "observations": [
+        {
+          "kind": "QUOTE_MID",
+          "instrument": "NGF27",
+          "event": "2026-11-02T15:02:00+00:00",
+          "available": "2026-11-02T15:02:00+00:00",
+          "received": "2026-11-02T15:02:00+00:00",
+          "price": "4.2",
+          "unit": "USD/MMBtu",
+          "revision": 0,
+          "source_id": "0"
+        },
+        {
+          "kind": "QUOTE_MID",
+          "instrument": "USDINR",
+          "event": "2026-11-02T15:02:00+00:00",
+          "available": "2026-11-02T15:02:00+00:00",
+          "received": "2026-11-02T15:02:00+00:00",
+          "price": "85",
+          "unit": "INR/USD",
+          "revision": 0,
+          "source_id": "1"
+        },
+        {
+          "kind": "QUOTE_MID",
+          "instrument": "MCX-JAN",
+          "event": "2026-11-02T15:02:00+00:00",
+          "available": "2026-11-02T15:02:00+00:00",
+          "received": "2026-11-02T15:02:00+00:00",
+          "price": "358",
+          "unit": "INR/MMBtu",
+          "revision": 0,
+          "source_id": "2"
+        }
+      ]
+    }
+  ]
+}
