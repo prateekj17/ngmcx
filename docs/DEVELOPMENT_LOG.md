@@ -82,3 +82,8 @@ Existing app/storage-intelligence/page.tsx and app/api/vault/storage-intelligenc
 - App shell now provides four persistent navigation groups across 16 modules. Integrated date-aligned contract curves/spreads, committed directional metrics and filters, a research-only risk calculator, journal workspace and CFTC route. Preserved earlier intelligence and manual routes.
 - Added an opt-in, read-only validated MCX archive path and snapshot validation. The disabled endpoint returned 503 and the snapshot regenerated identically. Database success and source unavailability were checked with browser fixtures.
 - TypeScript, production build, 22 Node test entries, seven Python tests, local authorization checks and desktop/mobile Chromium QA passed. Regenerated 452 committed historical results. Hosted operations and original audit-ID mapping remain outstanding. See [V1.1 UAT report](V1_1_UAT_INTEGRATION.md).
+
+## 2026-12-02 IST — Mission Take Flight
+- Management provisionally accepted Phase 1–4 and practitioner deliverables and closed broad pre-launch discovery. Frozen findings, reproduction artifacts, negative evidence and prospective protocols are preserved.
+- Registered S01–S06 as deferred research candidates. Quantitative Research moves to implementation support, source qualification, numerical QA and UAT. See [closure and acceptance record](MISSION_TAKE_FLIGHT.md).
+- Owner-only V2.0 target is 6 December 2026 IST, pending authorized API ingestion, connected staging evidence and release acceptance. No trading recommendations or automated execution are authorized.
