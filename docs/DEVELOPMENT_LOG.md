@@ -93,3 +93,9 @@ Existing app/storage-intelligence/page.tsx and app/api/vault/storage-intelligenc
 - Continued from Take Flight closure 0dd9b0a. Kept previous release branches and frozen studies intact.
 - Integrated the completed daily adapter, dedicated archive ledger, owner gate, Flight view and EWMA research context. Preserved the standalone Upstox intraday pilot and Quant references with tests.
 - Exercised the local synthetic path and regression checks. Authorized hosted and Upstox verification remain gated. See [FRR-01 traceability, blockers and rollback](FRR_01.md).
+
+## 2026-12-02 IST — FRR-02 corrective integration
+
+- Continued from FRR-01 82fe0be. Reproduced seven independent failures before edits and passed all 31 fixture checks after fixes to sizing, IST clock validation, revision ordering, international defaults and numerical input validation.
+- Reused the completed Upstox pilot and added a separate owner-only intraday reader with source/health provenance and complete-window 5m projection. Added manual position exposure and a synthetic immutable forecast/outcome ledger.
+- Existing history and prospective protocols preserved. Live Upstox, hosted owner/DB acceptance, scanner replay and production remain gated. See [FRR-02 defect register and handoff](FRR_02.md).

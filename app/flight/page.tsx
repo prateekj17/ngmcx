@@ -3,6 +3,7 @@
 import {useEffect,useState} from "react";
 import type {FlightSummary} from "@/lib/flight-ledger";
 import {NO_TRADE} from "@/lib/research-decision";
+import IntradayFlight from "@/components/IntradayFlight";
 
 export default function FlightPage(){
   const [state,setState]=useState<{status:string;mode?:string;contracts?:FlightSummary}>({status:"LOADING"});
@@ -14,6 +15,7 @@ export default function FlightPage(){
   },[]);
   return <main className="ft-module">
     <h1>Flight Readiness</h1>
+    <IntradayFlight/>
     <p>V2.0 Research Edition · {NO_TRADE}</p>
     <section className="ft-panel">
       <h2>Completed MCX daily candles</h2>
@@ -25,7 +27,7 @@ export default function FlightPage(){
         {["Product","Slot","Expiry","Session","Open","High","Low","Close","Volume","OI","SMA 20","Range","EWMA σ","95% return band","Provider timestamp","Database receipt"].map(label=><th key={label}>{label}</th>)}
       </tr></thead><tbody>{state.contracts.map(row=><tr key={row.key}>
         <td>{row.product}</td><td>{row.slot}</td><td>{row.expiry}</td><td>{row.day}</td>
-        <td>{row.open}</td><td>{row.high}</td><td>{row.low}</td><td>{row.close}</td><td>{row.volume}</td>
+        <td>{row.open}</td><td>{row.high}</td><td>{row.low}</td><td>{row.unresolved?"Unresolved revision":row.close}</td><td>{row.volume}</td>
         <td>{row.oi??"Unavailable"}</td><td>{row.sma20?.toFixed(2)??"Insufficient history"}</td><td>{row.sessionRange.toFixed(2)}</td>
         <td>{row.volatility ? `${row.volatility.sigma.toFixed(2)}%` : "Insufficient eligible history"}</td>
         <td>{row.volatility ? `±${row.volatility.band95.toFixed(2)}%` : "Unavailable"}</td>

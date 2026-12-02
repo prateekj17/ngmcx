@@ -23,7 +23,7 @@ export function compareRisk(rows:Row[],cfg:ResearchConfig){
  const friction=2*cfg.slippage+2*cfg.feePerLotSide/cfg.lotUnits;
  const target=entry+dir*(3*a+3*friction+0.000001);
  if(Math.min(entry,stop,target)<=0)continue;
- const gate=riskGate({...cfg,equity,availableMargin:equity,dailyLoss:0,openRisk:0,entry,stop,target,priorVolume:c.volume,priorOI:c.oi,validated:false,researchOnly:true,fresh:true});
+ const gate=riskGate({...cfg,equity,availableMargin:equity,dailyLoss:0,openRisk:0,entry,stop,target,priorVolume:c.volume,priorOI:c.oi,validated:false,researchOnly:true,fresh:true,executionEvidence:"SIMULATED_REPLAY"});
  // Baseline: one lot, same signals and costs; not an executable recommendation.
  const lots=mode==="baseline"?1:gate.allowed?(mode==="filtered"?1:gate.lots):0;
  const hitStop=dir>0?n.low<=stop:n.high>=stop;

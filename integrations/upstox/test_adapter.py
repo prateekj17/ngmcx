@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
+from decimal import Decimal
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError
@@ -104,17 +105,20 @@ class Tests(unittest.TestCase):
             def close(self):
                 self.closed = True
         socket = Socket()
-        market = SimpleNamespace(oi=250)
+        market = SimpleNamespace(oi=250, vtt=44, ltpc=SimpleNamespace(ltt=START*1000, ltp=300),
+                                 marketLevel=SimpleNamespace(bidAskQuote=[]))
         feed = SimpleNamespace(HasField=lambda _: True, fullFeed=SimpleNamespace(
             HasField=lambda _: True, marketFF=market))
         decoder = SimpleNamespace(FromString=lambda packet: SimpleNamespace(
-            feeds={"MCX_FO|123": feed}))
+            feeds={"MCX_FO|123": feed}, currentTs=START*1000))
         with patch.dict("sys.modules", {
             "websocket": SimpleNamespace(create_connection=lambda *a, **k: socket),
             "MarketDataFeedV3_pb2": SimpleNamespace(FeedResponse=decoder),
         }):
             stream = provider.stream(["MCX_FO|123"])
-            self.assertEqual(next(stream), (START, {"MCX_FO|123": "250"}))
+            observed, packets = next(stream)
+            self.assertEqual(observed, START)
+            self.assertEqual(Decimal(packets["MCX_FO|123"]["oi"]), 250)
             self.assertEqual(socket.subscription["data"],
                              {"mode": "full", "instrumentKeys": ["MCX_FO|123"]})
             stream.close()

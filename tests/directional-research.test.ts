@@ -74,7 +74,7 @@ for(const [product,units] of [["NATURALGAS",1250],["NATGASMINI",250]] as const){
 
 const risk:RiskInput={equity:10_000_000,availableMargin:30_000,dailyLoss:0,openRisk:0,entry:100,stop:104,
  target:90,lotUnits:1250,feePerLotSide:0,slippage:0,marginFraction:.2,priorVolume:1000,priorOI:1000,
- minVolume:1,minOI:1,maxParticipation:.05,maxLots:10,validated:false,researchOnly:true,fresh:true};
+ minVolume:1,minOI:1,maxParticipation:.05,maxLots:10,validated:false,researchOnly:true,fresh:true,executionEvidence:"REVIEWED"};
 assert.equal(riskGate(risk).lots,1);
 assert.equal(riskGate({...risk,lotUnits:250}).lots,6);
 assert.equal(riskGate({...risk,lotUnits:250,availableMargin:4999}).reason,"RISK_OR_MARGIN_LIMIT");

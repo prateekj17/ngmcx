@@ -20,6 +20,11 @@ def main():
     start, end = unix(args.open), unix(args.close)
     if start % 60 or end % 60 or not start <= time.time() < end or end - start > 16*3600:
         parser.error("Expected a reviewed current MCX session, bounded to 16 hours")
+    if not os.getenv("FALCON_UPSTOX_CLOUD_APPROVAL", "").strip():
+        parser.error("Written cloud-use approval reference required")
+    retention = int(os.environ["FALCON_SNAPSHOT_RETENTION_SECONDS"])
+    if retention <= 0:
+        parser.error("Positive licensed snapshot retention required")
     provider = Upstox(Path(os.environ["FALCON_UPSTOX_TOKEN_FILE"]),
                       unix(os.environ["FALCON_UPSTOX_TOKEN_EXPIRES"]))
     try:
@@ -27,7 +32,7 @@ def main():
         store = connect_store()
         try:
             store.initialize()
-            gaps = collect(provider, store, items, start, end)
+            gaps = collect(provider, store, items, start, end, snapshot_retention=retention)
             print(f"Session finished. Missing or unclassified minutes per contract: {list(gaps.values())}")
         finally:
             store.conn.close()

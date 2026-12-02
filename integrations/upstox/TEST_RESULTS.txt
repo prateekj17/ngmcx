@@ -1,0 +1,10 @@
+test_gap_and_invalid_bar (test_adapter.Tests.test_gap_and_invalid_bar) ... ok
+test_pipeline_disconnect_restart_and_cutoff (test_adapter.Tests.test_pipeline_disconnect_restart_and_cutoff) ... ok
+test_rest_auth_path_and_fail_closed (test_adapter.Tests.test_rest_auth_path_and_fail_closed) ... ok
+test_stream_subscription_and_decoded_oi (test_adapter.Tests.test_stream_subscription_and_decoded_oi) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.006s
+
+OK
+PASS: binary → decode → reconnect/REST → disk → reopen → read model → retention

@@ -10,7 +10,8 @@ export function gaussianBand95(variance:number) {
 }
 
 export function flightVolatility(bars:ReadonlyArray<{open:number;close:number;volume:number}>) {
-  if (bars.length<20 || bars.some(bar=>bar.volume<=0)) return null;
+  if (bars.length<20 || bars.some(bar=>!Number.isSafeInteger(bar.volume)||bar.volume<=0||
+    ![bar.open,bar.close].every(price=>Number.isFinite(price)&&price>0))) return null;
   const returns=bars.map(bar=>100*(Math.log(bar.close)-Math.log(bar.open)));
   let variance:number|null=returns[0]**2;
   for (const result of returns.slice(1)) {

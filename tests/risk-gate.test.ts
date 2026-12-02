@@ -1,5 +1,5 @@
 import {riskGate, type RiskInput} from "../lib/risk-gate";
-const base:RiskInput={equity:2000000,availableMargin:2000000,dailyLoss:0,openRisk:0,entry:300,stop:295,target:312,lotUnits:1250,feePerLotSide:50,slippage:.1,marginFraction:.2,priorVolume:1000,priorOI:1000,minVolume:100,minOI:100,maxParticipation:.01,maxLots:20,validated:true,researchOnly:false,fresh:true};
+const base:RiskInput={equity:2000000,availableMargin:2000000,dailyLoss:0,openRisk:0,entry:300,stop:295,target:312,lotUnits:1250,feePerLotSide:50,slippage:.1,marginFraction:.2,priorVolume:1000,priorOI:1000,minVolume:100,minOI:100,maxParticipation:.01,maxLots:20,validated:true,researchOnly:false,fresh:true,executionEvidence:"REVIEWED"};
 const cases:[string,Partial<RiskInput>,string,number][]=[
  ["valid long",{},"PASS",1],
  ["valid short",{stop:305,target:288},"PASS",1],

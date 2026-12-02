@@ -20,10 +20,10 @@ export function assessMarket(m:MarketInputs, s:Scores, confirmation:boolean, eve
   return {total,side,reason};
 }
 export function tradeMath(side:"LONG"|"SHORT",entry:number,stop:number,target:number,riskRupees:number,lotSize:number){
-  const perUnitRisk=Math.abs(entry-stop), perUnitReward=Math.abs(target-entry);
-  const rr=perUnitRisk>0?perUnitReward/perUnitRisk:0;
-  const units=perUnitRisk>0?Math.floor(riskRupees/perUnitRisk):0;
-  const lots=lotSize>0?Math.floor(units/lotSize):0;
-  const valid=side==="LONG"?stop<entry&&target>entry:stop>entry&&target<entry;
-  return {rr,units,lots,valid,estimatedRisk:lots*lotSize*perUnitRisk};
+  const valid=[entry,stop,target,riskRupees,lotSize].every(n=>Number.isFinite(n)&&n>0)
+    && (side==="LONG"?stop<entry&&target>entry:side==="SHORT"&&stop>entry&&target<entry);
+  const priceRisk=valid?Math.abs(entry-stop)*lotSize:0;
+  const rr=valid?Math.abs(target-entry)/Math.abs(entry-stop):0;
+  return {rr:Number.isFinite(rr)?rr:0,units:0,lots:0,valid:valid&&Number.isFinite(priceRisk),
+    estimatedRisk:Number.isFinite(priceRisk)?priceRisk:0};
 }

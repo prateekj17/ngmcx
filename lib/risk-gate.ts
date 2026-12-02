@@ -5,20 +5,24 @@ export type RiskInput = {
  feePerLotSide:number; slippage:number; marginFraction:number;
  priorVolume:number; priorOI:number; minVolume:number; minOI:number;
  maxParticipation:number; maxLots:number; validated:boolean;
- researchOnly:boolean; fresh:boolean;
+ researchOnly:boolean; fresh:boolean; executionEvidence?:"REVIEWED"|"SIMULATED_REPLAY";
 };
 export function riskGate(x:RiskInput) {
  const reject=(reason:string)=>({allowed:false,lots:0,reason,riskPerLot:0});
- const nums=Object.values(x).filter(v=>typeof v==="number");
+ const nums=[x.equity,x.availableMargin,x.dailyLoss,x.openRisk,x.entry,x.stop,x.target,
+ x.lotUnits,x.feePerLotSide,x.slippage,x.marginFraction,x.priorVolume,x.priorOI,
+ x.minVolume,x.minOI,x.maxParticipation,x.maxLots];
  if(!nums.every(Number.isFinite)||x.equity<=0||x.availableMargin<0||
  x.dailyLoss<0||x.openRisk<0||x.entry<=0||x.stop<=0||x.target<=0||
  x.lotUnits<=0||x.feePerLotSide<0||x.slippage<0||
  x.marginFraction<=0||x.marginFraction>1||x.minVolume<=0||x.minOI<=0||
  x.maxParticipation<=0||x.maxParticipation>1||!Number.isInteger(x.maxLots)||x.maxLots<1)
  return reject("INVALID_INPUT");
- if(!x.fresh)return reject("STALE_DATA");
- if(!x.validated&&!x.researchOnly)return reject("UNVALIDATED_STRATEGY");
+ if(x.fresh!==true)return reject("STALE_DATA");
+ if(x.validated!==true&&x.researchOnly!==true)return reject("UNVALIDATED_STRATEGY");
  if(x.priorVolume<x.minVolume||x.priorOI<x.minOI)return reject("LOW_LIQUIDITY");
+ if(x.executionEvidence!=="REVIEWED" && !(x.researchOnly===true && x.executionEvidence==="SIMULATED_REPLAY"))
+ return reject("EXECUTION_EVIDENCE_MISSING");
  const direction=Math.sign(x.target-x.entry);
  if(!direction||(x.entry-x.stop)*direction<=0)return reject("INVALID_LEVELS");
  const friction=2*x.slippage*x.lotUnits+2*x.feePerLotSide;
@@ -29,7 +33,7 @@ export function riskGate(x:RiskInput) {
  const lots=Math.floor(Math.min(budget/riskPerLot,
  x.availableMargin/(x.entry*x.lotUnits*x.marginFraction+friction),
  x.priorVolume*x.maxParticipation,x.maxLots));
- if(lots<1)return reject("RISK_OR_MARGIN_LIMIT");
+ if(!Number.isFinite(riskPerLot)||!Number.isFinite(reward)||!Number.isFinite(lots)||lots<1)return reject("RISK_OR_MARGIN_LIMIT");
  return {allowed:true,lots,reason:"PASS",riskPerLot};
 }
 // Prior-session volume is only a liquidity proxy. Stops can gap; risk is not guaranteed.

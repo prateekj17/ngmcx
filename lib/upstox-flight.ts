@@ -51,7 +51,7 @@ export async function readDailyCandles(options:{
     if (!Array.isArray(row) || row.length!==7) throw Error("Invalid candle shape");
     const [timestamp,open,high,low,close,volume,oi] = row;
     const day = typeof timestamp==="string" ? timestamp.slice(0,10) : "";
-    if (typeof timestamp!=="string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+05:30$/.test(timestamp) ||
+    if (typeof timestamp!=="string" || !/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d\+05:30$/.test(timestamp) ||
       !Number.isFinite(Date.parse(timestamp)) || !isDay(day) || day<from || day>through || seen.has(day) ||
       ![open,high,low,close].every(price=>typeof price==="number" && Number.isFinite(price) && price>0) ||
       low>Math.min(open,close) || high<Math.max(open,close) ||

@@ -1,0 +1,87 @@
+{
+  "fixture": "SYNTHETIC",
+  "snapshot": {
+    "source": "SYNTHETIC",
+    "contractId": "UPSTOX:NATURALGAS:1796192200000:MCX_FO|1",
+    "cutoffUtc": 1796182326,
+    "state": "OBSERVED",
+    "receiptUtc": 1796182321,
+    "availabilityUtc": 1796182321,
+    "fieldStates": {
+      "depth": "OBSERVED",
+      "oi": "OBSERVED",
+      "cumulativeVolume": "OBSERVED",
+      "price": "OBSERVED"
+    },
+    "observation": {
+      "cumulativeVolume": 800,
+      "depth": [
+        {
+          "ask": "301.3",
+          "askSize": 4,
+          "bid": "301.1",
+          "bidSize": 2
+        }
+      ],
+      "exchangeTradeMs": 1796182320000,
+      "oi": "2.5E+2",
+      "oiExchangeTime": null,
+      "price": "301.2",
+      "providerSnapshotMs": 1796182321000
+    }
+  },
+  "bars1m": [
+    [
+      1796182200,
+      "3E+2",
+      "302",
+      "299",
+      "301",
+      5,
+      1796182320
+    ],
+    [
+      1796182260,
+      "3E+2",
+      "302",
+      "299",
+      "301",
+      5,
+      1796182500
+    ],
+    [
+      1796182320,
+      "3E+2",
+      "302",
+      "299",
+      "301",
+      5,
+      1796182500
+    ],
+    [
+      1796182380,
+      "3E+2",
+      "302",
+      "299",
+      "301",
+      5,
+      1796182500
+    ],
+    [
+      1796182440,
+      "3E+2",
+      "302",
+      "299",
+      "301",
+      5,
+      1796182500
+    ]
+  ],
+  "derivedBar5m": [
+    "3E+2",
+    "302",
+    "299",
+    "301",
+    "25"
+  ]
+}

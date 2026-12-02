@@ -1,5 +1,6 @@
 """Read-only Upstox staging adapter. Run test_adapter.py for offline validation."""
 import gzip
+import hashlib
 import json
 import os
 import re
@@ -128,19 +129,52 @@ class Upstox:
             while True:
                 frame = connection.recv()
                 received = int(self.now())
+                if received >= self.expires_at:
+                    raise CredentialsUnavailable("Analytics Token expired")
                 if not frame:
                     break
                 message = FeedResponse.FromString(frame)
-                yield received, {key: str(feed.fullFeed.marketFF.oi)
-                                 for key, feed in message.feeds.items()
-                                 if feed.HasField("fullFeed")
-                                 and feed.fullFeed.HasField("marketFF")
-                                 and feed.fullFeed.marketFF.oi > 0}
+                yield received, decode_market(message)
+        except CredentialsUnavailable:
+            raise
         except Exception:
             raise RequestFailed("WebSocket disconnected or packet invalid") from None
         finally:
             if connection is not None:
                 connection.close()
+
+
+
+def positive(value):
+    number = Decimal(str(value))
+    return str(number.normalize()) if number.is_finite() and number > 0 else None
+
+
+def decode_market(message):
+    snapshots = {}
+    for key, feed in message.feeds.items():
+        if not feed.HasField("fullFeed") or not feed.fullFeed.HasField("marketFF"):
+            continue
+        full = feed.fullFeed.marketFF
+        depth = []
+        for level in full.marketLevel.bidAskQuote:
+            bid, ask = positive(level.bidP), positive(level.askP)
+            depth.append({"bid": bid if level.bidQ > 0 else None,
+                          "bidSize": int(level.bidQ) if bid and level.bidQ > 0 else None,
+                          "ask": ask if level.askQ > 0 else None,
+                          "askSize": int(level.askQ) if ask and level.askQ > 0 else None})
+        if not any(level["bid"] or level["ask"] for level in depth):
+            depth = []
+        snapshots[key] = {
+            "exchangeTradeMs": int(full.ltpc.ltt) or None,
+            "providerSnapshotMs": int(message.currentTs) or None,
+            "price": positive(full.ltpc.ltp),
+            "cumulativeVolume": int(full.vtt) if full.vtt > 0 else None,
+            "oi": positive(full.oi),
+            "oiExchangeTime": None,
+            "depth": depth,
+        }
+    return snapshots
 
 
 class Store:
@@ -168,6 +202,42 @@ class Store:
         self.query("INSERT INTO falcon_stage_candle VALUES (?,?,?,?,?,?,?,?,?)",
                    (contract, start, 1 if previous is None else previous[5] + 1,
                     observed, *values))
+
+    def save_market(self, contract, received, packet):
+        payload = json.dumps(packet, sort_keys=True, separators=(",", ":"))
+        digest = hashlib.sha256(payload.encode()).hexdigest()
+        self.query("""INSERT INTO falcon_frr_snapshot VALUES (?,?,?,?,?)
+                      ON CONFLICT DO NOTHING""", (contract, digest, received, packet["providerSnapshotMs"], payload))
+
+    def snapshot(self, contract, asof, max_age, source, enabled=True):
+        if source not in ("SYNTHETIC", "UPSTOX_STAGING") or max_age <= 0:
+            raise ValueError("Explicit source and positive freshness limit required")
+        base = {"source": source, "contractId": contract, "cutoffUtc": asof}
+        if not enabled:
+            return dict(base, state="UNAVAILABLE", observation=None)
+        row = self.query("""SELECT received_utc,packet FROM falcon_frr_snapshot
+             WHERE contract=? AND received_utc<=?
+             ORDER BY received_utc DESC, COALESCE(provider_ms,0) DESC, content_hash DESC LIMIT 1""", (contract, asof)).fetchone()
+        if row is None:
+            return dict(base, state="MISSING", observation=None)
+        received, packet = row
+        data = json.loads(packet)
+        trade = data["exchangeTradeMs"]
+        price_state = ("MISSING" if data["price"] is None else
+                       "UNAVAILABLE" if trade is None or trade > asof*1000 else
+                       "STALE" if asof-trade/1000 > max_age else "OBSERVED")
+        states = {field: "OBSERVED" if data[field] else "MISSING"
+                  for field in ("depth", "oi", "cumulativeVolume")}
+        return dict(base, state="STALE" if asof-received > max_age else "OBSERVED",
+                    receiptUtc=received, availabilityUtc=received,
+                    fieldStates=dict(states, price=price_state), observation=data)
+
+    def prune_snapshots(self, cutoff, approved=False):
+        if not approved:
+            raise ValueError("Explicit retention approval required")
+        with self.transaction():
+            return self.query("DELETE FROM falcon_frr_snapshot WHERE received_utc<?",
+                              (cutoff,)).rowcount
 
     def last_oi(self, contract):
         row = self.query("""SELECT value FROM falcon_stage_oi
@@ -221,7 +291,7 @@ def repair(provider, store, items, start, end, now, day=None):
 
 
 def collect(provider, store, items, start, end, now=time.time, sleep=time.sleep,
-            retries=4, repair_every=60):
+            retries=4, repair_every=60, snapshot_retention=None):
     """Single-worker staging session. Reconcile REST at startup, after faults and periodically."""
     mapping = {item["instrument_key"]: contract_id(item) for item in items}
     attempt = 0
@@ -237,13 +307,20 @@ def collect(provider, store, items, start, end, now=time.time, sleep=time.sleep,
                     continue
                 with store.transaction():
                     for instrument, value in values.items():
-                        if instrument in mapping and Decimal(value).is_finite() and Decimal(value) > 0:
-                            key = mapping[instrument]
+                        if instrument not in mapping:
+                            continue
+                        key = mapping[instrument]
+                        if isinstance(value, dict):
+                            store.save_market(key, received, value)
+                            value = value.get("oi")
+                        if value and Decimal(value).is_finite() and Decimal(value) > 0:
                             if store.last_oi(key) != value:
                                 store.query("""INSERT INTO falcon_stage_oi VALUES (?,?,?)
                                     ON CONFLICT DO NOTHING""", (key, received, value))
                 if now() >= next_repair:
                     gaps = dict(repair(provider, store, items, start, end, now))
+                    if snapshot_retention is not None:
+                        store.prune_snapshots(int(now()) - snapshot_retention, approved=True)
                     next_repair = now() + repair_every
             if now() < end:
                 raise RequestFailed("Feed ended before the reviewed session close")

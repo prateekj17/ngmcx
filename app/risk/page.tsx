@@ -3,6 +3,7 @@
 import {useState,type FormEvent} from "react";
 import {NO_TRADE} from "@/lib/research-decision";
 import {riskGate,type RiskInput} from "@/lib/risk-gate";
+import ManualPosition from "@/components/ManualPosition";
 
 const fields=[
  ["equity","Research capital (₹)"],["availableMargin","Available margin (₹)"],["dailyLoss","Daily loss (₹)"],["openRisk","Open risk (₹)"],
@@ -16,11 +17,14 @@ export default function RiskManager(){
  function calculate(event:FormEvent<HTMLFormElement>){
   event.preventDefault();
   const form=new FormData(event.currentTarget);
-  const numeric=Object.fromEntries(fields.map(([key])=>[key,Number(form.get(key))])) as Pick<RiskInput,typeof fields[number][0]>;
+  const numeric=Object.fromEntries(fields.map(([key])=>{
+   const value=form.get(key);
+   return [key,typeof value==="string"&&value.trim()?Number(value):NaN];
+  })) as Pick<RiskInput,typeof fields[number][0]>;
   setResult(riskGate({...numeric,lotUnits:Number(form.get("lotUnits")),fresh:form.get("fresh")==="on",researchOnly:true,validated:false}));
  }
  return <main className="ft-module"><h1>Risk &amp; Position Manager</h1>
- <p className="ft-muted">Enter an explicit hypothetical scenario. Results apply the existing research risk gate.</p>
+ <p className="ft-muted">The research gate requires verified execution evidence before it can return a hypothetical limit. This form does not collect execution evidence.</p>
  <p role="status"><strong>{NO_TRADE}</strong></p>
  <section className="ft-panel"><h2>Research risk assessment</h2>
  <form onSubmit={calculate} onChange={()=>setResult(null)}>
@@ -32,5 +36,5 @@ export default function RiskManager(){
   <button className="btn" type="submit">Evaluate scenario</button>
  </form>
  {result&&<p role="status">{result.allowed?`Research limit: ${result.lots} lots · modeled risk ₹${result.riskPerLot.toFixed(2)} per lot`:`Blocked · ${result.reason.replaceAll("_"," ").toLowerCase()}`}. {NO_TRADE}</p>}
- </section></main>;
+ </section><ManualPosition/></main>;
 }
