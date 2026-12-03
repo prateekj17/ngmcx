@@ -1,0 +1,52 @@
+✔ tests/cycle2-integrity.test.ts (772.576899ms)
+✔ tests/cycle3-integrity.test.ts (1385.508308ms)
+✔ tests/cycle4-readiness.test.ts (1139.725174ms)
+✔ tests/cycle5-integrity.test.ts (1042.591193ms)
+Daily range: 10 checks passed (synthetic fixtures)
+✔ tests/daily-range.test.ts (725.677181ms)
+✔ tests/directional-research.test.ts (1779.97099ms)
+✔ tests/eia-storage-report.test.ts (1263.464697ms)
+✔ tests/event-impact.test.ts (1527.263352ms)
+FALCON BRAIN: 13 checks passed
+✔ tests/falcon-brain.test.ts (1046.683716ms)
+Historical context: 8 checks passed
+✔ tests/historical-context.test.ts (771.214422ms)
+✔ clean synthetic series qualifies for prototype only (2.008723ms)
+✔ mixed contract rejected (0.438692ms)
+✔ future session rejected (0.210737ms)
+✔ duplicate rejected (0.293479ms)
+✔ unordered sessions rejected (0.231386ms)
+✔ zero volume blocks prototype (0.501852ms)
+✔ invalid OHLC excluded (0.207076ms)
+✔ source flag respected (0.184003ms)
+✔ short history not eligible (0.592714ms)
+PASS valid long
+PASS valid short
+PASS low volume
+PASS low OI
+PASS stale
+PASS unvalidated
+PASS research
+PASS research still rejects low liquidity
+PASS cost adjusted reward
+PASS wrong stop
+PASS margin
+PASS daily loss
+PASS existing exposure
+PASS participation
+PASS invalid numeric
+PASS position cap
+PASS risk sizing
+17 risk gate tests passed
+✔ tests/risk-gate.test.ts (588.708958ms)
+Comparative research: 11 synthetic checks passed
+✔ tests/risk-research.test.ts (751.010978ms)
+✔ tests/terminal-market.test.ts (779.589459ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2183.295861

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "Anonymous route denied",
+    "expected": 401,
+    "actual": 401
+  },
+  {
+    "id": "Unauthorized request made no database call",
+    "expected": 0,
+    "actual": 0
+  },
+  {
+    "id": "Authorized route status",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "id": "Private no-store",
+    "expected": "private, no-store",
+    "actual": "private, no-store"
+  },
+  {
+    "id": "Synthetic mode",
+    "expected": "SYNTHETIC",
+    "actual": "SYNTHETIC"
+  },
+  {
+    "id": "Four exact contracts",
+    "expected": [
+      "UPSTOX:NATURALGAS:1796192200000:MCX_FO|1",
+      "UPSTOX:NATURALGAS:1798794000000:MCX_FO|2",
+      "UPSTOX:NATGASMINI:1796192200000:MCX_FO|3",
+      "UPSTOX:NATGASMINI:1798794000000:MCX_FO|4"
+    ],
+    "actual": [
+      "UPSTOX:NATURALGAS:1796192200000:MCX_FO|1",
+      "UPSTOX:NATURALGAS:1798794000000:MCX_FO|2",
+      "UPSTOX:NATGASMINI:1796192200000:MCX_FO|3",
+      "UPSTOX:NATGASMINI:1798794000000:MCX_FO|4"
+    ]
+  },
+  {
+    "id": "Ambiguity masks only dependent five-minute rollup",
+    "expected": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "actual": [
+      0,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "No exchange-qualified OI or depth",
+    "expected": true,
+    "actual": true
+  },
+  {
+    "id": "Chromium 1440 /flight",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "id": "Conflict visible at 1440",
+    "expected": 1,
+    "actual": 1
+  },
+  {
+    "id": "Chromium 1440 /opportunity-scanner",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "id": "No-trade visible at 1440",
+    "expected": 1,
+    "actual": 1
+  },
+  {
+    "id": "Chromium 1440 /manual-workspace",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "id": "Chromium 1440 /risk",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "id": "Chromium 1440 /markets",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "id": "Chromium 1440 /journal",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "id": "Chromium 375 /flight",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "id": "Conflict visible at 375",
+    "expected": 1,
+    "actual": 1
+  },
+  {
+    "id": "Chromium 375 /opportunity-scanner",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "id": "No-trade visible at 375",
+    "expected": 1,
+    "actual": 1
+  },
+  {
+    "id": "Chromium 375 /manual-workspace",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "id": "Chromium 375 /risk",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "id": "Chromium 375 /markets",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "id": "Chromium 375 /journal",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "id": "Missing schema status",
+    "expected": 503,
+    "actual": 503
+  },
+  {
+    "id": "Missing schema envelope",
+    "expected": {
+      "status": "UNAVAILABLE"
+    },
+    "actual": {
+      "status": "UNAVAILABLE"
+    }
+  },
+  {
+    "id": "Unavailable DB status",
+    "expected": 503,
+    "actual": 503
+  },
+  {
+    "id": "Unavailable DB envelope",
+    "expected": {
+      "status": "UNAVAILABLE"
+    },
+    "actual": {
+      "status": "UNAVAILABLE"
+    }
+  }
+]

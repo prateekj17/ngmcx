@@ -1,0 +1,43 @@
+test_anomaly (test_falcon_import.ImportTests.test_anomaly) ... ok
+test_conflict (test_falcon_import.ImportTests.test_conflict) ... ok
+test_duplicate (test_falcon_import.ImportTests.test_duplicate) ... ok
+test_empty (test_falcon_import.ImportTests.test_empty) ... ok
+test_html (test_falcon_import.ImportTests.test_html) ... ok
+test_mixed_zip (test_falcon_import.ImportTests.test_mixed_zip) ... ok
+test_zero_volume (test_falcon_import.ImportTests.test_zero_volume) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.066s
+
+OK
+test_gap_and_invalid_bar (test_adapter.Tests.test_gap_and_invalid_bar) ... ok
+test_pipeline_disconnect_restart_and_cutoff (test_adapter.Tests.test_pipeline_disconnect_restart_and_cutoff) ... ok
+test_rest_auth_path_and_fail_closed (test_adapter.Tests.test_rest_auth_path_and_fail_closed) ... ok
+test_stream_subscription_and_decoded_oi (test_adapter.Tests.test_stream_subscription_and_decoded_oi) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.017s
+
+OK
+test_ambiguous_revision (test_benchmark.BenchmarkTests.test_ambiguous_revision) ... ok
+test_decimal_parity (test_benchmark.BenchmarkTests.test_decimal_parity) ... ok
+test_expiry_boundary (test_benchmark.BenchmarkTests.test_expiry_boundary) ... ok
+test_future_receipt_and_revisions (test_benchmark.BenchmarkTests.test_future_receipt_and_revisions) ... ok
+test_missing_named_contract (test_benchmark.BenchmarkTests.test_missing_named_contract) ... ok
+test_naive_clock (test_benchmark.BenchmarkTests.test_naive_clock) ... ok
+test_reversed_fx_units (test_benchmark.BenchmarkTests.test_reversed_fx_units) ... ok
+test_skew_even_if_fresh (test_benchmark.BenchmarkTests.test_skew_even_if_fresh) ... ok
+test_stale_fx (test_benchmark.BenchmarkTests.test_stale_fx) ... ok
+test_wrong_delivery (test_benchmark.BenchmarkTests.test_wrong_delivery) ... ok
+test_attribution_distinct_from_prediction (test_phase4.GoldenTests.test_attribution_distinct_from_prediction) ... ok
+test_authorization_manifest_required (test_phase4.GoldenTests.test_authorization_manifest_required) ... ok
+test_forecast (test_phase4.GoldenTests.test_forecast) ... ok
+test_missing_leg_breaks_sequence (test_phase4.GoldenTests.test_missing_leg_breaks_sequence) ... ok
+test_nonfinite_input (test_phase4.GoldenTests.test_nonfinite_input) ... ok
+test_outcomes_are_exact_and_forward (test_phase4.GoldenTests.test_outcomes_are_exact_and_forward) ... ok
+test_registry_rejects_unstable_fit (test_phase4.GoldenTests.test_registry_rejects_unstable_fit) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.016s
+
+OK

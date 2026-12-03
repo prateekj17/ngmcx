@@ -1,0 +1,191 @@
+{
+  "sha": "1dcb9265b203570cf1955f3f4b37c8cfed3fdb17",
+  "items": [
+    {
+      "id": "VOL-01 variance",
+      "status": "PASS",
+      "expected": 9.42,
+      "actual": 9.42
+    },
+    {
+      "id": "VOL-02 95% half width",
+      "status": "PASS",
+      "expected": 6.0155250885470215,
+      "actual": 6.0155250885470215
+    },
+    {
+      "id": "VOL-03 extreme variance",
+      "status": "PASS",
+      "expected": 32.46,
+      "actual": 32.46000000000002
+    },
+    {
+      "id": "VOL-04 percent log units",
+      "status": "PASS",
+      "expected": 0.9950330853168092,
+      "actual": 0.9950330853167877
+    },
+    {
+      "id": "VOL-05 warmup",
+      "status": "PASS",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "id": "VOL-06 zero volume",
+      "status": "PASS",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "id": "VOL-07 nonfinite",
+      "status": "PASS",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "id": "VOL-08 invalid volume guard",
+      "status": "PASS",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "id": "DATA-01 missing",
+      "status": "PASS",
+      "expected": "REJECTED",
+      "actual": "REJECTED"
+    },
+    {
+      "id": "DATA-02 duplicate",
+      "status": "PASS",
+      "expected": "REJECTED",
+      "actual": "REJECTED"
+    },
+    {
+      "id": "DATA-03 invalid OHLC",
+      "status": "PASS",
+      "expected": "REJECTED",
+      "actual": "REJECTED"
+    },
+    {
+      "id": "DATA-04 rate limit",
+      "status": "PASS",
+      "expected": "REJECTED",
+      "actual": "REJECTED"
+    },
+    {
+      "id": "DATA-05 expiry",
+      "status": "PASS",
+      "expected": "REJECTED",
+      "actual": "REJECTED"
+    },
+    {
+      "id": "DATA-06 same day",
+      "status": "PASS",
+      "expected": "REJECTED",
+      "actual": "REJECTED"
+    },
+    {
+      "id": "DATA-07 rolled-over clock",
+      "status": "PASS",
+      "expected": "REJECTED",
+      "actual": "REJECTED"
+    },
+    {
+      "id": "LEDGER-01 synthetic rows",
+      "status": "PASS",
+      "expected": 80,
+      "actual": 80
+    },
+    {
+      "id": "LEDGER-02 retry",
+      "status": "PASS",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "id": "LEDGER-03 historical separation",
+      "status": "PASS",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "id": "DATA-08 IST to UTC",
+      "status": "PASS",
+      "expected": "2026-11-01T18:30:00.000Z",
+      "actual": "2026-11-01T18:30:00.000Z"
+    },
+    {
+      "id": "VOL-09 Standard independent state",
+      "status": "PASS",
+      "expected": 1,
+      "actual": 0.9999999999999787
+    },
+    {
+      "id": "VOL-10 Mini independent state",
+      "status": "PASS",
+      "expected": 2,
+      "actual": 2.000000000000046
+    },
+    {
+      "id": "LEDGER-04 observed A-B-A close",
+      "status": "PASS",
+      "expected": 101.00501670841679,
+      "actual": 101.00501670841679
+    },
+    {
+      "id": "RISK-01 stale",
+      "status": "PASS",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "RISK-02 missing margin",
+      "status": "PASS",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "RISK-03 no execution evidence sizing",
+      "status": "PASS",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "RISK-04 Standard price risk",
+      "status": "PASS",
+      "expected": 6250,
+      "actual": 6250
+    },
+    {
+      "id": "RISK-05 Mini short price risk",
+      "status": "PASS",
+      "expected": 1250,
+      "actual": 1250
+    },
+    {
+      "id": "RISK-06 inverted orientation",
+      "status": "PASS",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "RISK-07 no-margin manual lots",
+      "status": "PASS",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "id": "SRC-01 manual reference defaults",
+      "status": "PASS",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "id": "CTRL-01 no-trade on absent factors",
+      "status": "PASS",
+      "expected": true,
+      "actual": true
+    }
+  ]
+}

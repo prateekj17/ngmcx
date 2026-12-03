@@ -99,3 +99,9 @@ Existing app/storage-intelligence/page.tsx and app/api/vault/storage-intelligenc
 - Continued from FRR-01 82fe0be. Reproduced seven independent failures before edits and passed all 31 fixture checks after fixes to sizing, IST clock validation, revision ordering, international defaults and numerical input validation.
 - Reused the completed Upstox pilot and added a separate owner-only intraday reader with source/health provenance and complete-window 5m projection. Added manual position exposure and a synthetic immutable forecast/outcome ledger.
 - Existing history and prospective protocols preserved. Live Upstox, hosted owner/DB acceptance, scanner replay and production remain gated. See [FRR-02 defect register and handoff](FRR_02.md).
+
+## 2026-12-03 IST — FRR-03 journal integration
+
+- Branched from the frozen FRR-02 candidate and reproduced the four independent D01 failures on that parent.
+- Wired the owner-only reader to the delivered frr02.1 journal, preserved independent clocks and revision provenance, and exposed explicit exclusions in the terminal. Kept the Windows collectors, frozen research and daily pipeline outside the change.
+- Recorded the [producer contract, defect register, reproduction and rollback](FRR_03.md). FRR-03 remains an isolated candidate for independent Quant and Data Engineering review.
