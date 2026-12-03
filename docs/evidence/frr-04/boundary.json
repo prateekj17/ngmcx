@@ -1,0 +1,387 @@
+{
+  "sha": "f43ee2239fd7d13b5f0715d72752a6b1cb644842",
+  "rows": [
+    {
+      "id": "Q01-missing",
+      "expected": [
+        false,
+        0
+      ],
+      "actual": [
+        false,
+        0
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "Q01-NaN",
+      "expected": [
+        false,
+        0
+      ],
+      "actual": [
+        false,
+        0
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "Q01-infinite",
+      "expected": [
+        false,
+        0
+      ],
+      "actual": [
+        false,
+        0
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "Q01-negative",
+      "expected": [
+        false,
+        0
+      ],
+      "actual": [
+        false,
+        0
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "Q01-stale",
+      "expected": [
+        false,
+        0
+      ],
+      "actual": [
+        false,
+        0
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "Q01-no-evidence",
+      "expected": [
+        false,
+        0
+      ],
+      "actual": [
+        false,
+        0
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "POSITION-STANDARD-LONG",
+      "expected": [
+        375000,
+        -25000,
+        25600
+      ],
+      "actual": [
+        375000,
+        -25000,
+        25600
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "POSITION-missing-STANDARD-LONG",
+      "expected": [
+        null,
+        null
+      ],
+      "actual": [
+        null,
+        null
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "POSITION-STANDARD-SHORT",
+      "expected": [
+        -375000,
+        -25000,
+        25600
+      ],
+      "actual": [
+        -375000,
+        -25000,
+        25600
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "POSITION-missing-STANDARD-SHORT",
+      "expected": [
+        null,
+        null
+      ],
+      "actual": [
+        null,
+        null
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "POSITION-MINI-LONG",
+      "expected": [
+        75000,
+        -5000,
+        5200
+      ],
+      "actual": [
+        75000,
+        -5000,
+        5200
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "POSITION-missing-MINI-LONG",
+      "expected": [
+        null,
+        null
+      ],
+      "actual": [
+        null,
+        null
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "POSITION-MINI-SHORT",
+      "expected": [
+        -75000,
+        -5000,
+        5200
+      ],
+      "actual": [
+        -75000,
+        -5000,
+        5200
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "POSITION-missing-MINI-SHORT",
+      "expected": [
+        null,
+        null
+      ],
+      "actual": [
+        null,
+        null
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "EWMA-zero-init-and-continuity",
+      "expected": 1.2914067922103305,
+      "actual": 1.2914067922103483,
+      "status": "PASS"
+    },
+    {
+      "id": "EWMA-reject-volume-Infinity",
+      "expected": null,
+      "actual": null,
+      "status": "PASS"
+    },
+    {
+      "id": "EWMA-reject-close-0",
+      "expected": null,
+      "actual": null,
+      "status": "PASS"
+    },
+    {
+      "id": "EWMA-reject-open-NaN",
+      "expected": null,
+      "actual": null,
+      "status": "PASS"
+    },
+    {
+      "id": "EWMA-reject-volume-1.5",
+      "expected": null,
+      "actual": null,
+      "status": "PASS"
+    },
+    {
+      "id": "Q02-24:00:00",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "Q02-23:59:60",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "Q02-12:60:00",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "Q02-IST-midnight",
+      "expected": "2026-12-01T18:30:00.000Z",
+      "actual": "2026-12-01T18:30:00.000Z",
+      "status": "PASS"
+    },
+    {
+      "id": "Q02-valid-late-clock",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "id": "Q03-daily-historical-ambiguity",
+      "expected": [
+        102,
+        true,
+        null
+      ],
+      "actual": [
+        102,
+        true,
+        null
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "FORECAST-missing-parent",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "FORECAST-no-lookahead",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "FORECAST-pending",
+      "expected": {
+        "status": "PENDING",
+        "sizing": null
+      },
+      "actual": {
+        "status": "PENDING",
+        "sizing": null
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "FORECAST-immutable",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "OUTCOME-clock",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "OUTCOME-contract",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "OUTCOME-QLIKE",
+      "expected": 2.6591238867107796,
+      "actual": 2.6591238867107436,
+      "status": "PASS"
+    },
+    {
+      "id": "OUTCOME-idempotent",
+      "expected": {
+        "status": "SCORED_SYNTHETIC",
+        "realized": 1.9802627296178876,
+        "qlike": 2.6591238867107436,
+        "sizing": null
+      },
+      "actual": {
+        "status": "SCORED_SYNTHETIC",
+        "realized": 1.9802627296178876,
+        "qlike": 2.6591238867107436,
+        "sizing": null
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "OUTCOME-immutable",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "DE-0.3-source-to-product-1m",
+      "expected": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "actual": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "DE-0.3-source-to-product-5m",
+      "expected": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "actual": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "DE-0.3-point-in-time-middle",
+      "expected": 304,
+      "actual": 304,
+      "status": "PASS"
+    },
+    {
+      "id": "DE-0.3-conflict-suppression",
+      "expected": "ORDER_UNRESOLVED",
+      "actual": "ORDER_UNRESOLVED",
+      "status": "PASS"
+    },
+    {
+      "id": "SHADOW-no-qualification",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "SHADOW-mandatory-wording",
+      "expected": "NO TRADE — EDGE INSUFFICIENT",
+      "actual": "NO TRADE — EDGE INSUFFICIENT",
+      "status": "PASS"
+    },
+    {
+      "id": "Q04-null-both-and-scenario-label",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    }
+  ]
+}

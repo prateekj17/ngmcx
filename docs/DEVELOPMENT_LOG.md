@@ -105,3 +105,9 @@ Existing app/storage-intelligence/page.tsx and app/api/vault/storage-intelligenc
 - Branched from the frozen FRR-02 candidate and reproduced the four independent D01 failures on that parent.
 - Wired the owner-only reader to the delivered frr02.1 journal, preserved independent clocks and revision provenance, and exposed explicit exclusions in the terminal. Kept the Windows collectors, frozen research and daily pipeline outside the change.
 - Recorded the [producer contract, defect register, reproduction and rollback](FRR_03.md). FRR-03 remains an isolated candidate for independent Quant and Data Engineering review.
+
+## 2026-12-03 IST — FRR-04 interface hardening
+
+- Branched from the independently accepted FRR-03 pin and reproduced DE-INT-001, DE-INT-002 and DE-INT-003. Preserved D01's accepted scope and the archived evidence.
+- Added a source-bound snapshot interface proposal, exact decimal and volume handling, and millisecond eligibility for minute-aligned reviewed sessions. The existing Windows collector, its database and the supplier minute schema remained outside the change.
+- Documented the [frr04.1 interface, defects, verification, migration and rollback](FRR_04.md). Product Engineering returns this candidate for Data Engineering agreement and independent Quant acceptance.

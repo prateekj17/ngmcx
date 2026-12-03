@@ -17,7 +17,12 @@ export async function GET(){
     const config=JSON.parse(raw);
     const db=neon(url);
     const query:FlightQuery=async <T>(statement:string,args?:unknown[])=>await db.query(statement,args) as T[];
-    const contracts=await readIntraday(query,{...config,mode,cutoff:mode==="SYNTHETIC"?config.cutoff:Math.floor(Date.now()/1000)});
+    const {start,end,contracts:keys,cutoff,cutoffMs}=config;
+    if(mode==="SYNTHETIC"&&(cutoff===undefined)===(cutoffMs===undefined))
+      return reply({status:"UNAVAILABLE"},503);
+    const clock=mode==="UPSTOX_HISTORICAL"?{cutoffMs:Date.now()}:
+      cutoffMs===undefined?{cutoff}:{cutoffMs};
+    const contracts=await readIntraday(query,{start,end,contracts:keys,mode,requireBinding:true,...clock});
     return reply({status:"AVAILABLE",mode,contracts});
   }catch{return reply({status:"UNAVAILABLE"},503);}
 }

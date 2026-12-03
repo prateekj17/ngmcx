@@ -1,0 +1,85 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> mcx-natural-gas-decision-engine@2.0.0 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.mjs took 33ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 6.3s
+  Running TypeScript ...
+  Finished TypeScript in 6.6s ...
+  Collecting page data using 8 workers ...
+  Generating static pages using 8 workers (0/21) ...
+  Generating static pages using 8 workers (5/21)
+  Generating static pages using 8 workers (10/21)
+  Generating static pages using 8 workers (15/21)
+✓ Generating static pages using 8 workers (21/21) in 766ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api
+├ ƒ /api/calendar
+├ ƒ /api/cron/storage
+├ ƒ /api/eia/storage
+├ ƒ /api/eia/supply-demand
+├ ƒ /api/flight
+├ ƒ /api/flight/intraday
+├ ƒ /api/intelligence
+├ ƒ /api/refresh
+├ ƒ /api/research/bt01
+├ ƒ /api/research/bt01b
+├ ƒ /api/research/g02
+├ ƒ /api/research/global1
+├ ƒ /api/research/horizon
+├ ƒ /api/research/lab
+├ ƒ /api/research/lab2
+├ ƒ /api/research/lab3
+├ ƒ /api/research/lab4
+├ ƒ /api/research/replay
+├ ƒ /api/status
+├ ƒ /api/storage/intelligence
+├ ƒ /api/terminal/contracts
+├ ƒ /api/vault/audit
+├ ƒ /api/vault/cot
+├ ƒ /api/vault/fundamentals
+├ ƒ /api/vault/global
+├ ƒ /api/vault/health
+├ ƒ /api/vault/mcx
+├ ƒ /api/vault/mcx-history
+├ ƒ /api/vault/nymex-history
+├ ƒ /api/vault/storage
+├ ƒ /api/vault/storage-intelligence
+├ ƒ /api/vault/summary
+├ ƒ /api/vault/weather
+├ ƒ /api/vault/weather-revisions
+├ ƒ /api/weather
+├ ƒ /api/weather/intelligence
+├ ƒ /api/weather/revisions
+├ ○ /directional-research
+├ ○ /flight
+├ ○ /intelligence
+├ ○ /journal
+├ ○ /lab
+├ ○ /manual-workspace
+├ ○ /market-events
+├ ○ /markets
+├ ○ /opportunity-scanner
+├ ○ /positioning
+├ ○ /research-edition
+├ ○ /risk
+├ ○ /storage
+├ ○ /storage-intelligence
+├ ○ /supply-demand
+├ ○ /vault
+├ ○ /weather
+└ ○ /weather-intelligence
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand

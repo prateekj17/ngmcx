@@ -1,0 +1,15 @@
+✔ synthetic transport, migration, independent series, retry and revision (3401.231877ms)
+✔ identities, missing sessions, duplicate candles and rate limiting fail closed (16.165775ms)
+✔ Phase 4 EWMA golden case and archive warmup (2.28448ms)
+✔ Data Engineering snapshot and both products through the staging schema (3180.624527ms)
+✔ direction-aware position vectors and missing mark (1.572278ms)
+✔ synthetic forecast vintage and exact target are immutable (2307.434234ms)
+✔ journal vintages, exclusions and fail-closed inputs (2053.455109ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7744.985861

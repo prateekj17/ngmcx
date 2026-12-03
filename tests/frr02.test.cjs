@@ -12,6 +12,8 @@ test("Data Engineering snapshot and both products through the staging schema",as
   const db=await PGlite.create();
   try{
     await db.exec(readFileSync("docs/evidence/frr-03/data_engineering_schema.sql","utf8"));
+    await db.exec(readFileSync("docs/evidence/frr-04/snapshot-proposal-frr04.1.sql","utf8"));
+    await db.exec("INSERT INTO public.falcon_frr04_binding VALUES (true,'SYNTHETIC','frr04.1')");
     const keys=["NATURALGAS","NATGASMINI"].flatMap((p,i)=>[0,1].map((slot)=>
       `UPSTOX:${p}:179${slot?"8794000000":"6192200000"}:MCX_FO|${i*2+slot+1}`));
     for(const key of keys){
@@ -20,8 +22,10 @@ test("Data Engineering snapshot and both products through the staging schema",as
         await db.query("INSERT INTO falcon_frr02_minute VALUES ('SYNTHETIC',$1,'2026-12-02',$2,$3,$3,1,$4,$4,$5)",
           [key,event*1000,receipt*1000,capture,JSON.stringify([open,high,low,close,volume])]);
       }
-      await db.query("INSERT INTO falcon_frr_snapshot VALUES ($1,'fixture',$2,$3,$4)",
-        [key,sample.snapshot.receiptUtc,sample.snapshot.observation.providerSnapshotMs,JSON.stringify(sample.snapshot.observation)]);
+      const receipt=sample.snapshot.receiptUtc*1000;
+      const {providerSnapshotMs,exchangeTradeMs,price}=sample.snapshot.observation;
+      await db.query("INSERT INTO public.falcon_frr04_snapshot VALUES ('SYNTHETIC',$1,'fixture',$2,$2,$3,$4,$5)",
+        [key,receipt,exchangeTradeMs,providerSnapshotMs,price]);
     }
     const query=async (sql,params)=>(await db.query(sql,params)).rows;
     const start=sample.bars1m[0][0];

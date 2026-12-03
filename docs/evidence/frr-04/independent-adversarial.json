@@ -1,0 +1,227 @@
+{
+  "sha": "f43ee2239fd7d13b5f0715d72752a6b1cb644842",
+  "results": [
+    {
+      "id": "incomplete minute",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "cutoff before availability and receipt",
+      "expected": 301,
+      "actual": 301,
+      "status": "PASS"
+    },
+    {
+      "id": "available but not received",
+      "expected": 301,
+      "actual": 301,
+      "status": "PASS"
+    },
+    {
+      "id": "receipt equality, exact BIGINT order and retained clocks",
+      "expected": [
+        304,
+        "9007199254740993",
+        1796182265000,
+        1796182330000,
+        1796182260000,
+        1796182260000
+      ],
+      "actual": [
+        304,
+        "9007199254740993",
+        1796182265000,
+        1796182330000,
+        1796182260000,
+        1796182260000
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "A reversion",
+      "expected": [
+        301,
+        "9007199254740994"
+      ],
+      "actual": [
+        301,
+        "9007199254740994"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "lower equal-order conflict survives newer trusted revision",
+      "expected": "ORDER_UNRESOLVED",
+      "actual": "ORDER_UNRESOLVED",
+      "status": "PASS"
+    },
+    {
+      "id": "conflict excluded from both bars",
+      "expected": [
+        4,
+        0
+      ],
+      "actual": [
+        4,
+        0
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "identical mixed order remains eligible",
+      "expected": "OBSERVED",
+      "actual": "OBSERVED",
+      "status": "PASS"
+    },
+    {
+      "id": "aggregate open/high/low/close/volume and final clocks",
+      "expected": [
+        300,
+        314,
+        286,
+        305,
+        25,
+        1796182500000,
+        1796182500000
+      ],
+      "actual": [
+        300,
+        314,
+        286,
+        305,
+        25,
+        1796182500000,
+        1796182500000
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "different unordered payload invalidates window",
+      "expected": [
+        "ORDER_UNRESOLVED",
+        0
+      ],
+      "actual": [
+        "ORDER_UNRESOLVED",
+        0
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "exact source and expiry identity",
+      "expected": [
+        309,
+        0
+      ],
+      "actual": [
+        309,
+        0
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "wrong IST session, invalid payload and missing minute exclude window",
+      "expected": [
+        "OBSERVED",
+        "OBSERVED",
+        "INVALID",
+        "INVALID",
+        "MISSING",
+        0
+      ],
+      "actual": [
+        "OBSERVED",
+        "OBSERVED",
+        "INVALID",
+        "INVALID",
+        "MISSING",
+        0
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "no rollup before last minute completion",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "supplier DDL rejects receipt before availability",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "exact margin threshold",
+      "expected": [
+        true,
+        1,
+        8850
+      ],
+      "actual": [
+        true,
+        1,
+        8850
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "one rupee below margin",
+      "expected": [
+        false,
+        0,
+        0
+      ],
+      "actual": [
+        false,
+        0,
+        0
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "replay evidence on actionable path",
+      "expected": [
+        false,
+        0,
+        0
+      ],
+      "actual": [
+        false,
+        0,
+        0
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "unqualified actionable path",
+      "expected": [
+        false,
+        0,
+        0
+      ],
+      "actual": [
+        false,
+        0,
+        0
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "nonfinite cost",
+      "expected": [
+        false,
+        0,
+        0
+      ],
+      "actual": [
+        false,
+        0,
+        0
+      ],
+      "status": "PASS"
+    }
+  ]
+}

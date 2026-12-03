@@ -21,8 +21,8 @@ export default function IntradayFlight(){
       {["Contract","Snapshot health","Journal recovery","Price state","1m bars","5m bars","Excluded minutes","Last closed 5m","Receipt UTC"].map(label=><th key={label}>{label}</th>)}
     </tr></thead><tbody>{snapshot.contracts.map(row=><tr key={row.contract}>
       <td>{row.contract}</td><td>{row.state}</td><td>{row.recovery}</td><td>{row.priceState}</td><td>{row.bars1m.length}</td>
-      <td>{row.bars5m.length}</td><td>{row.gaps.length}</td><td>{row.bars5m.at(-1)?.close??"Unavailable"}</td>
-      <td>{row.receiptUtc===null?"Unavailable":new Date(row.receiptUtc*1000).toISOString()}</td>
+      <td>{row.bars5m.length}</td><td>{row.gaps.length}</td><td>{row.bars5m.at(-1)?.exact.close??"Unavailable"}</td>
+      <td>{row.snapshotReceiptMs===null?"Unavailable":new Date(row.snapshotReceiptMs).toISOString()}</td>
     </tr>)}</tbody></table></div>}
   </section>;
 }

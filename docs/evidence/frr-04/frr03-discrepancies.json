@@ -1,0 +1,41 @@
+{
+  "sha": "e000aa8c9439a7841ac7d8e465d49e93cf2b8cdd",
+  "rows": [
+    {
+      "id": "DE-INT-001 unproven snapshot in historical mode",
+      "expected": null,
+      "actual": 301.25,
+      "status": "FAIL"
+    },
+    {
+      "id": "DE-INT-002 exact price",
+      "expected": "300.000000000000000001",
+      "actual": "300",
+      "status": "FAIL"
+    },
+    {
+      "id": "DE-INT-002 exact volume",
+      "expected": "9007199254740993",
+      "actual": null,
+      "status": "FAIL"
+    },
+    {
+      "id": "DE-INT-003 minute-aligned start",
+      "expected": 1796182260,
+      "actual": "MANIFEST_REJECTED",
+      "status": "FAIL"
+    },
+    {
+      "id": "DE-INT-003 millisecond cutoff before receipt",
+      "expected": 0,
+      "actual": "MANIFEST_REJECTED",
+      "status": "FAIL"
+    },
+    {
+      "id": "DE-INT-003 millisecond cutoff at receipt",
+      "expected": 1,
+      "actual": "MANIFEST_REJECTED",
+      "status": "FAIL"
+    }
+  ]
+}

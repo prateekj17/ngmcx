@@ -1,0 +1,247 @@
+{
+  "sha": "f43ee2239fd7d13b5f0715d72752a6b1cb644842",
+  "rows": [
+    {
+      "id": "missing required source binding",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "legacy historical snapshot withheld",
+      "expected": [
+        null,
+        null
+      ],
+      "actual": [
+        null,
+        null
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "legacy synthetic snapshot withheld",
+      "expected": [
+        null,
+        null
+      ],
+      "actual": [
+        null,
+        null
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "shared synthetic database rejected for historical route",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "mixed snapshot source rejected by binding FK",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "availability observed but receipt still in future",
+      "expected": "MISSING",
+      "actual": "MISSING",
+      "status": "PASS"
+    },
+    {
+      "id": "snapshot exact price and separate clocks",
+      "expected": [
+        "301.000000000000000001",
+        null,
+        1796182260000,
+        1796182260001,
+        1796182260002
+      ],
+      "actual": [
+        "301.000000000000000001",
+        null,
+        1796182260000,
+        1796182260001,
+        1796182260002
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "mixed snapshot rows still filtered to configured source",
+      "expected": "s",
+      "actual": "s",
+      "status": "PASS"
+    },
+    {
+      "id": "historical source cannot pick newer synthetic observation",
+      "expected": [
+        "UPSTOX_STAGING",
+        "303"
+      ],
+      "actual": [
+        "UPSTOX_STAGING",
+        "303"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "shared historical database rejected for synthetic route",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "actual producer row preserves price and signed BIGINT volume",
+      "expected": [
+        "300.000000000000000001",
+        "9223372036854775807",
+        null,
+        null
+      ],
+      "actual": [
+        "300.000000000000000001",
+        "9223372036854775807",
+        null,
+        null
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "actual producer rollup uses exact sum beyond signed BIGINT",
+      "expected": "46116860184273879035",
+      "actual": "46116860184273879035",
+      "status": "PASS"
+    },
+    {
+      "id": "minimum positive quantum",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "maximum supported decimal",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "integer overflow price",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "id": "precision underflow price",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "id": "nonfinite price",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "id": "negative price",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "id": "unsafe decimal volume token",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "id": "noninteger exponent volume token",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "id": "text volume token",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "id": "signed BIGINT overflow volume",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "id": "exact OHLC bounds reject values which round to the same double",
+      "expected": null,
+      "actual": null,
+      "status": "PASS"
+    },
+    {
+      "id": "before minute completion by 1ms",
+      "expected": null,
+      "actual": null,
+      "status": "PASS"
+    },
+    {
+      "id": "new revision unavailable at earlier millisecond",
+      "expected": "300.000000000000000001",
+      "actual": "300.000000000000000001",
+      "status": "PASS"
+    },
+    {
+      "id": "new revision included at exact receipt millisecond",
+      "expected": "305",
+      "actual": "305",
+      "status": "PASS"
+    },
+    {
+      "id": "leading and trailing partial wall-clock buckets excluded",
+      "expected": [],
+      "actual": [],
+      "status": "PASS"
+    },
+    {
+      "id": "wall-clock five-minute bucket becomes complete",
+      "expected": [
+        1796182500
+      ],
+      "actual": [
+        1796182500
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "SELECT-only database role works",
+      "expected": 10,
+      "actual": 10,
+      "status": "PASS"
+    },
+    {
+      "id": "SELECT-only role cannot modify journal",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "SELECT-only role cannot mutate snapshot binding",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "SELECT-only role cannot read legacy snapshots",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "partial migration fails closed",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    }
+  ]
+}
