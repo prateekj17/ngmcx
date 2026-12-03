@@ -1,22 +1,30 @@
 import assert from "node:assert/strict";
 import {expirySeasonality,intradayBars,openingRange,technicalView,type IntradaySeries,type PriceBar} from "../lib/market-intelligence";
 
-const start=1796182200;
-const fixture={
-  minuteStates:[{start,state:"OBSERVED"}],
-  fiveMinuteStates:Array.from({length:14},(_,i)=>({start:start+i*300,state:"OBSERVED"})),
-  bars5m:Array.from({length:14},(_,i)=>({start:start+i*300,open:300+i,high:305+i,low:298+i,close:302+i,volume:25})),
-};
+// MCX/TRD/550/2026 regular non-agricultural session. Prices below are constructed.
+const start=Date.parse("2026-12-03T09:00:00+05:30")/1000;
+const review={archiveStart:start,archiveEnd:start+14*300,reviewedOpen:start};
+const bars5m=Array.from({length:14},(_,i)=>({start:start+i*300,open:300+i,high:305+i,low:298+i,close:302+i,volume:25}));
+const bars1m=bars5m.flatMap(bar=>Array.from({length:5},(_,i)=>({...bar,start:bar.start+i*60,volume:5})));
+const fixture={minuteStates:bars1m,fiveMinuteStates:bars5m,bars5m,bars1m};
 const read=(input:typeof fixture)=>input as unknown as IntradaySeries;
 assert.equal(intradayBars(read(fixture),"5m").length,14);
-assert.equal(intradayBars(read(fixture),"15m").length,4);
-assert.deepEqual(intradayBars(read(fixture),"1h")[0].slice(1),[300,316,298,313,300]);
-assert.deepEqual(openingRange(read(fixture)),{high:307,low:298});
-const gap=read({...fixture,bars5m:fixture.bars5m.filter((_,i)=>i!==1)});
-assert.equal(intradayBars(gap,"1h").length,0);
-assert.equal(intradayBars(gap,"15m").length,3);
-assert.equal(openingRange(gap),null);
-assert.equal(openingRange(read({...fixture,minuteStates:[{start:start-60,state:"OBSERVED"}]})),null);
+assert.equal(intradayBars(read(fixture),"15m",review).length,4);
+assert.deepEqual(intradayBars(read(fixture),"1h",review)[0].slice(1),[300,316,298,313,300]);
+assert.deepEqual(openingRange(read(fixture),review),{high:307,low:298});
+assert.equal(openingRange(read(fixture)),null);
+assert.equal(intradayBars(read(fixture),"15m").length,0);
+const gap=read({...fixture,bars5m:bars5m.filter((_,i)=>i!==1),bars1m:bars1m.filter((_,i)=>i!==5)});
+assert.equal(intradayBars(gap,"1h",review).length,0);
+assert.equal(intradayBars(gap,"15m",review).length,3);
+assert.equal(openingRange(gap,review),null);
+const partial=read({bars5m:bars5m.slice(1),fiveMinuteStates:bars5m.slice(1),bars1m:bars1m.slice(5),minuteStates:bars1m.slice(5)});
+assert.equal(openingRange(partial,review),null);
+assert.equal(intradayBars(partial,"15m",review)[0][0],"2026-12-03T03:45:00.000Z");
+assert.equal(intradayBars(partial,"1h",review).length,0);
+const special={...review,reviewedOpen:start+120};
+assert.equal(intradayBars(read(fixture),"15m",special)[0][0],"2026-12-03T03:32:00.000Z");
+assert.deepEqual(openingRange(read(fixture),special),{high:308,low:298});
 const gapped=technicalView(intradayBars(gap,"5m"),"5m");
 assert.equal(gapped.rows[1].atr14,null);
 assert.equal(gapped.rows[1].relativeVolume,null);

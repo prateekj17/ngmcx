@@ -6,14 +6,14 @@ import {ArrowUpRight, BarChart3, RefreshCw, ShieldCheck} from "lucide-react";
 import CandleChart from "./CandleChart";
 import useMarketArchive from "./useMarketArchive";
 import {curveOn} from "@/lib/terminal-market";
-import {expirySeasonality,intradayBars,monthlyArchiveReturns,openingRange,sessionDay,technicalView,type IntradaySeries,type Timeframe} from "@/lib/market-intelligence";
+import {expirySeasonality,intradayBars,intradayStatus,monthlyArchiveReturns,openingRange,sessionDay,technicalView,type IntradaySeries,type ReviewedSession,type Timeframe} from "@/lib/market-intelligence";
 import {NO_TRADE,type Factor} from "@/lib/research-decision";
 import {shadowAbstentions} from "@/lib/flight-shadow";
 import "./market-intelligence.css";
 
 type Intelligence={factors:Factor[];upcoming:{name:string;next:string;source:string}[]};
 type Weather={results:{city:string;issuedAt:string;freshness:{status:string};days:{day:string;lowF:number;highF:number;hddDelta:number|null;cddDelta:number|null}[]}[]};
-type Intraday={mode:string;contracts:IntradaySeries[]};
+type Intraday={mode:string;contracts:IntradaySeries[];session?:ReviewedSession};
 
 function useFeed<T>(url:string|null,reload:number){
   const [state,setState]=useState<{data:T|null;status:"CHECKING"|"AVAILABLE"|"UNAVAILABLE"}>({data:null,status:"CHECKING"});
@@ -69,11 +69,12 @@ export default function MarketIntelligence({scannerOnly=false}:{scannerOnly?:boo
     intradayByExpiry.set(day,series);
   }
   for(const day of ambiguousExpiries)intradayByExpiry.delete(day);
-  const expiries=[...new Set(isDaily?daily.map(c=>c.expiry):[...intradayByExpiry.keys()])].sort();
+  const expiries=[...new Set([...daily.map(c=>c.expiry),...intradayByExpiry.keys()])].sort();
   const selected=expiry&&expiries.includes(expiry)?expiry:expiries[0];
   const contract=daily.find(c=>c.expiry===selected);
   const series=selected?intradayByExpiry.get(selected):undefined;
-  const bars=useMemo(()=>frame==="1D"?contract?.bars??[]:intradayBars(series,frame),[frame,contract,series]);
+  const review=intraday.data?.session;
+  const bars=useMemo(()=>frame==="1D"?contract?.bars??[]:intradayBars(series,frame,review),[frame,contract,series,review]);
   const view=useMemo(()=>technicalView(bars,frame),[bars,frame]);
   const visible=useMemo(()=>bars.slice(-range),[bars,range]);
   const average=useMemo(()=>view.rows.slice(-range).map(row=>overlay==="EMA 21"?row.ema21:overlay==="VWAP proxy"&&!isDaily?row.vwap:null),[view.rows,range,overlay,isDaily]);
@@ -81,8 +82,9 @@ export default function MarketIntelligence({scannerOnly=false}:{scannerOnly?:boo
   const latest=view.latest, prior=view.prior, metrics=view.rows.at(-1);
   const change=latest&&prior?(latest[4]/prior[4]-1)*100:null;
   const session=latest?(isDaily?latest[0]:sessionDay(Date.parse(latest[0]))):null;
-  const previousDay=session?contract?.bars.filter(bar=>bar[0]<session).at(-1):undefined;
-  const opening=openingRange(series);
+  const referenceDay=!isDaily&&series&&review?sessionDay(review.archiveStart*1000):session??contract?.bars.at(-1)?.[0];
+  const previousDay=referenceDay?contract?.bars.filter(bar=>bar[0]<referenceDay).at(-1):undefined;
+  const opening=openingRange(series,review);
   const curve=curveOn(archive.contracts,product,archive.through);
   const seasonal=selected?expirySeasonality(daily,selected):[];
   const monthly=monthlyArchiveReturns(contract?.bars??[]);
@@ -94,12 +96,12 @@ export default function MarketIntelligence({scannerOnly=false}:{scannerOnly?:boo
   const researchExpiries=(horizon==="Intraday"?[...intradayByExpiry.keys()]:daily.map(c=>c.expiry)).sort();
   const scannerExpiry=researchExpiry&&researchExpiries.includes(researchExpiry)?researchExpiry:researchExpiries[0];
   const scannerSeries=scannerExpiry?intradayByExpiry.get(scannerExpiry):undefined;
-  const scannerView=technicalView(horizon==="Intraday"?intradayBars(scannerSeries,"15m"):
+  const scannerView=technicalView(horizon==="Intraday"?intradayBars(scannerSeries,"15m",review):
     daily.find(c=>c.expiry===scannerExpiry)?.bars??[],horizon==="Intraday"?"15m":"1D");
   const scannerGate=shadowAbstentions().find(row=>row.horizon===horizon);
   const source=isDaily?`MCX bhavcopy · ${archive.origin==="DATABASE"?"database archive":"snapshot archive"}`:
     series?.source==="SYNTHETIC"?"Synthetic fixture · research only":
-    series?.source==="UPSTOX_STAGING"?"Upstox staging archive":`Intraday archive ${label(intraday.status)}`;
+    series?.source==="UPSTOX_STAGING"?"Upstox staging archive":intraday.status==="AVAILABLE"?"Intraday archive unavailable for selected contract":`Intraday archive ${label(intraday.status)}`;
 
   const scanner=<section className="ft-panel mi-panel" id="scanner">
     <div className="mi-panel-head"><h2>Opportunity research</h2><span className="ft-tag caution">Unqualified</span></div>
@@ -118,6 +120,7 @@ export default function MarketIntelligence({scannerOnly=false}:{scannerOnly?:boo
         <td>{value(s.stop)}</td><td>{value(s.target)}</td><td>{s.ratio===null?"—":`${value(s.ratio)}:1`}</td></tr>)}</tbody></table></div>:
       <p className="ft-muted">Insufficient consecutive observations to form conditional levels.</p>}
     <p className="ft-muted">Research thresholds use the prior 10 bars, invalidation uses the latest bar, and targets use the prior 20-bar range when it extends beyond entry. After a close outside the range, the retest zone spans the threshold to halfway toward that close. Gross reward:risk uses the threshold and excludes costs and slippage.</p>
+    {horizon==="Intraday"&&scannerSeries&&<p className="ft-muted">{intradayStatus(scannerSeries,review).join(" · ")}</p>}
     <p>Qualification requires {scannerGate?.required.toLowerCase()}.</p>
     {scannerOnly&&<p className="ft-muted">Swing research requires independent prospective validation and reviewed execution evidence.</p>}
     <Link className="ft-inline-link" href="/directional-research">Directional research <ArrowUpRight size={14}/></Link>
@@ -166,7 +169,7 @@ export default function MarketIntelligence({scannerOnly=false}:{scannerOnly?:boo
           {visible.length?<CandleChart bars={visible} average={average} active={active} setActive={setActive} formatLabel={isDaily?dailyLabel:timeLabel} overlayLabel={overlay}/>:<p className="mi-empty">No complete {frame} candles for this contract. {source}.</p>}
           <div className="mi-indicators"><span>EMA 21 <b>{value(metrics?.ema21)}</b></span><span>RSI 14 <b>{value(metrics?.rsi)}</b></span>
             <span>ATR 14 <b>{value(metrics?.atr14)}</b></span><span>VWAP proxy <b>{value(metrics?.vwap)}</b></span></div>
-          <p className="ft-muted">{source}. {isDaily?"VWAP requires intraday observations.":"VWAP is typical price weighted by bar volume within each contiguous segment. Higher timeframes begin at the first full 5-minute grid boundary and require every constituent bar."}</p>
+          <p className="ft-muted">{source}. {!isDaily&&series&&intradayStatus(series,review).join(" · ")} {isDaily?"VWAP requires intraday observations.":"VWAP is typical price weighted by bar volume within each contiguous segment. Higher timeframes require a reviewed session opening and every constituent minute."}</p>
           {!!visible.length&&<details className="ft-bars"><summary>View chart data</summary><div className="ft-table-wrap"><table><thead><tr>{["Time","Open","High","Low","Close","Volume"].map(x=><th key={x}>{x}</th>)}</tr></thead>
             <tbody>{visible.map(([time,...ohlcv])=><tr key={time}><th>{isDaily?time:timeLabel(time)+" IST"}</th>{ohlcv.map((n,i)=><td key={i}>{value(n)}</td>)}</tr>)}</tbody></table></div></details>}
         </section>
@@ -178,7 +181,8 @@ export default function MarketIntelligence({scannerOnly=false}:{scannerOnly?:boo
             ["Opening 15-minute high",opening?.high],["Opening 15-minute low",opening?.low],
           ].map(([key,n])=><div key={key}><dt>{key}</dt><dd>{value(n as number|undefined)}</dd></div>)}</dl>
           {previousDay&&<p className="ft-muted">Prior session reference · {previousDay[0]}</p>}
-          {opening&&series?.minuteStates[0]&&<p className="ft-muted">Opening range · {sessionDay(series.minuteStates[0].start*1000)} · {series.source==="SYNTHETIC"?"Synthetic":"Staging"}</p>}
+          {series&&<p className="ft-muted">{opening&&review?.reviewedOpen!=null?`Opening range · ${timeLabel(new Date(review.reviewedOpen*1000).toISOString())} IST · ${series.source==="SYNTHETIC"?"Synthetic":"Staging"}`:
+            review?.reviewedOpen==null?"Opening range unavailable · session opening unverified":"Opening range unavailable · first 15 minutes incomplete"}</p>}
           <p className="ft-muted">OI confirmation unavailable. No qualified exchange-timed OI input.</p>
         </section>
       </div>

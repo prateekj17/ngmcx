@@ -8,32 +8,51 @@ export type PriceBar=MarketBar;
 const minuteMs=60000;
 export const sessionDay=(ms:number)=>new Date(ms+19800000).toISOString().slice(0,10);
 
-export function intradayBars(series:IntradaySeries|undefined,timeframe:Exclude<Timeframe,"1D">):PriceBar[]{
-  if(!series?.fiveMinuteStates.length)return [];
-  const width={ "5m":1,"15m":3,"1h":12 }[timeframe];
-  const start=series.fiveMinuteStates[0].start;
-  const byTime=new Map(series.bars5m.map(bar=>[bar.start,bar]));
+export type ReviewedSession={archiveStart:number;archiveEnd:number;reviewedOpen:number|null};
+
+export function intradayBars(series:IntradaySeries|undefined,timeframe:Exclude<Timeframe,"1D">,session?:ReviewedSession):PriceBar[]{
+  if(!series)return [];
+  const fromFive=timeframe==="5m";
+  const minutes={"5m":5,"15m":15,"1h":60}[timeframe];
+  const step=fromFive?300:60;
+  const states=fromFive?series.fiveMinuteStates:series.minuteStates;
+  if(!states.length)return [];
+  const anchor=fromFive?states[0].start:session?.reviewedOpen;
+  if(anchor==null)return [];
+  const width=minutes*60;
+  const start=anchor+Math.max(0,Math.ceil((states[0].start-anchor)/width))*width;
+  const end=states[states.length-1].start+step;
+  const byTime=new Map((fromFive?series.bars5m:series.bars1m).map(bar=>[bar.start,bar]));
   const result:PriceBar[]=[];
-  for(let i=0;i+width<=series.fiveMinuteStates.length;i+=width){
-    const first=start+i*300;
-    const window=Array.from({length:width},(_,offset)=>byTime.get(first+offset*300));
+  for(let first=start;first+width<=end;first+=width){
+    const window=Array.from({length:width/step},(_,offset)=>byTime.get(first+offset*step));
     if(!window.every(bar=>bar!==undefined))continue;
-    // Use only the reader's lossless decimal round-trip and safe integer number aliases.
     const numeric=window.flatMap(bar=>[bar.open,bar.high,bar.low,bar.close,bar.volume]);
     if(numeric.some(n=>n===null||!Number.isFinite(n)))continue;
     const volume=window.reduce((sum,bar)=>sum+bar.volume!,0);
     if(!Number.isSafeInteger(volume))continue;
     result.push([new Date(first*1000).toISOString(),window[0].open!,
-      Math.max(...window.map(bar=>bar.high!)),Math.min(...window.map(bar=>bar.low!)),window[width-1].close!,volume]);
+      Math.max(...window.map(bar=>bar.high!)),Math.min(...window.map(bar=>bar.low!)),window[window.length-1].close!,volume]);
   }
   return result;
 }
 
-export function openingRange(series:IntradaySeries|undefined){
-  const start=series?.minuteStates[0]?.start;
-  if(start===undefined||series?.fiveMinuteStates[0]?.start!==start)return null;
-  const first=intradayBars(series,"15m")[0];
+export function openingRange(series:IntradaySeries|undefined,session?:ReviewedSession){
+  const start=session?.reviewedOpen;
+  if(start==null)return null;
+  const first=intradayBars(series,"15m",session)[0];
   return first&&Date.parse(first[0])===start*1000?{high:first[2],low:first[3]}:null;
+}
+
+export function intradayStatus(series:IntradaySeries|undefined,session?:ReviewedSession){
+  if(!series)return [];
+  const status=[series.recovery==="COMPLETE_THROUGH_CUTOFF"?"Complete through cutoff":`Incomplete archive · ${series.recovery.replaceAll("_"," ").toLowerCase()}`];
+  if(session?.reviewedOpen==null)status.push("Session opening unverified");
+  else if(session.archiveStart>session.reviewedOpen)status.push("Archive starts after session opening");
+  if(session&&series.cutoffMs<session.archiveEnd*1000)status.push("Archive window still in progress");
+  if(series.state==="STALE"||series.priceState==="STALE")status.push("Snapshot stale");
+  else if(series.priceState!=="OBSERVED")status.push("Snapshot price unavailable");
+  return status;
 }
 
 export function technicalView(bars:PriceBar[],timeframe:Timeframe){

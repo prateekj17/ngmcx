@@ -23,6 +23,10 @@ export async function GET(){
     const clock=mode==="UPSTOX_HISTORICAL"?{cutoffMs:Date.now()}:
       cutoffMs===undefined?{cutoff}:{cutoffMs};
     const contracts=await readIntraday(query,{start,end,contracts:keys,mode,requireBinding:true,...clock});
-    return reply({status:"AVAILABLE",mode,contracts});
+    // start/end describe journal coverage. A separately reviewed exchange open anchors higher frames.
+    const open=config.reviewedSessionOpen;
+    const reviewedOpen=Number.isSafeInteger(open)&&open>0&&open%60===0&&open<=start&&
+      Math.floor((open+19800)/86400)===Math.floor((start+19800)/86400)?Number(open):null;
+    return reply({status:"AVAILABLE",mode,contracts,session:{archiveStart:start,archiveEnd:end,reviewedOpen}});
   }catch{return reply({status:"UNAVAILABLE"},503);}
 }
