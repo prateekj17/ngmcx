@@ -1,10 +1,10 @@
-import IntelligenceTerminal from "@/components/IntelligenceTerminal";
+import MarketIntelligence from "@/components/MarketIntelligence";
 
-export const metadata = {
-  title: "FALCON NG | Natural Gas Intelligence Terminal",
-  description: "MCX Natural Gas research, contract history, fundamentals and source health.",
+export const metadata={
+  title:"FALCON NG | 360° Market Intelligence",
+  description:"Natural gas price action, fundamentals, research scenarios and risk.",
 };
 
-export default function Page() {
-  return <IntelligenceTerminal />;
+export default function Page(){
+  return <MarketIntelligence/>;
 }

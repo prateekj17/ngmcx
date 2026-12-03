@@ -1,0 +1,30 @@
+.mi-dashboard { display:grid; gap:18px; }
+.mi-hero { margin-bottom:0; }
+.mi-dashboard .ft-selectors { margin-bottom:0; }
+.mi-controls,.mi-panel-head { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+.mi-panel-head { justify-content:space-between; }
+.mi-panel-head h2 { display:flex; align-items:center; gap:8px; margin:0; }
+.mi-controls label { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.mi-controls select { border:1px solid #34445a; background:#111e2d; color:#edf4fc; border-radius:6px; padding:6px 9px; }
+.mi-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.mi-metric,.mi-panel { padding:16px; min-width:0; }
+.mi-metric { display:grid; align-content:start; gap:6px; }
+.mi-metric h2 { font-size:.82rem; margin:0; color:#a9bdd5; }
+.mi-metric strong { font-size:clamp(1rem,2vw,1.5rem); color:#f2f7fc; }
+.mi-metric small { color:#a9bdd5; }
+.mi-primary { display:grid; grid-template-columns:minmax(0,2.2fr) minmax(0,1fr); gap:12px; }
+.mi-chart { display:grid; align-content:start; gap:12px; }
+.mi-empty { display:grid; place-items:center; min-height:180px; color:#a9bdd5; text-align:center; }
+.mi-indicators { display:flex; flex-wrap:wrap; gap:8px 18px; border-top:1px solid #29384a; padding-top:10px; }
+.mi-indicators span { color:#a9bdd5; }
+.mi-indicators b { color:#edf4fc; }
+.mi-levels { margin:8px 0; }
+.mi-levels div { display:flex; justify-content:space-between; gap:10px; padding:9px 0; border-bottom:1px solid #243448; }
+.mi-levels dd { margin:0; font-variant-numeric:tabular-nums; }
+.mi-factor-grid,.mi-interpretation { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:12px; }
+.mi-drivers { display:grid; gap:10px; }
+.mi-panel h3 { margin:0 0 6px; }
+.mi-panel a,.mi-panel-head a { display:inline-flex; align-items:center; gap:5px; }
+.mi-panel .ft-table-wrap { overflow:auto; }
+.mi-panel p { margin:8px 0; }
+@media(max-width:900px) { .mi-primary { grid-template-columns:minmax(0,1fr); } .mi-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } }
