@@ -3,6 +3,8 @@
 import {useEffect,useMemo,useState} from "react";
 import Link from "next/link";
 import {ArrowUpRight, BarChart3, RefreshCw, ShieldCheck} from "lucide-react";
+import {describeMovement} from "@/lib/movement-observation";
+import {ResearchContractSelector,useResearchContract} from "./ResearchContract";
 import CandleChart from "./CandleChart";
 import useMarketArchive from "./useMarketArchive";
 import {curveOn} from "@/lib/terminal-market";
@@ -41,21 +43,36 @@ const timeLabel=(time:string)=>clock.format(new Date(time));
 const factorLinks:Record<string,string>={"EIA storage":"/storage-intelligence","US weather revisions":"/weather-intelligence",
   "EIA supply and demand":"/supply-demand","CFTC managed money positioning":"/positioning",
   "MCX contract expiry":"/markets","NYMEX futures":"/directional-research","USD/INR reference":"/vault","Henry Hub spot":"/vault"};
-const timeframes:Timeframe[]=["5m","15m","1h","1D"];
+const timeframes:Timeframe[]=["1m","5m","10m","15m","1h","1D"];
+
+function MovementReadout({observation}:{observation:ReturnType<typeof describeMovement>}){
+  if(!observation)return <p className="ft-muted">Two consecutive completed candles are required.</p>;
+  const {from,through,displacement,durationMinutes,velocity,pullbackDepth,recoveryMinutes}=observation;
+  return <div><p>{timeLabel(from)}–{timeLabel(through)} IST · contiguous close path</p>
+    <p>Displacement {value(displacement)} points · Velocity {value(velocity)} points/min · Duration {durationMinutes} min</p>
+    <p>Maximum close-path pullback {value(pullbackDepth)} points · Recovery {recoveryMinutes===null?"unobserved":recoveryMinutes+" min"}</p>
+    <p className="ft-muted">Descriptive close-path metrics. Post-threshold directional pullback classification awaits Quant acceptance.</p></div>;
+}
 
 export default function MarketIntelligence({scannerOnly=false}:{scannerOnly?:boolean}){
   const [reload,setReload]=useState(0);
+  const [intradayRefresh,setIntradayRefresh]=useState(0);
+  useEffect(()=>{
+    const timer=setInterval(()=>{
+      if(document.visibilityState==="visible")setIntradayRefresh(n=>n+1);
+    },60000);
+    return ()=>clearInterval(timer);
+  },[]);
   const feeds=useFeed<Intelligence>(scannerOnly?null:"/api/intelligence",reload);
-  const intraday=useFeed<Intraday>("/api/flight/intraday",reload);
+  const intraday=useFeed<Intraday>("/api/flight/intraday",reload+intradayRefresh);
   const {archive}=useMarketArchive();
   const weather=useFeed<Weather>(scannerOnly?null:"/api/weather/intelligence",reload);
-  const [product,setProduct]=useState("NATURALGAS");
-  const [expiry,setExpiry]=useState<string|null>(null);
+  const {selection:{product,expiry}}=useResearchContract();
   const [frame,setFrame]=useState<Timeframe>("1D");
   const [overlay,setOverlay]=useState("EMA 21");
   const [range,setRange]=useState(30);
   const [active,setActive]=useState<number|null>(null);
-  const [researchExpiry,setResearchExpiry]=useState<string|null>(null);
+  const [watchlist,setWatchlist]=useState<string[]>([]);
   const [horizon,setHorizon]=useState<"Intraday"|"Positional">("Intraday");
   const isDaily=frame==="1D";
   const daily=archive.contracts.filter(c=>c.symbol===product);
@@ -70,11 +87,11 @@ export default function MarketIntelligence({scannerOnly=false}:{scannerOnly?:boo
   }
   for(const day of ambiguousExpiries)intradayByExpiry.delete(day);
   const expiries=[...new Set([...daily.map(c=>c.expiry),...intradayByExpiry.keys()])].sort();
-  const selected=expiry&&expiries.includes(expiry)?expiry:expiries[0];
+  const selected=expiry??undefined;
   const contract=daily.find(c=>c.expiry===selected);
   const series=selected?intradayByExpiry.get(selected):undefined;
   const review=intraday.data?.session;
-  const bars=useMemo(()=>frame==="1D"?contract?.bars??[]:intradayBars(series,frame,review),[frame,contract,series,review]);
+  const bars=useMemo(()=>frame==="1D"?contract?.bars??[]:intradayBars(series,frame,review,true),[frame,contract,series,review]);
   const view=useMemo(()=>technicalView(bars,frame),[bars,frame]);
   const visible=useMemo(()=>bars.slice(-range),[bars,range]);
   const average=useMemo(()=>view.rows.slice(-range).map(row=>overlay==="EMA 21"?row.ema21:overlay==="VWAP proxy"&&!isDaily?row.vwap:null),[view.rows,range,overlay,isDaily]);
@@ -93,11 +110,23 @@ export default function MarketIntelligence({scannerOnly=false}:{scannerOnly?:boo
   const driverEvidence=factors.filter(factor=>factor.asOf&&
     ["US weather revisions","EIA storage","USD/INR reference"].includes(factor.label)&&
     !["UNAVAILABLE","INVALID","STALE"].includes(factor.status));
-  const researchExpiries=(horizon==="Intraday"?[...intradayByExpiry.keys()]:daily.map(c=>c.expiry)).sort();
-  const scannerExpiry=researchExpiry&&researchExpiries.includes(researchExpiry)?researchExpiry:researchExpiries[0];
-  const scannerSeries=scannerExpiry?intradayByExpiry.get(scannerExpiry):undefined;
-  const scannerView=technicalView(horizon==="Intraday"?intradayBars(scannerSeries,"15m",review):
-    daily.find(c=>c.expiry===scannerExpiry)?.bars??[],horizon==="Intraday"?"15m":"1D");
+  const scannerExpiry=selected;
+  const scannerSeries=series;
+  const scannerBars=horizon==="Intraday"?intradayBars(scannerSeries,"15m",review):contract?.bars??[];
+  const scannerView=technicalView(scannerBars,horizon==="Intraday"?"15m":"1D");
+  const movement=isDaily?null:describeMovement(bars,frame==="1h"?60:Number(frame.slice(0,-1)));
+  const radar=intraday.data?.contracts??[];
+  const confirmations=(["1m","5m","10m","15m","1h"] as const).map(interval=>({
+    interval,bar:intradayBars(series,interval,review,true).at(-1),
+  }));
+  const weekly=new Map<string,{first:number;last:number;bars:number}>();
+  for(const [date,,,,close] of contract?.bars??[]){
+    const monday=new Date(date+"T00:00:00Z");
+    monday.setUTCDate(monday.getUTCDate()-((monday.getUTCDay()+6)%7));
+    const key=monday.toISOString().slice(0,10);
+    const previous=weekly.get(key);
+    weekly.set(key,{first:previous?.first??close,last:close,bars:(previous?.bars??0)+1});
+  }
   const scannerGate=shadowAbstentions().find(row=>row.horizon===horizon);
   const source=isDaily?`MCX bhavcopy · ${archive.origin==="DATABASE"?"database archive":"snapshot archive"}`:
     series?.source==="SYNTHETIC"?"Synthetic fixture · research only":
@@ -107,12 +136,8 @@ export default function MarketIntelligence({scannerOnly=false}:{scannerOnly?:boo
     <div className="mi-panel-head"><h2>Opportunity research</h2><span className="ft-tag caution">Unqualified</span></div>
     <div className="mi-controls">
       <div className="ft-segments" role="group" aria-label="Research horizon">
-        {(["Intraday","Positional"] as const).map(item=><button key={item} aria-pressed={horizon===item} onClick={()=>{setHorizon(item);setResearchExpiry(null);}}>{item}</button>)}
+        {(["Intraday","Positional"] as const).map(item=><button key={item} aria-pressed={horizon===item} onClick={()=>{setHorizon(item);}}>{item}</button>)}
       </div>
-      <label>Research expiry <select value={scannerExpiry??""} onChange={e=>setResearchExpiry(e.target.value)}>
-        {!researchExpiries.length&&<option value="">Unavailable</option>}
-        {researchExpiries.map(item=><option key={item}>{item}</option>)}
-      </select></label>
     </div>
     <p>{horizon==="Intraday"?"15-minute structure": "Daily structure"} · {scannerExpiry??"Expiry unavailable"} · {horizon==="Intraday"?(scannerSeries?.source==="SYNTHETIC"?"Synthetic":scannerSeries?"Staging archive":"Unavailable"):"MCX archive"}{scannerView.latest&&` · ${scannerView.latest[0]}`}</p>
     {scannerView.scenarios.length?<div className="ft-table-wrap"><table><thead><tr>{["Scenario","Entry threshold / retest zone","Invalidation","Observed target","Gross reward:risk"].map(item=><th key={item}>{item}</th>)}</tr></thead>
@@ -131,19 +156,27 @@ export default function MarketIntelligence({scannerOnly=false}:{scannerOnly?:boo
       <div><h1>{scannerOnly?"Opportunity Scanner":"360° Market Intelligence"}</h1><p className="ft-muted">MCX natural gas · Contract evidence and market drivers</p></div>
       <div className="ft-decision" role="status"><ShieldCheck size={19}/><div><small>RESEARCH DECISION</small><strong>{NO_TRADE}</strong></div></div>
     </header>
-    <div className="mi-controls ft-selectors">
-      <label>Product <select value={product} onChange={e=>{setProduct(e.target.value);setExpiry(null);setResearchExpiry(null);setActive(null);}}>
-        <option value="NATURALGAS">Natural Gas</option><option value="NATGASMINI">Natural Gas Mini</option>
-      </select></label>
-      {!scannerOnly&&<>
-        <label>Contract expiry <select value={selected??""} onChange={e=>{setExpiry(e.target.value);setActive(null);}}>
-          {!expiries.length&&<option value="">Unavailable</option>}
-          {expiries.map(item=><option key={item}>{item}</option>)}
-        </select></label>
-        <button className="ft-icon" type="button" title="Refresh evidence" aria-label="Refresh evidence" onClick={()=>setReload(reload+1)}><RefreshCw size={16}/></button>
-      </>}
+    <div className="mi-controls">
+      <ResearchContractSelector expiries={expiries} onChange={()=>setActive(null)}/>
+      <button className="ft-icon" type="button" title="Refresh evidence" aria-label="Refresh evidence" onClick={()=>setReload(reload+1)}><RefreshCw size={16}/></button>
     </div>
-    {scannerOnly?scanner:<>
+    <section className="ft-panel mi-panel">
+      <h2>Guardian · Capital protection</h2>
+      <p>Research only. Sizing and recommendations are disabled while execution evidence and independent qualification are unresolved.</p>
+      <Link href="/risk">Risk controls</Link> · <Link href="/navigator">Paper Navigator</Link>
+    </section>
+    <section className="ft-panel mi-panel">
+      <h2>Radar · Four-contract coverage</h2><p className="ft-muted">Refreshes each minute while this view is visible. Cutoff and source status describe the evidence.</p>
+      {!radar.length?<p>Intraday evidence {label(intraday.status)}. Waiting for an accepted four-contract feed.</p>:
+      <div className="ft-table-wrap"><table><thead><tr><th>Exact instrument</th><th>Source</th><th>Cutoff UTC</th><th>Coverage</th><th>Latest completed 1m lots</th><th>Watch</th></tr></thead>
+      <tbody>{radar.map(item=><tr key={item.contract}><th>{item.contract}</th><td>{label(item.source)}</td>
+        <td>{new Date(item.cutoffMs).toISOString()}</td><td>{intradayStatus(item,review).join(" · ")}</td><td>{value(item.bars1m.at(-1)?.volume)}</td>
+        <td><button type="button" aria-pressed={watchlist.includes(item.contract)} onClick={()=>setWatchlist(current=>
+          current.includes(item.contract)?current.filter(id=>id!==item.contract):[...current,item.contract])}>Watch</button></td></tr>)}</tbody></table></div>}
+      <p className="ft-muted">Quote-based spread, depth and comparative fill quality await approved evidence.</p>
+    </section>
+    {scannerOnly?<>{scanner}<section className="ft-panel mi-panel"><h2>Radar · Directional observations</h2>
+      {horizon==="Intraday"?<MovementReadout observation={describeMovement(scannerBars,15)}/>:<p>Daily scenarios are shown above.</p>}</section></>:<>
       <div className="mi-metrics">
         {[
           ["Latest eligible close",latest?`₹${value(latest[4])}`:"—",session??"No eligible candles"],
@@ -169,6 +202,11 @@ export default function MarketIntelligence({scannerOnly=false}:{scannerOnly?:boo
           {visible.length?<CandleChart bars={visible} average={average} active={active} setActive={setActive} formatLabel={isDaily?dailyLabel:timeLabel} overlayLabel={overlay}/>:<p className="mi-empty">No complete {frame} candles for this contract. {source}.</p>}
           <div className="mi-indicators"><span>EMA 21 <b>{value(metrics?.ema21)}</b></span><span>RSI 14 <b>{value(metrics?.rsi)}</b></span>
             <span>ATR 14 <b>{value(metrics?.atr14)}</b></span><span>VWAP proxy <b>{value(metrics?.vwap)}</b></span></div>
+          {!isDaily&&<section><h3>Precision · Descriptive movement</h3><MovementReadout observation={movement}/>
+            <details><summary>Completed-bar comparisons</summary><ul>{confirmations.map(({interval,bar})=>
+              <li key={interval}>{interval} · {bar?`${timeLabel(bar[0])} IST open · ${value(bar[4]-bar[1])} points open to close`:"unavailable"}</li>)}</ul>
+              <p className="ft-muted">Readings share a cutoff. A missing or incomplete bar contributes no comparison.</p>
+            </details></section>}
           <p className="ft-muted">{source}. {!isDaily&&series&&intradayStatus(series,review).join(" · ")} {isDaily?"VWAP requires intraday observations.":"VWAP is typical price weighted by bar volume within each contiguous segment. Higher timeframes require a reviewed session opening and every constituent minute."}</p>
           {!!visible.length&&<details className="ft-bars"><summary>View chart data</summary><div className="ft-table-wrap"><table><thead><tr>{["Time","Open","High","Low","Close","Volume"].map(x=><th key={x}>{x}</th>)}</tr></thead>
             <tbody>{visible.map(([time,...ohlcv])=><tr key={time}><th>{isDaily?time:timeLabel(time)+" IST"}</th>{ohlcv.map((n,i)=><td key={i}>{value(n)}</td>)}</tr>)}</tbody></table></div></details>}
@@ -205,6 +243,11 @@ export default function MarketIntelligence({scannerOnly=false}:{scannerOnly?:boo
             <p className="ft-muted">Same-session curve unavailable for this product.</p>}
         </section>
         <section className="ft-panel mi-panel"><div className="mi-panel-head"><h2>Historical patterns and seasonality</h2><Link href="/directional-research">Research <ArrowUpRight size={13}/></Link></div>
+          {weekly.size>0&&<details><summary>Weekly archive observations</summary>
+            <p className="ft-muted">Observed bars by Monday-start week. Coverage may be partial.</p>
+            <ul>{[...weekly].slice(-6).reverse().map(([week,summary])=><li key={week}>
+              {week} · {summary.bars} bar(s) · {summary.bars>1?value((summary.last/summary.first-1)*100)+"% close to close":"change unavailable"}
+            </li>)}</ul></details>}
           {!!monthly.length&&<><p className="ft-muted">Selected contract · first-to-last observed close by calendar month</p>
             <ul>{monthly.map(item=><li key={item.month}>{item.month} · {value(item.returnPct)}% · {item.observations} bars</li>)}</ul></>}
           <p className="ft-muted">Earlier same-expiry-month contracts · first to last available archive close · descriptive sample</p>

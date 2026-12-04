@@ -1,0 +1,101 @@
+const assert=require("node:assert/strict");
+const {spawn}=require("node:child_process");
+const {mkdirSync,writeFileSync}=require("node:fs");
+const {join}=require("node:path");
+const {chromium}=require("playwright");
+const chromiumBundle=require("@sparticuz/chromium").default;
+const password="local-paper-preview-fixture-only";
+const authorization="Basic "+Buffer.from("owner:"+password).toString("base64");
+const port=49361;
+const url="http://127.0.0.1:"+port;
+const output=process.argv[2];
+const opening=Date.parse("2026-12-03T09:02:00+05:30")/1000;
+const expiryEpoch=date=>Date.parse(date+"T23:55:00+05:30");
+const contracts=["NATURALGAS","NATGASMINI"].flatMap((product,p)=>
+  ["2026-12-28","2027-01-25"].map((expiry,e)=>{
+    const index=p*2+e;
+    const bars1m=Array.from({length:125},(_,i)=>{
+      const close=300+index*50+i/10;
+      return {start:opening+i*60,open:close,high:close+1,low:close-1,close,volume:10};
+    });
+    return {contract:`UPSTOX:${product}:${expiryEpoch(expiry)}:MCX_FO|${index+1}`,
+      source:"SYNTHETIC",state:"MISSING",priceState:"MISSING",cutoffMs:(opening+125*60)*1000,
+      recovery:"COMPLETE_THROUGH_CUTOFF",minuteStates:bars1m,fiveMinuteStates:[],bars1m,bars5m:[]};
+  }));
+const checks=[];
+function check(id,expected,actual){
+  checks.push({id,expected,actual});
+  assert.deepEqual(actual,expected,id);
+}
+
+(async()=>{
+  mkdirSync(output,{recursive:true});
+  // The application remains owner-gated. The browser injects an explicitly synthetic reader response.
+  const server=spawn(process.execPath,[require.resolve("next/dist/bin/next"),"start","-H","127.0.0.1","-p",String(port)],{
+    env:{PATH:process.env.PATH,FALCON_OWNER_PASSWORD:password,NEXT_TELEMETRY_DISABLED:"1"},stdio:"inherit",
+  });
+  let browser;
+  try{
+    for(let attempt=0;attempt<50;attempt++){
+      try{await fetch(url);break;}catch{await new Promise(resolve=>setTimeout(resolve,150));}
+    }
+    check("anonymous Navigator locked",401,(await fetch(url+"/navigator")).status);
+    const owner=await fetch(url+"/navigator",{headers:{authorization}});
+    check("owner admitted",200,owner.status);
+    check("private no-store","private, no-store",owner.headers.get("cache-control"));
+    browser=await chromium.launch({executablePath:await chromiumBundle.executablePath(),args:chromiumBundle.args});
+    for(const width of [1440,375]){
+      const context=await browser.newContext({viewport:{width,height:960},extraHTTPHeaders:{authorization}});
+      const external=[];
+      await context.route("**/*",route=>{
+        const target=new URL(route.request().url());
+        if(target.origin!==url){external.push(target.origin);return route.abort();}
+        if(target.pathname==="/api/flight/intraday")return route.fulfill({json:{
+          mode:"SYNTHETIC",contracts,session:{archiveStart:opening,archiveEnd:opening+36000,reviewedOpen:opening},
+        }});
+        if(target.pathname.startsWith("/api/"))return route.fulfill({status:503,json:{status:"UNAVAILABLE"}});
+        return route.continue();
+      });
+      const page=await context.newPage();
+      await page.goto(url);
+      await page.getByText(/UPSTOX:NATGASMINI/).first().waitFor();
+      check(`four coverage rows ${width}`,4,await page.getByText(/UPSTOX:NATURALGAS|UPSTOX:NATGASMINI/).count());
+      check(`no automatic expiry ${width}`,"",await page.getByLabel("Contract expiry").inputValue());
+      await page.getByLabel("Product",{exact:true}).selectOption("NATGASMINI");
+      await page.getByLabel("Contract expiry").selectOption("2027-01-25");
+      await page.getByRole("button",{name:"10m",exact:true}).click();
+      await page.locator("canvas").waitFor();
+      check(`synthetic chart has movement ${width}`,true,await page.getByText(/Displacement .*Velocity/).isVisible());
+      check(`desktop/mobile layout fits ${width}`,true,await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      await page.screenshot({path:join(output,`vision-${width}.png`),fullPage:true});
+      await page.getByRole("main").getByRole("link",{name:"Paper Navigator"}).click();
+      await page.getByRole("heading",{name:/Navigator · Manual/}).waitFor();
+      check(`shared product ${width}`,"NATGASMINI",await page.getByLabel("Product",{exact:true}).inputValue());
+      check(`shared expiry ${width}`,"2027-01-25",await page.getByLabel("Contract expiry").inputValue());
+      await page.getByLabel("Lots",{exact:true}).fill("2");
+      await page.getByLabel("Simulated fill price").fill("300.01");
+      await page.getByLabel(/Costs\/lot/).fill("25");
+      await page.getByRole("button",{name:"Record simulation"}).click();
+      await page.getByText(/Simulated entry recorded/).waitFor();
+      await page.getByRole("button",{name:"EXIT",exact:true}).click();
+      await page.getByLabel("Open paper position").selectOption({index:1});
+      await page.getByLabel("Lots",{exact:true}).fill("1");
+      await page.getByLabel("Simulated fill price").fill("301.01");
+      await page.getByLabel(/Costs\/lot/).fill("30");
+      await page.getByRole("button",{name:"Record simulation"}).click();
+      await page.getByText(/Simulated exit recorded/).waitFor();
+      check(`exact net after partial exit ${width}`,1,await page.getByText("195",{exact:true}).count());
+      await page.reload();
+      await page.getByText("195",{exact:true}).waitFor();
+      check(`deterministic reload ${width}`,2,await page.getByText(/Simulated (entry|exit) recorded/).count());
+      check(`no trade ${width}`,1,await page.getByText("NO TRADE — EDGE INSUFFICIENT",{exact:true}).count());
+      check(`external requests ${width}`,[],external);
+      await page.screenshot({path:join(output,`navigator-${width}.png`),fullPage:true});
+      await context.close();
+    }
+  }finally{
+    writeFileSync(join(output,"browser.json"),JSON.stringify(checks,null,2)+"\n");
+    await browser?.close();
+    server.kill();
+  }
+})().catch(error=>{console.error(error);process.exitCode=1;});

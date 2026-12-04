@@ -2,7 +2,7 @@ import {indicators} from "./indicators";
 import type {readIntraday} from "./flight-intraday";
 import type {MarketBar} from "./terminal-market";
 
-export type Timeframe="5m"|"15m"|"1h"|"1D";
+export type Timeframe="1m"|"5m"|"10m"|"15m"|"1h"|"1D";
 export type IntradaySeries=Awaited<ReturnType<typeof readIntraday>>[number];
 export type PriceBar=MarketBar;
 const minuteMs=60000;
@@ -10,14 +10,14 @@ export const sessionDay=(ms:number)=>new Date(ms+19800000).toISOString().slice(0
 
 export type ReviewedSession={archiveStart:number;archiveEnd:number;reviewedOpen:number|null};
 
-export function intradayBars(series:IntradaySeries|undefined,timeframe:Exclude<Timeframe,"1D">,session?:ReviewedSession):PriceBar[]{
+export function intradayBars(series:IntradaySeries|undefined,timeframe:Exclude<Timeframe,"1D">,session?:ReviewedSession,alignFiveToOpen=false):PriceBar[]{
   if(!series)return [];
-  const fromFive=timeframe==="5m";
-  const minutes={"5m":5,"15m":15,"1h":60}[timeframe];
+  const fromFive=timeframe==="5m"&&(!alignFiveToOpen||session?.reviewedOpen==null);
+  const minutes={"1m":1,"5m":5,"10m":10,"15m":15,"1h":60}[timeframe];
   const step=fromFive?300:60;
   const states=fromFive?series.fiveMinuteStates:series.minuteStates;
   if(!states.length)return [];
-  const anchor=fromFive?states[0].start:session?.reviewedOpen;
+  const anchor=fromFive||timeframe==="1m"?states[0].start:session?.reviewedOpen;
   if(anchor==null)return [];
   const width=minutes*60;
   const start=anchor+Math.max(0,Math.ceil((states[0].start-anchor)/width))*width;
@@ -56,7 +56,7 @@ export function intradayStatus(series:IntradaySeries|undefined,session?:Reviewed
 }
 
 export function technicalView(bars:PriceBar[],timeframe:Timeframe){
-  const width=timeframe==="1D"?null:{"5m":5,"15m":15,"1h":60}[timeframe]*minuteMs;
+  const width=timeframe==="1D"?null:{"1m":1,"5m":5,"10m":10,"15m":15,"1h":60}[timeframe]*minuteMs;
   let start=0;
   const segmentOffsets=bars.map((bar,i)=>{
     if(width!==null&&i>0&&Date.parse(bar[0])-Date.parse(bars[i-1][0])!==width)start=i;
