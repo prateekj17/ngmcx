@@ -1,10 +1,14 @@
 export type PaperContract={product:"NATURALGAS"|"NATGASMINI";expiry:string};
 export type PaperAssessment={origin:"MANUAL";version:"manual-v1";state:"INTACT"|"WEAKENING"|"PROTECT"|"INVALID";reason:string};
 type EventBase={id:string;positionId:string;at:number};
-export type PaperEvent=EventBase&(
+type OriginalPaperEvent=EventBase&(
   {kind:"ENTRY";contract:PaperContract;side:"LONG"|"SHORT";lots:number;price:string;costPerLot:string|null}|
   {kind:"EXIT";lots:number;price:string;costPerLot:string|null}|
   {kind:"ASSESS";assessment:PaperAssessment});
+
+export type PaperCorrection=EventBase&{kind:"CORRECT";targetId:string;supersedes:string;
+  lots:number;price:string;costPerLot:string|null;reason:string};
+export type PaperEvent=OriginalPaperEvent|PaperCorrection;
 
 type Position={
   id:string;contract:PaperContract;side:"LONG"|"SHORT";remaining:number;
@@ -32,9 +36,11 @@ function validExpiry(value:string){
 }
 
 export function replayPaper(events:PaperEvent[]){
-  const positions=new Map<string,Position>();
-  const identities=new Map<string,string>();
+  if(!Array.isArray(events))throw Error("Expected a paper event array");
   const accepted:PaperEvent[]=[];
+  const identities=new Map<string,string>();
+  const effective=new Map<string,OriginalPaperEvent>();
+  const heads=new Map<string,string>();
   let previousAt=0;
   for(const event of events){
     if(!event||typeof event.id!=="string"||typeof event.positionId!=="string"||!/^[\w-]{1,100}$/.test(event.id)||!/^[\w-]{1,100}$/.test(event.positionId)||
@@ -46,6 +52,31 @@ export function replayPaper(events:PaperEvent[]){
     }
     if(event.at<previousAt)throw Error("Paper event time is out of order");
     previousAt=event.at;
+    if(event.kind==="CORRECT"){
+      foldFills(effective.values());
+      const target=effective.get(event.targetId);
+      if(!target||target.kind==="ASSESS"||target.positionId!==event.positionId)
+        throw Error("Invalid correction target");
+      if(heads.get(target.id)!==event.supersedes)throw Error("Conflicting correction head");
+      if(typeof event.reason!=="string"||!event.reason.trim()||event.reason.length>280)
+        throw Error("A correction reason is required");
+      effective.set(target.id,{...target,lots:event.lots,price:event.price,costPerLot:event.costPerLot});
+      heads.set(target.id,event.id);
+      // Reject a correction that makes any earlier fill sequence impossible, even if a later edit could mask it.
+      foldFills(effective.values());
+    }else{
+      effective.set(event.id,event);
+      heads.set(event.id,event.id);
+    }
+    accepted.push(event);
+    identities.set(event.id,fingerprint);
+  }
+  return {positions:foldFills(effective.values()),events:accepted,heads};
+}
+
+function foldFills(events:Iterable<OriginalPaperEvent>){
+  const positions=new Map<string,Position>();
+  for(const event of events){
     if(event.kind==="ENTRY"||event.kind==="EXIT"){
       if(!Number.isSafeInteger(event.lots)||event.lots<1||event.lots>1000000)throw Error("Invalid paper lot count");
       scaled(event.price);
@@ -82,11 +113,9 @@ export function replayPaper(events:PaperEvent[]){
       }
       default: throw Error("Unapproved paper event type");
     }
-    accepted.push(event);
-    identities.set(event.id,fingerprint);
   }
-  return {positions:[...positions.values()].map(position=>({...position,
-    openNotional:decimal(scaled(position.entry)*BigInt(position.remaining)*BigInt(units[position.contract.product]))})),events:accepted};
+  return [...positions.values()].map(position=>({...position,
+    openNotional:decimal(scaled(position.entry)*BigInt(position.remaining)*BigInt(units[position.contract.product]))}));
 }
 
 function addDecimal(previous:string,change:bigint){
@@ -97,10 +126,12 @@ function addDecimal(previous:string,change:bigint){
 }
 
 export function notificationPreview(events:PaperEvent[],asOf:number){
-  return replayPaper(events.filter(event=>event.at<=asOf)).events.map(event=>{
+  const journal=replayPaper(events.filter(event=>event.at<=asOf));
+  return journal.events.map(event=>{
     const expiresAt=event.at+15*60000;
+    const head=journal.heads.get(event.kind==="CORRECT"?event.targetId:event.id);
     return {id:"paper:"+event.id,positionId:event.positionId,kind:event.kind,at:event.at,expiresAt,
-      status:asOf>=expiresAt?"EXPIRED":"PREVIEW",delivery:"DISABLED",
-      message:event.kind==="ASSESS"?`Manual assessment recorded · ${event.assessment.state}`:event.kind==="ENTRY"?"Simulated entry recorded":"Simulated exit recorded"};
+      status:head!==undefined&&head!==event.id?"SUPERSEDED":asOf>=expiresAt?"EXPIRED":"PREVIEW",delivery:"DISABLED",
+      message:event.kind==="CORRECT"?"Paper fill correction recorded":event.kind==="ASSESS"?`Manual assessment recorded · ${event.assessment.state}`:event.kind==="ENTRY"?"Simulated entry recorded":"Simulated exit recorded"};
   });
 }

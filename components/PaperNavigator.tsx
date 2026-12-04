@@ -4,10 +4,9 @@ import Link from "next/link";
 import {NO_TRADE} from "@/lib/research-decision";
 import {notificationPreview,replayPaper,type PaperAssessment,type PaperEvent} from "@/lib/paper-journal";
 import {ResearchContractSelector,useResearchContract} from "./ResearchContract";
+import {exportPaper,mergePaperHistory,paperStorageKey,restorePaper,updateLocalPaper} from "@/lib/paper-retention";
 import useMarketArchive from "./useMarketArchive";
 import "./market-intelligence.css";
-
-const storageKey="falcon-paper-journal-v1";
 
 export default function PaperNavigator(){
   const {selection}=useResearchContract();
@@ -15,34 +14,43 @@ export default function PaperNavigator(){
   const [events,setEvents]=useState<PaperEvent[]>([]);
   const [ready,setReady]=useState(false);
   const [error,setError]=useState("");
+  const [notice,setNotice]=useState("");
   const [asOf,setAsOf]=useState(0);
   const [mode,setMode]=useState<PaperEvent["kind"]>("ENTRY");
   const [target,setTarget]=useState("");
 
   useEffect(()=>{
-    try{
-      const saved=sessionStorage.getItem(storageKey);
-      if(saved)setEvents(replayPaper(JSON.parse(saved)).events);
-      setReady(true);
-    }catch{
-      setError("Paper journal could not be restored. Existing entries were preserved.");
+    let mounted=true;
+    function refresh(){
+      updateLocalPaper(current=>current).then(current=>{
+        if(mounted){setEvents(current);setReady(true);}
+      }).catch(()=>{
+        if(mounted){setReady(false);setError("Local paper history unavailable or failed integrity verification. Existing data was preserved.");}
+      });
     }
+    refresh();
+    const onStorage=(event:StorageEvent)=>{
+      if(event.key===paperStorageKey&&event.newValue!==null){
+        restorePaper(event.newValue).then(current=>{if(mounted)setEvents(current);})
+          .catch(()=>{if(mounted){setReady(false);setError("Local paper history failed integrity verification.");}});
+      }
+    };
+    window.addEventListener("storage",onStorage);
     setAsOf(Date.now());
     const timer=setInterval(()=>setAsOf(Date.now()),1000);
-    return ()=>clearInterval(timer);
+    return ()=>{mounted=false;clearInterval(timer);window.removeEventListener("storage",onStorage);};
   },[]);
   const journal=replayPaper(events);
   const previews=notificationPreview(events,asOf);
   const expiries=archive.contracts.filter(contract=>contract.symbol===selection.product).map(contract=>contract.expiry).sort();
 
-  function save(e:FormEvent<HTMLFormElement>){
+  async function save(e:FormEvent<HTMLFormElement>){
     e.preventDefault();
     if(!ready)return;
     setError("");
     try{
-      // Read the authoritative tab log at submission, including immediately repeated submissions.
-      const current=JSON.parse(sessionStorage.getItem(storageKey)??"[]") as PaperEvent[];
-      const fields=new FormData(e.currentTarget);
+      const form=e.currentTarget;
+      const fields=new FormData(form);
       const field=(name:string)=>String(fields.get(name)??"").trim();
       const id=crypto.randomUUID();
       const entryKind=mode==="ENTRY";
@@ -55,18 +63,47 @@ export default function PaperNavigator(){
           side:field("side")==="SHORT"?"SHORT":"LONG",...amounts};
       }else if(mode==="EXIT"){
         event={...base,kind:mode,...amounts};
+      }else if(mode==="CORRECT"){
+        const original=journal.events.find(item=>item.id===target);
+        const supersedes=journal.heads.get(target);
+        if(!original||!supersedes)throw Error("Select a recorded fill");
+        event={...base,kind:mode,positionId:original.positionId,targetId:target,supersedes,reason:field("reason"),...amounts};
       }else{
         event={...base,kind:mode,assessment:{origin:"MANUAL",version:"manual-v1",
           state:field("assessment") as PaperAssessment["state"],reason:field("reason")}};
       }
-      const updated=replayPaper([...current,event]).events;
-      sessionStorage.setItem(storageKey,JSON.stringify(updated));
+      const updated=await updateLocalPaper(current=>replayPaper([...current,event]).events);
       setAsOf(base.at);
       setEvents(updated);
-      e.currentTarget.reset();
+      form.reset();
     }catch(err){
       setError(err instanceof Error?err.message:"Paper event could not be saved");
     }
+  }
+
+  async function download(){
+    setError("");
+    try{
+      const current=await updateLocalPaper(records=>records);
+      const blob=new Blob([await exportPaper(current)],{type:"application/json"});
+      const url=URL.createObjectURL(blob);
+      const link=document.createElement("a");
+      link.href=url;
+      link.download="falcon-paper-journal-v1.json";
+      link.click();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+    }catch(err){setError(err instanceof Error?err.message:"Export failed");}
+  }
+
+  async function restore(file:File){
+    setError("");
+    setNotice("");
+    try{
+      const incoming=await restorePaper(await file.text());
+      setEvents(await updateLocalPaper(current=>mergePaperHistory(current,incoming)));
+      setReady(true);
+      setNotice("Journal restored and verified.");
+    }catch(err){setError(err instanceof Error?err.message:"Restore failed");}
   }
 
   return <main className="ft-content mi-dashboard">
@@ -79,15 +116,30 @@ export default function PaperNavigator(){
     </section>
     <section className="ft-panel mi-panel">
       <h2>Record paper event</h2>
-      <p>Records are stored for this browser tab. Refresh replays the saved event history.</p>
-      <div className="ft-segments">{(["ENTRY","EXIT","ASSESS"] as const).map(kind=>
+      <p>History is retained in this browser profile. Export a checked copy before clearing browser data or moving devices.</p>
+      <div className="mi-controls">
+        <button type="button" onClick={download} disabled={!ready}>Export paper journal</button>
+        <label>Restore paper journal <input type="file" accept=".json,application/json" onChange={e=>{
+          const file=e.target.files?.[0];
+          if(file)void restore(file);
+          e.target.value="";
+        }}/></label>
+      </div>
+      <div className="ft-segments">{(["ENTRY","EXIT","ASSESS","CORRECT"] as const).map(kind=>
         <button key={kind} type="button" aria-pressed={mode===kind} onClick={()=>{setMode(kind);setTarget("");}}>{kind}</button>)}</div>
       {mode==="ENTRY"&&<ResearchContractSelector expiries={expiries}/>}
       <form onSubmit={save} key={mode} className="mi-controls">
-        {mode!=="ENTRY"&&<label>Open paper position <select required value={target} onChange={e=>setTarget(e.target.value)}>
+        {(mode==="EXIT"||mode==="ASSESS")&&<label>Open paper position <select required value={target} onChange={e=>setTarget(e.target.value)}>
           <option value="">Select position</option>{journal.positions.filter(p=>p.remaining>0).map(p=>
             <option key={p.id} value={p.id}>{p.side} {p.contract.product} {p.contract.expiry} · {p.remaining} lot(s) · {p.id.slice(0,8)}</option>)}
         </select></label>}
+        {mode==="CORRECT"&&<>
+          <label>Recorded fill <select required value={target} onChange={e=>setTarget(e.target.value)}>
+            <option value="">Select original fill</option>{journal.events.filter(item=>item.kind==="ENTRY"||item.kind==="EXIT").map(item=>
+              <option key={item.id} value={item.id}>{item.kind} · {item.positionId.slice(0,8)} · {new Date(item.at).toISOString()} · {item.id.slice(0,8)}</option>)}
+          </select></label>
+          <label>Correction reason <input name="reason" required maxLength={280}/></label>
+        </>}
         {mode==="ENTRY"&&<label>Side <select name="side"><option>LONG</option><option>SHORT</option></select></label>}
         {mode==="ASSESS"?<>
           <label>Assessment <select name="assessment"><option>INTACT</option><option>WEAKENING</option><option>PROTECT</option><option>INVALID</option></select></label>
@@ -97,9 +149,10 @@ export default function PaperNavigator(){
           <label>Simulated fill price <input name="price" required inputMode="decimal"/></label>
           <label>Costs/lot (₹, optional) <input name="cost" inputMode="decimal"/></label>
         </>}
-        <button className="ft-icon" style={{width:"auto",paddingInline:10}} disabled={!ready}>Record simulation</button>
+        <button className="ft-icon" style={{width:"auto",paddingInline:10}} disabled={!ready}>{mode==="CORRECT"?"Append fill correction":"Record simulation"}</button>
       </form>
       {error&&<p role="alert">{error}</p>}
+      {notice&&<p role="status">{notice}</p>}
     </section>
     <section className="ft-panel mi-panel">
       <h2>Paper positions</h2>
@@ -108,6 +161,15 @@ export default function PaperNavigator(){
       </tr></thead><tbody>{journal.positions.map(p=><tr key={p.id}><th>{p.side} {p.contract.product} {p.contract.expiry} · {p.id.slice(0,8)}</th>
         <td>{p.remaining}</td><td>{p.openNotional}</td><td>{p.realizedGross}</td><td>{p.realizedNet??"Costs not supplied"}</td>
         <td>{p.assessment?`${p.assessment.state} · ${p.assessment.reason}`:"Unassessed"}</td></tr>)}</tbody></table></div>}
+    </section>
+    <section className="ft-panel mi-panel">
+      <h2>Paper event audit</h2>
+      <ul>{journal.events.map(event=><li key={event.id}>
+        {event.kind} · {event.id} · {new Date(event.at).toISOString()}
+        {(event.kind==="ENTRY"||event.kind==="EXIT"||event.kind==="CORRECT")&&
+          ` · ${event.lots} lot(s) at ${event.price} · costs/lot ${event.costPerLot??"unknown"}`}
+        {event.kind==="CORRECT"&&` · replaces ${event.supersedes} · ${event.reason}`}
+      </li>)}</ul>
     </section>
     <section className="ft-panel mi-panel">
       <h2>Telegram event preview · Delivery disabled</h2>

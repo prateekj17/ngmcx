@@ -5,6 +5,7 @@ import Link from "next/link";
 import {ArrowUpRight, BarChart3, RefreshCw, ShieldCheck} from "lucide-react";
 import {describeMovement} from "@/lib/movement-observation";
 import {ResearchContractSelector,useResearchContract} from "./ResearchContract";
+import {coverageFrames,radarCoverage} from "@/lib/radar-coverage";
 import CandleChart from "./CandleChart";
 import useMarketArchive from "./useMarketArchive";
 import {curveOn} from "@/lib/terminal-market";
@@ -51,7 +52,7 @@ function MovementReadout({observation}:{observation:ReturnType<typeof describeMo
   return <div><p>{timeLabel(from)}–{timeLabel(through)} IST · contiguous close path</p>
     <p>Displacement {value(displacement)} points · Velocity {value(velocity)} points/min · Duration {durationMinutes} min</p>
     <p>Maximum close-path pullback {value(pullbackDepth)} points · Recovery {recoveryMinutes===null?"unobserved":recoveryMinutes+" min"}</p>
-    <p className="ft-muted">Descriptive close-path metrics. Post-threshold directional pullback classification awaits Quant acceptance.</p></div>;
+    <p className="ft-muted">Acceleration unavailable. Descriptive close-path metrics. Post-threshold directional pullback classification awaits Quant acceptance.</p></div>;
 }
 
 export default function MarketIntelligence({scannerOnly=false}:{scannerOnly?:boolean}){
@@ -168,12 +169,17 @@ export default function MarketIntelligence({scannerOnly=false}:{scannerOnly?:boo
     <section className="ft-panel mi-panel">
       <h2>Radar · Four-contract coverage</h2><p className="ft-muted">Refreshes each minute while this view is visible. Cutoff and source status describe the evidence.</p>
       {!radar.length?<p>Intraday evidence {label(intraday.status)}. Waiting for an accepted four-contract feed.</p>:
-      <div className="ft-table-wrap"><table><thead><tr><th>Exact instrument</th><th>Source</th><th>Cutoff UTC</th><th>Coverage</th><th>Latest completed 1m lots</th><th>Watch</th></tr></thead>
+      <div className="ft-table-wrap"><table><thead><tr><th>Exact instrument</th><th>Source</th><th>Cutoff UTC</th><th>Coverage</th><th>Latest completed 1m lots</th><th>Candle counts</th><th>Watch</th></tr></thead>
       <tbody>{radar.map(item=><tr key={item.contract}><th>{item.contract}</th><td>{label(item.source)}</td>
         <td>{new Date(item.cutoffMs).toISOString()}</td><td>{intradayStatus(item,review).join(" · ")}</td><td>{value(item.bars1m.at(-1)?.volume)}</td>
+        <td><details><summary>By timeframe</summary><ul>{coverageFrames.map(minutes=>{
+          const counts=radarCoverage(item,review,minutes);
+          return <li key={minutes}>{minutes}m · {counts?
+            `Complete ${counts.complete} · Unresolved ${counts.unresolved} · Missing ${counts.missing} · Invalid ${counts.invalid} · Zero volume ${counts.zeroVolume}`:"Unavailable"}</li>;
+        })}</ul></details></td>
         <td><button type="button" aria-pressed={watchlist.includes(item.contract)} onClick={()=>setWatchlist(current=>
           current.includes(item.contract)?current.filter(id=>id!==item.contract):[...current,item.contract])}>Watch</button></td></tr>)}</tbody></table></div>}
-      <p className="ft-muted">Quote-based spread, depth and comparative fill quality await approved evidence.</p>
+      <p className="ft-muted">Counts cover elapsed, reviewed-session-aligned windows within the archive. Unresolved takes precedence over invalid or missing. Zero-volume counts are a subset of complete candles. Spread, depth, fill probability and liquidity require separate evidence.</p>
     </section>
     {scannerOnly?<>{scanner}<section className="ft-panel mi-panel"><h2>Radar · Directional observations</h2>
       {horizon==="Intraday"?<MovementReadout observation={describeMovement(scannerBars,15)}/>:<p>Daily scenarios are shown above.</p>}</section></>:<>

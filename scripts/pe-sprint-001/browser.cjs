@@ -16,11 +16,14 @@ const contracts=["NATURALGAS","NATGASMINI"].flatMap((product,p)=>
     const index=p*2+e;
     const bars1m=Array.from({length:125},(_,i)=>{
       const close=300+index*50+i/10;
-      return {start:opening+i*60,open:close,high:close+1,low:close-1,close,volume:10};
+      const start=opening+i*60;
+      const volume=i<10?0:10;
+      return {start,open:close,high:close+1,low:close-1,close,volume,eventMs:start*1000,
+        availabilityMs:(start+60)*1000,receiptMs:(start+60)*1000,exact:{volume:String(volume)}};
     });
     return {contract:`UPSTOX:${product}:${expiryEpoch(expiry)}:MCX_FO|${index+1}`,
-      source:"SYNTHETIC",state:"MISSING",priceState:"MISSING",cutoffMs:(opening+125*60)*1000,
-      recovery:"COMPLETE_THROUGH_CUTOFF",minuteStates:bars1m,fiveMinuteStates:[],bars1m,bars5m:[]};
+      mode:"SYNTHETIC",source:"SYNTHETIC",interfaceVersion:"frr04.1",state:"MISSING",priceState:"MISSING",cutoffMs:(opening+125*60)*1000,
+      recovery:"COMPLETE_THROUGH_CUTOFF",minuteStates:bars1m.map(row=>({start:row.start,state:"OBSERVED"})),fiveMinuteStates:[],bars1m,bars5m:[]};
   }));
 const checks=[];
 function check(id,expected,actual){
@@ -56,7 +59,7 @@ function check(id,expected,actual){
         if(target.pathname.startsWith("/api/"))return route.fulfill({status:503,json:{status:"UNAVAILABLE"}});
         return route.continue();
       });
-      const page=await context.newPage();
+      let page=await context.newPage();
       await page.goto(url);
       await page.getByText(/UPSTOX:NATGASMINI/).first().waitFor();
       check(`four coverage rows ${width}`,4,await page.getByText(/UPSTOX:NATURALGAS|UPSTOX:NATGASMINI/).count());
@@ -67,6 +70,10 @@ function check(id,expected,actual){
       await page.locator("canvas").waitFor();
       check(`synthetic chart has movement ${width}`,true,await page.getByText(/Displacement .*Velocity/).isVisible());
       check(`desktop/mobile layout fits ${width}`,true,await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      await page.getByText("By timeframe",{exact:true}).first().click();
+      check(`reviewed radar window counts ${width}`,true,
+        await page.getByText("10m · Complete 12 · Unresolved 0 · Missing 0 · Invalid 0 · Zero volume 1",{exact:true}).first().isVisible());
+      check(`unqualified acceleration withheld ${width}`,true,await page.getByText(/Acceleration unavailable/).isVisible());
       await page.screenshot({path:join(output,`vision-${width}.png`),fullPage:true});
       await page.getByRole("main").getByRole("link",{name:"Paper Navigator"}).click();
       await page.getByRole("heading",{name:/Navigator · Manual/}).waitFor();
@@ -90,6 +97,33 @@ function check(id,expected,actual){
       check(`deterministic reload ${width}`,2,await page.getByText(/Simulated (entry|exit) recorded/).count());
       check(`no trade ${width}`,1,await page.getByText("NO TRADE — EDGE INSUFFICIENT",{exact:true}).count());
       check(`external requests ${width}`,[],external);
+      await page.getByRole("button",{name:"CORRECT",exact:true}).click();
+      await page.getByLabel("Recorded fill").selectOption({index:2});
+      await page.getByLabel("Correction reason").fill("Verified paper transcription");
+      await page.getByLabel("Lots",{exact:true}).fill("1");
+      await page.getByLabel("Simulated fill price").fill("302.01");
+      await page.getByLabel(/Costs\/lot/).fill("30");
+      await page.getByRole("button",{name:"Append fill correction"}).click();
+      await page.getByText("445",{exact:true}).waitFor();
+      check(`corrected gross less costs ${width}`,1,await page.getByText("445",{exact:true}).count());
+      check(`original retained with superseded preview ${width}`,1,await page.getByText(/Simulated exit recorded.*SUPERSEDED/).count());
+      const downloaded=page.waitForEvent("download");
+      await page.getByRole("button",{name:"Export paper journal"}).click();
+      const archive=await downloaded;
+      const path=join(output,`paper-${width}.json`);
+      await archive.saveAs(path);
+      await page.close();
+      page=await context.newPage();
+      await page.goto(url+"/navigator");
+      await page.getByText("445",{exact:true}).waitFor();
+      check(`retained after closing the tab ${width}`,1,await page.getByText("445",{exact:true}).count());
+      await page.getByLabel("Restore paper journal").setInputFiles({name:"corrupt.json",mimeType:"application/json",
+        buffer:Buffer.from('{"payload":"tampered","sha256":"bad"}')});
+      await page.locator("main").getByRole("alert").waitFor();
+      check(`corrupt restore rejected ${width}`,"Paper archive integrity check failed",await page.locator("main").getByRole("alert").innerText());
+      await page.getByLabel("Restore paper journal").setInputFiles(path);
+      await page.getByText("Journal restored and verified.",{exact:true}).waitFor();
+      check(`verified restore preserved totals ${width}`,1,await page.getByText("445",{exact:true}).count());
       await page.screenshot({path:join(output,`navigator-${width}.png`),fullPage:true});
       await context.close();
     }
