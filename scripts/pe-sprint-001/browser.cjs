@@ -42,6 +42,7 @@ function check(id,expected,actual){
     for(let attempt=0;attempt<50;attempt++){
       try{await fetch(url);break;}catch{await new Promise(resolve=>setTimeout(resolve,150));}
     }
+    check("anonymous integrated terminal locked",401,(await fetch(url+"/integrated-research")).status);
     check("anonymous scientific readiness locked",401,(await fetch(url+"/scientific-readiness")).status);
     check("anonymous Navigator locked",401,(await fetch(url+"/navigator")).status);
     const owner=await fetch(url+"/navigator",{headers:{authorization}});
@@ -138,6 +139,39 @@ function check(id,expected,actual){
       check(`readiness layout fits ${width}`,true,await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
       check(`readiness external requests ${width}`,[],external);
       await page.screenshot({path:join(output,`scientific-readiness-${width}.png`),fullPage:true});
+      await page.goto(url+"/integrated-research");
+      await page.getByRole("heading",{name:"Integrated Research Terminal"}).waitFor();
+      check(`integrated starts without expiry ${width}`,"",await page.getByLabel("Contract expiry").inputValue());
+      await page.getByLabel("Contract expiry").selectOption("2027-01-25");
+      const identity=page.getByRole("region",{name:"Exact contract context"});
+      check(`standard exact identity ${width}`,true,await identity.getByText(/fixture-MCX-2.*fixture:NATURALGAS:2027-01-25/).isVisible());
+      await page.getByRole("button",{name:"Watch fixture-MCX-2"}).click();
+      check(`exact watchlist toggle ${width}`,"true",await page.getByRole("button",{name:"Watch fixture-MCX-2"}).getAttribute("aria-pressed"));
+      check(`quarantine cannot qualify freshness ${width}`,true,await page.getByText(/Qualified freshness UNAVAILABLE.*Quarantined rows 1/).isVisible());
+      check(`five observation frames ${width}`,5,await page.getByRole("group",{name:"Observation timeframe"}).getByRole("button").count());
+      check(`standard incomplete frame ${width}`,true,await page.getByText("15m · MISSING",{exact:true}).isVisible());
+      await page.getByLabel("Product",{exact:true}).selectOption("NATGASMINI");
+      check(`no rollover on product switch ${width}`,"",await page.getByLabel("Contract expiry").inputValue());
+      await page.getByLabel("Contract expiry").selectOption("2026-12-28");
+      check(`mini exact identity ${width}`,true,await identity.getByText(/fixture-MCX-3.*fixture:NATGASMINI:2026-12-28/).isVisible());
+      await page.getByRole("button",{name:"60m",exact:true}).click();
+      check(`mini unresolved hour ${width}`,true,await page.getByText("60m · UNRESOLVED",{exact:true}).isVisible());
+      for(const scenario of ["WAIT","ENTER LONG","ENTER SHORT","HOLD","BOOK PARTIAL","PROTECT","REDUCE","EXIT FULL","RE-ENTER","NO TRADE"]){
+        await page.getByLabel("Synthetic scenario").selectOption(scenario);
+        check(`synthetic ${scenario} ${width}`,`Synthetic state preview · ${scenario}`,await page.getByTestId("scenario-preview").innerText());
+      }
+      check(`Guardian still no trade ${width}`,1,await page.getByText("NO TRADE — EDGE INSUFFICIENT",{exact:true}).count());
+      check(`Connect delivery disabled ${width}`,1,await page.getByText("Delivery disabled",{exact:true}).count());
+      await page.getByText("Append-only fixture research ledger",{exact:true}).click();
+      check(`original and correction retained ${width}`,1,await page.getByText(/Supersedes log-example-execution/).count());
+      check(`integrated layout fits ${width}`,true,await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      await page.screenshot({path:join(output,`integrated-research-${width}.png`),fullPage:true});
+      await page.getByRole("main").getByRole("link",{name:"Open manual paper journal"}).click();
+      await page.getByRole("heading",{name:/Navigator · Manual/}).waitFor();
+      check(`shared selection survives module navigation ${width}`,["NATGASMINI","2026-12-28"],
+        [await page.getByLabel("Product",{exact:true}).inputValue(),await page.getByLabel("Contract expiry").inputValue()]);
+      check(`manual paper record retained ${width}`,1,await page.getByText("445",{exact:true}).count());
+      check(`integrated external requests ${width}`,[],external);
       await context.close();
     }
   }finally{

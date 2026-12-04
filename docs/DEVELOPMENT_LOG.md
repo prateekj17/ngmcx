@@ -111,3 +111,9 @@ Existing app/storage-intelligence/page.tsx and app/api/vault/storage-intelligenc
 - Branched from the independently accepted FRR-03 pin and reproduced DE-INT-001, DE-INT-002 and DE-INT-003. Preserved D01's accepted scope and the archived evidence.
 - Added a source-bound snapshot interface proposal, exact decimal and volume handling, and millisecond eligibility for minute-aligned reviewed sessions. The existing Windows collector, its database and the supplier minute schema remained outside the change.
 - Documented the [frr04.1 interface, defects, verification, migration and rollback](FRR_04.md). Product Engineering returns this candidate for Data Engineering agreement and independent Quant acceptance.
+
+## 2026-12-04 IST — PE-SPRINT-003 integrated research preview
+
+- Added the owner-only Integrated Research Terminal on the accepted PE-SPRINT-002A baseline.
+- Preserved synthetic contract isolation, point-in-time fixture intake, Guardian's null action and the existing paper journal. See the [architecture, interfaces and traceability](PE_SPRINT_003_ARCHITECTURE.md).
+- QRI-005A independent acceptance, authoritative founder traceability and genuine operational gates remain pending.
