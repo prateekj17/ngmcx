@@ -42,6 +42,7 @@ function check(id,expected,actual){
     for(let attempt=0;attempt<50;attempt++){
       try{await fetch(url);break;}catch{await new Promise(resolve=>setTimeout(resolve,150));}
     }
+    check("anonymous scientific readiness locked",401,(await fetch(url+"/scientific-readiness")).status);
     check("anonymous Navigator locked",401,(await fetch(url+"/navigator")).status);
     const owner=await fetch(url+"/navigator",{headers:{authorization}});
     check("owner admitted",200,owner.status);
@@ -125,6 +126,16 @@ function check(id,expected,actual){
       await page.getByText("Journal restored and verified.",{exact:true}).waitFor();
       check(`verified restore preserved totals ${width}`,1,await page.getByText("445",{exact:true}).count());
       await page.screenshot({path:join(output,`navigator-${width}.png`),fullPage:true});
+      await page.goto(url+"/scientific-readiness");
+      await page.getByRole("heading",{name:"Scientific integration readiness"}).waitFor();
+      check(`eight readiness strategies ${width}`,8,await page.locator("main table tbody tr").count());
+      check(`synthetic feature badge ${width}`,1,await page.getByText("SYNTHETIC_ONLY · enrollment blocked",{exact:true}).count());
+      check(`authorized local status unavailable ${width}`,1,await page.getByText("Authorized local interface unavailable",{exact:true}).count());
+      check(`all Navigator actions disabled ${width}`,1,await page.getByText("DISABLED · HOLD, REDUCE, PROTECT and EXIT",{exact:true}).count());
+      check(`readiness no trade ${width}`,1,await page.getByText("NO TRADE — EDGE INSUFFICIENT",{exact:true}).count());
+      check(`readiness layout fits ${width}`,true,await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      check(`readiness external requests ${width}`,[],external);
+      await page.screenshot({path:join(output,`scientific-readiness-${width}.png`),fullPage:true});
       await context.close();
     }
   }finally{
