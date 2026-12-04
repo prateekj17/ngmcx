@@ -10,7 +10,7 @@ import {useDeCatalog,useDeContract} from "./useDeSyntheticAdapter";
 import CandleChart from "./CandleChart";
 import "./market-intelligence.css";
 
-const ist=new Intl.DateTimeFormat("en-IN",{dateStyle:"medium",timeStyle:"medium",timeZone:"Asia/Kolkata",hourCycle:"h23"});
+const ist=new Intl.DateTimeFormat("en-IN",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",fractionalSecondDigits:3,timeZone:"Asia/Kolkata",hourCycle:"h23"});
 const hour=new Intl.DateTimeFormat("en-IN",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Kolkata",hourCycle:"h23"});
 const chartTime=(stamp:string)=>hour.format(new Date(stamp));
 const time=(stamp:number|null|undefined)=>stamp==null?"Unavailable":ist.format(stamp)+" IST";
