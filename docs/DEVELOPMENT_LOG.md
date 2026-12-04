@@ -117,3 +117,9 @@ Existing app/storage-intelligence/page.tsx and app/api/vault/storage-intelligenc
 - Added the owner-only Integrated Research Terminal on the accepted PE-SPRINT-002A baseline.
 - Preserved synthetic contract isolation, point-in-time fixture intake, Guardian's null action and the existing paper journal. See the [architecture, interfaces and traceability](PE_SPRINT_003_ARCHITECTURE.md).
 - QRI-005A independent acceptance, authoritative founder traceability and genuine operational gates remain pending.
+
+## 2026-12-04 IST — PE-SPRINT-003 status reconciliation
+
+- Froze the independently reviewed synthetic Product baseline at `92dd6585e52cb1d745894fc0290ead38b48035b3`.
+- The header and Lab now reflect QRI-005A v0.1.1-review acceptance for tested synthetic corrections. Scientific qualification, genuine-data enrollment and predictive activation remain pending.
+- Added the provisional eleven-item Product capability crosswalk. Authoritative FDR v1.1 and the joint PE/DE/QR contract remain release dependencies.

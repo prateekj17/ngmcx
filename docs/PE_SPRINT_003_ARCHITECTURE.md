@@ -33,15 +33,32 @@ The synthetic fixtures in this branch are Product-authored. Quant reproduction c
 | --- | --- | --- |
 | Shared contracts and exact context | `lib/research-terminal.ts`, shared `ResearchContractProvider` | Joint DE/PE/QR acceptance of contract authority, clock placement, interval state precedence and revision policy |
 | 360 and Radar | `/integrated-research`, descriptive coverage, direction and watchlist | Qualified market intake, cross-timeframe completeness and separately approved scientific momentum |
-| Precision and Navigator | Fixture scenario selector and manual journal link | QRI-005A and independently accepted intent and action policy |
+| Precision and Navigator | Fixture scenario selector and manual journal link | Joint contract and independently accepted intent and action policy |
 | Guardian | Central nullable action and reasons | Founder-approved policy and controlled integration acceptance |
 | Lab | Eight frozen parent entries and research evidence dependencies | Independent author fixtures, raw-to-exit parity, accepted scientific conventions and historical/prospective enrollment |
 | Connect | Internal preview derived from fixture events | External authorization and delivery acceptance, if separately approved |
 
-| Reserved register entries | Traceability state |
-| --- | --- |
-| FD-001, FD-002, FD-003, FD-004, FD-005 | Reserved for Product Leadership's authoritative register |
-| FD-006, FD-007, FD-008, FD-009, FD-010 | Reserved for Product Leadership's authoritative register |
+## Provisional founder traceability
+
+FD-001–FD-010 labels below follow the QRI-005 working crosswalk. FD-011 follows the cross-exchange expiry topic named in the DE freeze handoff. Product Leadership's authoritative FDR v1.1 has yet to be supplied. Review the mapping against that register before sign-off.
+
+| Decision | Existing Product capability | Missing or gated |
+| --- | --- | --- |
+| FD-001 · Selective intraday opportunities | Radar coverage, research watchlist and Guardian abstention. | Qualified opportunity detection, coverage denominator and measured abstention. |
+| FD-002 · Separate intraday and positional intelligence | Scanner horizon views and integrated descriptive intraday and 60m context. | Independently validated positional inputs, timing, state and outcomes. |
+| FD-003 · Dynamic partial/full profit booking | Paper Navigator supports partial and full simulated exits. Integrated states are display-only. | Approved dynamic exit policy, side-specific execution evidence and independent testing. |
+| FD-004 · Hold while thesis is intact | Manual thesis assessment and synthetic HOLD preview. | Evidence-age, horizon and review policy for qualified HOLD. |
+| FD-005 · Invalidation and capital protection | Guardian no-trade default, risk controls and manual invalidation entry. | Genuine exposure, margin, stop-gap behavior and approved loss policy. |
+| FD-006 · Exact contract choice for both horizons | Explicit Standard/Mini expiry selection and full synthetic identity binding. | Reviewed lifecycle, liquidity, costs and separate qualified horizon policies. |
+| FD-007 · Strict no rollover | Shared selector requires explicit expiry. No silent fallback in the integrated view. | Genuine expiry-close fixtures and accepted new-intent lifecycle after remapping. |
+| FD-008 · Proposed expiry exclusion | Guardian exposes an unavailable expiry gate. | Authoritative calendar and approved session-counting convention. Exclusion window is inactive. |
+| FD-009 · Event-aware WAIT and confirmation | Market event context, synthetic WAIT preview and Guardian caution gate. | Accepted event vintages, embargo/confirmation policy and post-event evidence. |
+| FD-010 · Clear decision instructions | Exact fixture context, labelled scenario preview and explicit NO TRADE decision. | Independently qualified action policy and actionable instruction evidence. |
+| FD-011 · Cross-exchange expiry intelligence | Contract metadata and reference lookup can express an explicit MCX-to-NYMEX link. Product displays matched-futures qualification as pending. | Approved date-effective exchange/provider mapping, listing and last-tradable clocks, named-expiry evidence and independently accepted expiry policy. |
+
+The accepted QRI-005A v0.1.1-review freeze closes QR-I01 within its tested synthetic scope. QR-I02–QR-I05 remain open. The provisional Product envelopes still require joint technical contract acceptance before genuine integration.
+
+[QRI-005 working founder crosswalk](https://chatgpt.com/library?file_id=libfile_b3e0b0a9250c81918bfaad897336b3d0&account_id=personal) · [DE freeze handoff](https://chatgpt.com/library?file_id=libfile_2a9d84f28ad08191899883fc406721df&account_id=personal) · [QRI-005A freeze record](https://chatgpt.com/library?file_id=libfile_1eae517de53481919a0141f8ba548062&account_id=personal) · [Joint technical contract proposal](https://chatgpt.com/library?file_id=libfile_7d1dbd50889881919578ba7950b52c97&account_id=personal)
 
 Baseline references include the [QRI-005 interface and acceptance handoff](https://chatgpt.com/library?file_id=libfile_8ab18a183c6081918e4822a5c7502f4e&account_id=personal) and [PE-SPRINT-002A verification](https://chatgpt.com/library?file_id=libfile_848f045660b48191944e8156ae75490a&account_id=personal).
 

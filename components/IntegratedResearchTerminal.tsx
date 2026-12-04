@@ -30,7 +30,7 @@ export default function IntegratedResearchTerminal({parents}:{
 
   return <main className="ft-content mi-dashboard">
     <header className="ft-hero mi-hero">
-      <div><h1>Integrated Research Terminal</h1><p className="ft-muted">Synthetic fixture · QRI-005A acceptance pending</p></div>
+      <div><h1>Integrated Research Terminal</h1><p className="ft-muted">Synthetic fixture · QRI-005A corrective scope accepted</p></div>
       <div className="ft-decision" role="status"><strong>{gate.decision}</strong></div>
     </header>
     <ResearchContractSelector expiries={expiries}/>
@@ -103,10 +103,10 @@ export default function IntegratedResearchTerminal({parents}:{
 
     <section className="ft-panel mi-panel">
       <h2>FALCON Lab · Research evidence</h2>
-      <p>QRI-005 v0.1.0-review · Conditional synthetic evidence · QRI-005A corrective acceptance pending.</p>
-      <p>Reported synthetic reproduction · QRI-002 26 tests · QRI-003 52 vectors · QRI-004 15 methods · QRI-005 8 methods.</p>
-      <p>Independent finding · Divergent future quote histories under a repeated decision ID can change cohort outcomes. Corrected lifecycle intake and independently authored fixtures are pending.</p>
-      <p>Historical and prospective enrollment blocked. Genuine coverage, execution evidence and independent parent qualification unavailable.</p>
+      <p>QRI-005A v0.1.1-review · PASS for the tested synthetic corrective scope.</p>
+      <p>Freeze evidence · 26 QRI-002 tests, 52 QRI-003 vectors, 30 engine and integration methods, and byte-identical chronological replay.</p>
+      <p>QR-I01 cohort integrity accepted in synthetic tests. Independently authored scientific fixtures, the joint technical contract, the durable research ledger and founder traceability remain open.</p>
+      <p>Independent scientific validation, genuine-data enrollment and predictive activation remain pending. Historical and prospective enrollment are blocked.</p>
       <div className="ft-table-wrap"><table><thead><tr><th>Frozen parent</th><th>Evidence required</th><th>Outstanding acceptance</th></tr></thead>
         <tbody>{parents.map(parent=><tr key={parent.id}><th scope="row">{parent.name}</th><td>{parent.features}</td><td>{parent.dependency}</td></tr>)}</tbody></table></div>
       <details><summary>Append-only fixture research ledger</summary>

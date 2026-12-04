@@ -141,6 +141,10 @@ function check(id,expected,actual){
       await page.screenshot({path:join(output,`scientific-readiness-${width}.png`),fullPage:true});
       await page.goto(url+"/integrated-research");
       await page.getByRole("heading",{name:"Integrated Research Terminal"}).waitFor();
+      check(`header reflects synthetic corrective acceptance ${width}`,1,
+        await page.getByText("Synthetic fixture · QRI-005A corrective scope accepted",{exact:true}).count());
+      check(`Lab keeps genuine qualification pending ${width}`,1,
+        await page.getByText(/Independent scientific validation, genuine-data enrollment and predictive activation remain pending/).count());
       check(`integrated starts without expiry ${width}`,"",await page.getByLabel("Contract expiry").inputValue());
       await page.getByLabel("Contract expiry").selectOption("2027-01-25");
       const identity=page.getByRole("region",{name:"Exact contract context"});
