@@ -36,8 +36,78 @@ test("operational fixture cannot qualify live and Navigator stays disconnected",
   assert.equal(syntheticOperationsView(operationsFixture,fixtureCutoff)?.freshness,"STALE");
   assert.equal(syntheticOperationsView(operationsFixture,operationsFixture.observation!.receiptMs-1)?.observation,null);
   assert.equal(syntheticOperationsView({...operationsFixture,source:"LOCAL" as never},fixtureCutoff),null);
-  assert.deepEqual(quantAssessmentGate({schema:"falcon-quant-assessment.v1",action:"EXIT",contract:c,
+  const observation=operationsFixture.observation!;
+  assert.equal(syntheticOperationsView({...operationsFixture,observation:{...observation,availableMs:-1}},fixtureCutoff)?.quarantine[0].reason,"INVALID_CLOCK");
+  assert.deepEqual(syntheticOperationsView({...operationsFixture,observation:{...observation,receiptMs:fixtureCutoff+1,availableMs:-1}},fixtureCutoff),
+    syntheticOperationsView({...operationsFixture,observation:null},fixtureCutoff));
+  assert.deepEqual(quantAssessmentGate({schema:"falcon-quant-assessment.v1",action:"EXIT",contract:c as never,
     positionId:"paper",cutoffMs:fixtureCutoff,featureDigest:featureFixture.provenance.inputSha256,
     policyVersion:"unaccepted",evidence:featureFixture.inputs}),
   {status:"DISABLED",action:null,reason:"Independent Quant and Product action-policy acceptance required"});
+});
+
+function withInputs(rows:unknown[]){
+  return {...featureFixture,inputs:rows,provenance:{
+    ...featureFixture.provenance,inputSha256:createHash("sha256").update(JSON.stringify(rows)).digest("hex"),
+  }};
+}
+
+test("partial observations and malformed duplicates are audited and fail closed",()=>{
+  const first=featureFixture.inputs[0];
+  const input=withInputs([first,{id:first.id,contractId:first.contractId,source:"SYNTHETIC"},null]);
+  const result=syntheticScientificView(input,c,fixtureCutoff);
+  assert.deepEqual(result.features,[]);
+  assert.equal(result.quarantine.filter(row=>row.reason==="DUPLICATE_IDENTITY").length,2);
+  assert.ok(result.quarantine.some(row=>row.reason==="MALFORMED_OBSERVATION"&&row.visibleIndex===2));
+  assert.ok(result.quarantine.some(row=>row.reason==="INVALID_CLOCK"&&row.visibleIndex===1));
+  assert.ok(result.quarantine.some(row=>row.reason==="EVIDENCE_UNAVAILABLE"));
+  assert.equal(syntheticScientificView(null,c,fixtureCutoff).quarantine[0].reason,"INVALID_ENVELOPE");
+});
+
+test("wrong expiry, lot units and genuine-spec substitution fail closed",()=>{
+  const authoritative={...c,schema:"falcon-mcx-contract-specification.v1",authority:"MCX",specificationVersion:"review-only"};
+  for(const contract of [{...c,expiry:"2027-01-25"},{...c,lotUnits:c.lotUnits+1},authoritative]){
+    assert.equal(syntheticScientificView(featureFixture,contract,fixtureCutoff).quarantine[0].reason,"CONTRACT_MISMATCH");
+  }
+  assert.equal(syntheticScientificView({...featureFixture,contract:authoritative},authoritative,fixtureCutoff).state,"UNAVAILABLE");
+});
+
+test("impossible clocks, conflicting revisions, and partial feature evidence are explicit",()=>{
+  const first=featureFixture.inputs[0];
+  const revision={...first,revisionKey:"bar-1",revisionOrder:1};
+  for(const rows of [
+    [{...first,availableMs:first.eventMs-1}],
+    [{...first,receiptMs:first.availableMs-1}],
+    [{...first,receiptMs:"1796270460000"}],
+  ]){
+    const result=syntheticScientificView(withInputs(rows),c,fixtureCutoff);
+    assert.ok(result.quarantine.some(row=>row.reason==="INVALID_CLOCK"));
+    assert.deepEqual(result.features,[]);
+  }
+  const result=syntheticScientificView(withInputs([revision,{...revision,id:"different-id"}]),c,fixtureCutoff);
+  assert.equal(result.quarantine.filter(row=>row.reason==="CONFLICTING_REVISION").length,2);
+  assert.deepEqual(result.features,[]);
+  const incomplete=run({...featureFixture,features:[{...featureFixture.features[0],inputIds:[first.id,"missing"]}]});
+  assert.deepEqual(incomplete.features,[]);
+  assert.equal(incomplete.quarantine[0].reason,"EVIDENCE_UNAVAILABLE");
+});
+
+test("future malformed input leaves both feature output and audit identical at the earlier cutoff",()=>{
+  const first=featureFixture.inputs[0];
+  const future=[
+    {receiptMs:fixtureCutoff+1,id:first.id,source:"UNTRUSTED"},
+    {availableMs:fixtureCutoff+1,receiptMs:null,revisionOrder:-1},
+    {eventMs:fixtureCutoff+1,id:first.id,availableMs:-10},
+  ];
+  assert.deepEqual(run({...featureFixture,inputs:[...future,first]} as never),run(featureFixture));
+  const rejected=syntheticScientificView(withInputs([{...first,receiptMs:Number.POSITIVE_INFINITY}]),c,fixtureCutoff);
+  assert.equal(rejected.quarantine[0].reason,"INVALID_CLOCK");
+});
+
+test("all direct Navigator actions remain disabled for plausible and malformed inputs",()=>{
+  for(const action of ["HOLD","REDUCE","PROTECT","EXIT"]){
+    assert.deepEqual(quantAssessmentGate({schema:"falcon-quant-assessment.v1",action,status:"AUTHORIZED",approved:true} as never),
+      quantAssessmentGate());
+  }
+  assert.equal(quantAssessmentGate(null as never).action,null);
 });

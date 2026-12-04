@@ -12,57 +12,107 @@ export const parents=[
 ] as const;
 
 type Clock={eventMs:number;availableMs:number;receiptMs:number};
-type Contract={product:"NATURALGAS"|"NATGASMINI";expiry:string;instrument:string;id:string;tick:string;lotUnits:number};
+type FixtureContract={schema:"falcon-mcx-contract.fixture.v1";product:"NATURALGAS"|"NATGASMINI";expiry:string;instrument:string;id:string;tick:string;lotUnits:number};
 type FixtureProvenance={source:"SYNTHETIC";session:string;calendarVersion:string;reviewedOpenMs:number;reviewedCloseMs:number;inputSha256:string;engineVersion:"0.1.0-review"};
-export type ScientificFixture={schema:"falcon-science.fixture.v1";contract:Contract;provenance:FixtureProvenance;
-  cutoffMs:number;inputs:({id:string;contractId:string;source:"SYNTHETIC"}&Clock)[];features:{parent:typeof parents[number]["id"];id:string;decimal:string;operatorVersion:string;inputIds:string[]}[]};
+type FixtureObservation={id:string;contractId:string;source:"SYNTHETIC";revisionKey?:string;revisionOrder?:number}&Clock;
+type Feature={parent:typeof parents[number]["id"];id:string;decimal:string;operatorVersion:string;inputIds:string[]};
+export type ScientificFixture={schema:"falcon-science.fixture.v1";contract:FixtureContract;provenance:FixtureProvenance;
+  cutoffMs:number;inputs:FixtureObservation[];features:Feature[]};
 
-const validMs=(value:number)=>Number.isSafeInteger(value)&&value>0&&value<=8640000000000000-19800000;
-const isoDay=(value:string)=>/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value;
-const positiveDecimal=(value:string)=>/^\d{1,18}(\.\d{1,18})?$/.test(value)&&/[1-9]/.test(value);
-const opaqueDecimal=(value:string)=>/^-?\d{1,36}(\.\d{1,36})?$/.test(value);
+const validMs=(value:unknown):value is number=>typeof value==="number"&&Number.isSafeInteger(value)&&value>0&&value<=8640000000000000-19800000;
+const isoDay=(value:unknown):value is string=>typeof value==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value;
+const nonempty=(value:unknown):value is string=>typeof value==="string"&&value.trim().length>0;
+const record=(value:unknown):value is Record<string,unknown>=>value!==null&&typeof value==="object"&&!Array.isArray(value);
+const positiveDecimal=(value:unknown)=>typeof value==="string"&&/^\d{1,18}(\.\d{1,18})?$/.test(value)&&/[1-9]/.test(value);
+const opaqueDecimal=(value:unknown)=>typeof value==="string"&&/^-?\d{1,36}(\.\d{1,36})?$/.test(value);
 
-export function syntheticScientificView(fixture:ScientificFixture,requestedContract:Contract,asOf:number){
-  const unavailable={state:"UNAVAILABLE" as const,features:[] as ScientificFixture["features"],qualification:"BLOCKED" as const};
-  const {contract,provenance:p,cutoffMs}=fixture;
-  if(fixture.schema!=="falcon-science.fixture.v1"||p.source!=="SYNTHETIC"||
-    p.engineVersion!=="0.1.0-review"||!/^\d{4}-\d{2}-\d{2}$/.test(p.session)||
-    !p.calendarVersion.trim()||!/^[0-9a-f]{64}$/.test(p.inputSha256)||
-    !isoDay(contract.expiry)||!isoDay(p.session)||p.session>contract.expiry||
-    !["NATURALGAS","NATGASMINI"].includes(contract.product)||!/^MCX_FO\|\d+$/.test(contract.instrument)||
+type Reason="INVALID_ENVELOPE"|"CONTRACT_MISMATCH"|"DIGEST_MISMATCH"|"MALFORMED_OBSERVATION"|
+  "IDENTITY_MISMATCH"|"INVALID_CLOCK"|"DUPLICATE_IDENTITY"|"CONFLICTING_REVISION"|"MALFORMED_FEATURE"|
+  "DUPLICATE_FEATURE"|"EVIDENCE_UNAVAILABLE";
+type AuditEntry={scope:"envelope"|"observation"|"feature";id:string|null;reason:Reason;visibleIndex?:number};
+
+export function syntheticScientificView(input:unknown,requestedContract:unknown,asOf:number){
+  const quarantine:AuditEntry[]=[];
+  const unavailable=(reason?:Reason)=>{
+    if(reason)quarantine.push({scope:"envelope",id:null,reason});
+    return {state:"UNAVAILABLE" as const,features:[] as Feature[],qualification:"BLOCKED" as const,quarantine};
+  };
+  if(!record(input)||input.schema!=="falcon-science.fixture.v1"||!record(input.contract)||!record(input.provenance)||
+    !Array.isArray(input.inputs)||!Array.isArray(input.features)||!record(requestedContract))return unavailable("INVALID_ENVELOPE");
+  const {contract,provenance:p,cutoffMs}=input;
+  if(contract.schema!=="falcon-mcx-contract.fixture.v1"||!isoDay(contract.expiry)||
+    (contract.product!=="NATURALGAS"&&contract.product!=="NATGASMINI")||
+    !nonempty(contract.instrument)||!/^MCX_FO\|\d+$/.test(contract.instrument)||
     contract.id!==`MCX:${contract.product}:${contract.expiry}:${contract.instrument}`||
-    !positiveDecimal(contract.tick)||!Number.isSafeInteger(contract.lotUnits)||contract.lotUnits<=0||
-    ![asOf,cutoffMs,p.reviewedOpenMs,p.reviewedCloseMs].every(validMs)||
+    !positiveDecimal(contract.tick)||typeof contract.lotUnits!=="number"||!Number.isSafeInteger(contract.lotUnits)||contract.lotUnits<=0||
+    !(["schema","product","expiry","instrument","id","tick","lotUnits"] as const).every(key=>contract[key]===requestedContract[key]))
+    return unavailable("CONTRACT_MISMATCH");
+  if(p.source!=="SYNTHETIC"||p.engineVersion!=="0.1.0-review"||!isoDay(p.session)||p.session>contract.expiry||
+    !nonempty(p.calendarVersion)||typeof p.inputSha256!=="string"||!/^[0-9a-f]{64}$/.test(p.inputSha256)||
+    !validMs(asOf)||!validMs(cutoffMs)||!validMs(p.reviewedOpenMs)||!validMs(p.reviewedCloseMs)||
     p.reviewedOpenMs%60000!==0||p.reviewedCloseMs%60000!==0||
     new Date(p.reviewedOpenMs+19800000).toISOString().slice(0,10)!==p.session||
     new Date(p.reviewedCloseMs-1+19800000).toISOString().slice(0,10)!==p.session||
     p.reviewedOpenMs>=p.reviewedCloseMs||p.reviewedCloseMs-p.reviewedOpenMs>86400000||
-    cutoffMs<p.reviewedOpenMs||cutoffMs>p.reviewedCloseMs||cutoffMs>asOf||
-    !(["product","expiry","instrument","id","tick","lotUnits"] as const).every(key=>contract[key]===requestedContract[key]))return unavailable;
+    cutoffMs<p.reviewedOpenMs||cutoffMs>p.reviewedCloseMs||cutoffMs>asOf)return unavailable("INVALID_ENVELOPE");
 
-  const evidence=new Map<string,Clock>();
-  const duplicates=new Set<string>();
-  const visible=fixture.inputs.filter(row=>!(row.availableMs>cutoffMs||row.receiptMs>cutoffMs||row.eventMs>cutoffMs));
-  if(createHash("sha256").update(JSON.stringify(visible)).digest("hex")!==p.inputSha256)return unavailable;
+  // Filter by individually valid future clocks before inspecting payload, identity, or revision fields.
+  const visible:unknown[]=input.inputs.filter(row=>!record(row)||
+    ![row.eventMs,row.availableMs,row.receiptMs].some(clock=>validMs(clock)&&clock>cutoffMs));
+  const identityCounts=new Map<string,number>();
+  const revisionCounts=new Map<string,number>();
   for(const row of visible){
-    // Isolate future records before validating their remaining fields or considering conflicts.
-    if(row.contractId!==contract.id||row.source!=="SYNTHETIC")return unavailable;
-    if(!row.id||![row.eventMs,row.availableMs,row.receiptMs].every(validMs)||
-      row.eventMs>row.availableMs||row.availableMs>row.receiptMs)continue;
-    if(evidence.has(row.id))duplicates.add(row.id);
-    evidence.set(row.id,row);
+    if(!record(row))continue;
+    if(nonempty(row.id))identityCounts.set(row.id,(identityCounts.get(row.id)??0)+1);
+    if(nonempty(row.revisionKey))revisionCounts.set(row.revisionKey,(revisionCounts.get(row.revisionKey)??0)+1);
   }
-  const featureKeys=new Map<string,number>();
-  for(const row of fixture.features){
-    const key=row.parent+":"+row.id;
-    featureKeys.set(key,(featureKeys.get(key)??0)+1);
+  const eligible=new Set<string>();
+  visible.forEach((row,visibleIndex)=>{
+    if(!record(row)){
+      quarantine.push({scope:"observation",id:null,visibleIndex,reason:"MALFORMED_OBSERVATION"});
+      return;
+    }
+    const id=nonempty(row.id)?row.id:null;
+    const reasons:Reason[]=[];
+    if(!id||(row.revisionKey!==undefined||row.revisionOrder!==undefined)&&
+      (!nonempty(row.revisionKey)||typeof row.revisionOrder!=="number"||!Number.isSafeInteger(row.revisionOrder)||row.revisionOrder<0))
+      reasons.push("MALFORMED_OBSERVATION");
+    if(row.contractId!==contract.id||row.source!=="SYNTHETIC")reasons.push("IDENTITY_MISMATCH");
+    if(!validMs(row.eventMs)||!validMs(row.availableMs)||!validMs(row.receiptMs)||
+      row.eventMs>row.availableMs||row.availableMs>row.receiptMs)reasons.push("INVALID_CLOCK");
+    if(id&&(identityCounts.get(id)??0)>1)reasons.push("DUPLICATE_IDENTITY");
+    // The fixture interface does not resolve revisions. Competing candidates are withheld as a set.
+    if(nonempty(row.revisionKey)&&(revisionCounts.get(row.revisionKey)??0)>1)reasons.push("CONFLICTING_REVISION");
+    for(const reason of reasons)quarantine.push({scope:"observation",id,visibleIndex,reason});
+    if(id&&!reasons.length)eligible.add(id);
+  });
+  if(createHash("sha256").update(JSON.stringify(visible)).digest("hex")!==p.inputSha256)
+    return unavailable("DIGEST_MISMATCH");
+
+  const keys=new Map<string,number>();
+  for(const row of input.features){
+    if(record(row)&&nonempty(row.parent)&&nonempty(row.id)){
+      const key=JSON.stringify([row.parent,row.id]);
+      keys.set(key,(keys.get(key)??0)+1);
+    }
   }
-  const features=fixture.features.filter(row=>parents.some(parent=>parent.id===row.parent)&&
-    row.id.trim()&&row.operatorVersion.trim()&&opaqueDecimal(row.decimal)&&
-    featureKeys.get(row.parent+":"+row.id)===1&&row.inputIds.length>0&&
-    new Set(row.inputIds).size===row.inputIds.length&&
-    row.inputIds.every(id=>evidence.has(id)&&!duplicates.has(id)));
-  return features.length?{state:"SYNTHETIC_ONLY" as const,features,qualification:"BLOCKED" as const}:unavailable;
+  const features:Feature[]=[];
+  for(const row of input.features){
+    const id=record(row)&&nonempty(row.id)?row.id:null;
+    const parent=record(row)?parents.find(entry=>entry.id===row.parent):undefined;
+    if(!record(row)||!id||!parent||!nonempty(row.operatorVersion)||!opaqueDecimal(row.decimal)||
+      !Array.isArray(row.inputIds)||!row.inputIds.length||!row.inputIds.every(nonempty)||
+      new Set(row.inputIds).size!==row.inputIds.length){
+      quarantine.push({scope:"feature",id,reason:"MALFORMED_FEATURE"});
+    }else if((keys.get(JSON.stringify([row.parent,id]))??0)>1){
+      quarantine.push({scope:"feature",id,reason:"DUPLICATE_FEATURE"});
+    }else if(!row.inputIds.every(key=>eligible.has(key))){
+      quarantine.push({scope:"feature",id,reason:"EVIDENCE_UNAVAILABLE"});
+    }else{
+      features.push({parent:parent.id,id,decimal:row.decimal as string,operatorVersion:row.operatorVersion,inputIds:row.inputIds});
+    }
+  }
+  return features.length?{state:"SYNTHETIC_ONLY" as const,features,qualification:"BLOCKED" as const,quarantine}:unavailable();
 }
 
 export type OperationalFixture={schema:"falcon-operations.fixture.v1";source:"SYNTHETIC";collectorVersion:string;
@@ -76,10 +126,15 @@ export function syntheticOperationsView(input:OperationalFixture,asOf:number){
     ![input.missing,input.unresolved,input.sourceClockRejections].every(n=>Number.isSafeInteger(n)&&n>=0)||
     !Number.isSafeInteger(input.freshnessLimitMs)||input.freshnessLimitMs<=0)return null;
   const observation=input.observation;
-  const verified=observation&&observation.id&&[observation.eventMs,observation.availableMs,observation.receiptMs].every(validMs)&&
-    observation.eventMs<=observation.availableMs&&observation.availableMs<=observation.receiptMs&&observation.receiptMs<=asOf
+  const future=observation&&[observation.eventMs,observation.availableMs,observation.receiptMs]
+    .some(clock=>validMs(clock)&&clock>asOf);
+  const verified=observation&&!future&&nonempty(observation.id)&&
+    [observation.eventMs,observation.availableMs,observation.receiptMs].every(validMs)&&
+    observation.eventMs<=observation.availableMs&&observation.availableMs<=observation.receiptMs
     ?observation:null;
-  return {source:"SYNTHETIC" as const,collectorVersion:input.collectorVersion,observation:verified,
+  const quarantine:AuditEntry[]=observation&&!future&&!verified?[{scope:"observation",
+    id:nonempty(observation.id)?observation.id:null,reason:nonempty(observation.id)?"INVALID_CLOCK":"MALFORMED_OBSERVATION"}]:[];
+  return {source:"SYNTHETIC" as const,collectorVersion:input.collectorVersion,observation:verified,quarantine,
     connection:input.connection,recovery:input.recovery,missing:input.missing,unresolved:input.unresolved,
     sourceClockRejections:input.sourceClockRejections,
     freshness:verified?(asOf-verified.eventMs>input.freshnessLimitMs?"STALE":"FRESH"):"UNAVAILABLE"};
@@ -87,7 +142,7 @@ export function syntheticOperationsView(input:OperationalFixture,asOf:number){
 
 // Deliberately disconnected from the manual paper journal and event preview.
 export type PendingQuantAssessment={schema:"falcon-quant-assessment.v1";action:"HOLD"|"REDUCE"|"PROTECT"|"EXIT";
-  contract:Contract;positionId:string;cutoffMs:number;featureDigest:string;policyVersion:string;
+  contract:import("./scientific-contract-specification").AuthoritativeMcxContractSpecification;positionId:string;cutoffMs:number;featureDigest:string;policyVersion:string;
   evidence:({id:string}&Clock)[]};
 export function quantAssessmentGate(_candidate?:PendingQuantAssessment){
   return {status:"DISABLED" as const,action:null,reason:"Independent Quant and Product action-policy acceptance required"};

@@ -132,6 +132,8 @@ function check(id,expected,actual){
       check(`synthetic feature badge ${width}`,1,await page.getByText("SYNTHETIC_ONLY · enrollment blocked",{exact:true}).count());
       check(`authorized local status unavailable ${width}`,1,await page.getByText("Authorized local interface unavailable",{exact:true}).count());
       check(`all Navigator actions disabled ${width}`,1,await page.getByText("DISABLED · HOLD, REDUCE, PROTECT and EXIT",{exact:true}).count());
+      check(`duplicate evidence quarantined ${width}`,2,await page.getByText(/observation.*DUPLICATE_IDENTITY/).count());
+      check(`no dependent feature in quarantine example ${width}`,1,await page.getByText("0 eligible features in the repeated-identity fixture",{exact:true}).count());
       check(`readiness no trade ${width}`,1,await page.getByText("NO TRADE — EDGE INSUFFICIENT",{exact:true}).count());
       check(`readiness layout fits ${width}`,true,await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
       check(`readiness external requests ${width}`,[],external);

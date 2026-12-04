@@ -1,13 +1,14 @@
 import Link from "next/link";
 import {NO_TRADE} from "@/lib/research-decision";
 import {parents,quantAssessmentGate,syntheticOperationsView,syntheticScientificView} from "@/lib/scientific-readiness";
-import {featureFixture,fixtureCutoff,operationsFixture} from "@/lib/scientific-readiness-fixtures";
+import {featureFixture,fixtureCutoff,operationsFixture,quarantineFixture} from "@/lib/scientific-readiness-fixtures";
 import "@/components/market-intelligence.css";
 
 const utc=(value:number)=>new Date(value).toISOString();
 
 export default function ScientificReadiness(){
   const science=syntheticScientificView(featureFixture,featureFixture.contract,fixtureCutoff);
+  const rejected=syntheticScientificView(quarantineFixture,quarantineFixture.contract,fixtureCutoff);
   const operations=syntheticOperationsView(operationsFixture,fixtureCutoff);
   const navigator=quantAssessmentGate();
   return <main className="ft-content mi-dashboard">
@@ -53,6 +54,15 @@ export default function ScientificReadiness(){
         <p className="ft-muted">Partial, missing, invalid or unresolved windows are excluded from scientific eligibility. Genuine coverage and exclusions await the accepted expected-grid and revision evidence.</p>
       </section>
       <section className="ft-panel mi-panel">
+        <h2>Quarantine audit · Synthetic example</h2>
+        <p>{rejected.features.length} eligible features in the repeated-identity fixture</p>
+        <ul>{rejected.quarantine.map((entry,index)=><li key={index}>
+          {entry.scope} · {entry.id??"unidentified"} · {entry.reason}
+          {entry.visibleIndex===undefined?"":` · visible row ${entry.visibleIndex+1}`}
+        </li>)}</ul>
+        <p className="ft-muted">Fixture contract metadata is synthetic. Genuine integration requires a versioned, independently accepted MCX contract specification.</p>
+      </section>
+      <section className="ft-panel mi-panel">
         <h2>Operational visibility · Synthetic example</h2>
         <dl className="mi-levels">
           <div><dt>Collector version</dt><dd>{operations?.collectorVersion??"Unavailable"}</dd></div>
@@ -62,6 +72,7 @@ export default function ScientificReadiness(){
           <div><dt>Missing / unresolved intervals</dt><dd>{operations?operations.missing+" / "+operations.unresolved:"Unavailable"}</dd></div>
           <div><dt>Source-clock rejections</dt><dd>{operations?.sourceClockRejections??"Unavailable"}</dd></div>
         </dl>
+        {operations?.quarantine.map((row,index)=><p key={index}>Observation withheld · {row.reason}</p>)}
         <p className="ft-muted">Supervised local collector state is unavailable in this interface.</p>
       </section>
     </div>
