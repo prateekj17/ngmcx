@@ -8,9 +8,9 @@ import {exportPaper,mergePaperHistory,paperStorageKey,restorePaper,updateLocalPa
 import useMarketArchive from "./useMarketArchive";
 import "./market-intelligence.css";
 
-export default function PaperNavigator(){
+export default function PaperNavigator({isolated=false}:{isolated?:boolean}){
   const {selection}=useResearchContract();
-  const {archive}=useMarketArchive();
+  const {archive}=useMarketArchive(!isolated);
   const [events,setEvents]=useState<PaperEvent[]>([]);
   const [ready,setReady]=useState(false);
   const [error,setError]=useState("");
@@ -18,6 +18,7 @@ export default function PaperNavigator(){
   const [asOf,setAsOf]=useState(0);
   const [mode,setMode]=useState<PaperEvent["kind"]>("ENTRY");
   const [target,setTarget]=useState("");
+  const [exitPlan,setExitPlan]=useState<"MANUAL"|"PARTIAL"|"FULL">("MANUAL");
 
   useEffect(()=>{
     let mounted=true;
@@ -41,6 +42,12 @@ export default function PaperNavigator(){
     return ()=>{mounted=false;clearInterval(timer);window.removeEventListener("storage",onStorage);};
   },[]);
   const journal=replayPaper(events);
+  const targetPosition=journal.positions.find(position=>position.id===target);
+  function manage(kind:PaperEvent["kind"],id:string,plan:typeof exitPlan="MANUAL"){
+    setMode(kind);
+    setTarget(id);
+    setExitPlan(plan);
+  }
   const previews=notificationPreview(events,asOf);
   const expiries=archive.contracts.filter(contract=>contract.symbol===selection.product).map(contract=>contract.expiry).sort();
 
@@ -55,7 +62,7 @@ export default function PaperNavigator(){
       const id=crypto.randomUUID();
       const entryKind=mode==="ENTRY";
       const base={id,positionId:entryKind?id:target,at:Date.now()};
-      const amounts={lots:Number(field("lots")),price:field("price"),costPerLot:field("cost")||null};
+      const amounts={lots:mode==="EXIT"&&exitPlan==="FULL"?targetPosition?.remaining??0:Number(field("lots")),price:field("price"),costPerLot:field("cost")||null};
       let event:PaperEvent;
       if(mode==="ENTRY"){
         if(!selection.expiry||!expiries.includes(selection.expiry))throw Error("Select an archived product and expiry");
@@ -72,7 +79,15 @@ export default function PaperNavigator(){
         event={...base,kind:mode,assessment:{origin:"MANUAL",version:"manual-v1",
           state:field("assessment") as PaperAssessment["state"],reason:field("reason")}};
       }
-      const updated=await updateLocalPaper(current=>replayPaper([...current,event]).events);
+      const updated=await updateLocalPaper(current=>{
+        if(event.kind==="EXIT"&&exitPlan!=="MANUAL"){
+          const remaining=replayPaper(current).positions.find(position=>position.id===event.positionId)?.remaining;
+          if(!remaining||exitPlan==="PARTIAL"&&event.lots>=remaining||exitPlan==="FULL"&&event.lots!==remaining){
+            throw Error("Exit size no longer matches remaining paper exposure. Review the position and retry.");
+          }
+        }
+        return replayPaper([...current,event]).events;
+      });
       setAsOf(base.at);
       setEvents(updated);
       form.reset();
@@ -111,6 +126,7 @@ export default function PaperNavigator(){
     <section className="ft-panel mi-panel">
       <h2>Guardian · Capital protection</h2>
       <p>All prices and costs entered here are hypothetical. Broker execution, automated assessments and lot recommendations are disabled.</p>
+      {isolated&&<p>Manual journal uses its existing paper expiry dates. DE fixture months are displayed separately in the research terminal.</p>}
       <p>Open notional uses the recorded entry price. Realized net P&amp;L requires explicit entry and exit costs.</p>
       <Link href="/risk">Risk controls</Link>
     </section>
@@ -126,9 +142,10 @@ export default function PaperNavigator(){
         }}/></label>
       </div>
       <div className="ft-segments">{(["ENTRY","EXIT","ASSESS","CORRECT"] as const).map(kind=>
-        <button key={kind} type="button" aria-pressed={mode===kind} onClick={()=>{setMode(kind);setTarget("");}}>{kind}</button>)}</div>
+        <button key={kind} type="button" aria-pressed={mode===kind} onClick={()=>manage(kind,"")}>{kind}</button>)}</div>
       {mode==="ENTRY"&&<ResearchContractSelector expiries={expiries}/>}
-      <form onSubmit={save} key={mode} className="mi-controls">
+      {mode==="EXIT"&&exitPlan!=="MANUAL"&&<p>{exitPlan==="PARTIAL"?"Record manual partial booking":"Record manual full exit"} · {targetPosition?.remaining??0} lots remain.</p>}
+      <form onSubmit={save} key={mode+exitPlan} className="mi-controls">
         {(mode==="EXIT"||mode==="ASSESS")&&<label>Open paper position <select required value={target} onChange={e=>setTarget(e.target.value)}>
           <option value="">Select position</option>{journal.positions.filter(p=>p.remaining>0).map(p=>
             <option key={p.id} value={p.id}>{p.side} {p.contract.product} {p.contract.expiry} · {p.remaining} lot(s) · {p.id.slice(0,8)}</option>)}
@@ -142,10 +159,12 @@ export default function PaperNavigator(){
         </>}
         {mode==="ENTRY"&&<label>Side <select name="side"><option>LONG</option><option>SHORT</option></select></label>}
         {mode==="ASSESS"?<>
-          <label>Assessment <select name="assessment"><option>INTACT</option><option>WEAKENING</option><option>PROTECT</option><option>INVALID</option></select></label>
+          <label>Assessment <select name="assessment" defaultValue={mode==="ASSESS"&&target?"PROTECT":"INTACT"}><option>INTACT</option><option>WEAKENING</option><option>PROTECT</option><option>INVALID</option></select></label>
           <label>Reason <input name="reason" required maxLength={280}/></label>
         </>:<>
-          <label>Lots <input name="lots" required type="number" min="1" max="1000000"/></label>
+          {mode==="EXIT"&&exitPlan==="FULL"?<p>Full exit size {targetPosition?.remaining??0} lots</p>:
+            <label>Lots <input name="lots" required type="number" min="1" max={
+              mode==="EXIT"&&exitPlan==="PARTIAL"?Math.max(1,(targetPosition?.remaining??1)-1):1000000}/></label>}
           <label>Simulated fill price <input name="price" required inputMode="decimal"/></label>
           <label>Costs/lot (₹, optional) <input name="cost" inputMode="decimal"/></label>
         </>}
@@ -157,10 +176,16 @@ export default function PaperNavigator(){
     <section className="ft-panel mi-panel">
       <h2>Paper positions</h2>
       {!journal.positions.length?<p>No paper positions recorded.</p>:<div className="ft-table-wrap"><table><thead><tr>
-        <th>Position</th><th>Remaining lots</th><th>Open notional (₹)</th><th>Realized gross (₹)</th><th>Realized net (₹)</th><th>Manual assessment</th>
+        <th>Position</th><th>Remaining lots</th><th>Open notional (₹)</th><th>Realized gross (₹)</th><th>Realized net (₹)</th><th>Manual assessment</th><th>Paper management</th>
       </tr></thead><tbody>{journal.positions.map(p=><tr key={p.id}><th>{p.side} {p.contract.product} {p.contract.expiry} · {p.id.slice(0,8)}</th>
         <td>{p.remaining}</td><td>{p.openNotional}</td><td>{p.realizedGross}</td><td>{p.realizedNet??"Costs not supplied"}</td>
-        <td>{p.assessment?`${p.assessment.state} · ${p.assessment.reason}`:"Unassessed"}</td></tr>)}</tbody></table></div>}
+        <td>{p.assessment?`${p.assessment.state} · ${p.assessment.reason}`:"Unassessed"}</td><td>
+          {p.remaining>0?<div className="mi-controls">
+            <button type="button" disabled={p.remaining<2} onClick={()=>manage("EXIT",p.id,"PARTIAL")}>Book partial</button>
+            <button type="button" onClick={()=>manage("ASSESS",p.id)}>Record protection note</button>
+            <button type="button" onClick={()=>manage("EXIT",p.id,"FULL")}>Record full exit</button>
+          </div>:"Closed"}
+        </td></tr>)}</tbody></table></div>}
     </section>
     <section className="ft-panel mi-panel">
       <h2>Paper event audit</h2>

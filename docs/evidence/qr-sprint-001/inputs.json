@@ -1,0 +1,4168 @@
+[
+  {
+    "id": "ORB-LONG-TARGET",
+    "side": 1,
+    "parent": "ORB",
+    "outcome": "TARGET",
+    "mode": "TRADE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "target",
+        2000,
+        104,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        104,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "ORB-LONG-STOP",
+    "side": 1,
+    "parent": "ORB",
+    "outcome": "STOP",
+    "mode": "TRADE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        96,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        96,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "ORB-LONG-INVALIDATION",
+    "side": 1,
+    "parent": "ORB",
+    "outcome": "INVALIDATION",
+    "mode": "TRADE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        98,
+        3,
+        1
+      ]
+    ],
+    "marks": [
+      [
+        "TRADE",
+        2000,
+        98
+      ]
+    ],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "ORB-LONG-NO_FILL",
+    "side": 1,
+    "parent": "ORB",
+    "outcome": "NO_FILL",
+    "mode": "TRADE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "too-late",
+        1041,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "ORB-LONG-TIME",
+    "side": 1,
+    "parent": "ORB",
+    "outcome": "TIME",
+    "mode": "TRADE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "exit",
+        1801020,
+        100,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "ORB-LONG-INCOMPLETE",
+    "side": 1,
+    "parent": "ORB",
+    "outcome": "INCOMPLETE",
+    "mode": "TRADE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": false,
+    "slip": 0
+  },
+  {
+    "id": "ORB-LONG-ADVERSE_COST",
+    "side": 1,
+    "parent": "ORB",
+    "outcome": "ADVERSE_COST",
+    "mode": "TRADE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        96,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        94,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 1
+  },
+  {
+    "id": "ORB-LONG-CONFLICT",
+    "side": 1,
+    "parent": "ORB",
+    "outcome": "CONFLICT",
+    "mode": "TRADE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "tie-stop",
+        2000,
+        96,
+        2,
+        1
+      ],
+      [
+        "tie-target",
+        2000,
+        104,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "ORB-SHORT-TARGET",
+    "side": -1,
+    "parent": "ORB",
+    "outcome": "TARGET",
+    "mode": "TRADE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "target",
+        2000,
+        96,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        96,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "ORB-SHORT-STOP",
+    "side": -1,
+    "parent": "ORB",
+    "outcome": "STOP",
+    "mode": "TRADE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        104,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        104,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "ORB-SHORT-INVALIDATION",
+    "side": -1,
+    "parent": "ORB",
+    "outcome": "INVALIDATION",
+    "mode": "TRADE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        102,
+        3,
+        1
+      ]
+    ],
+    "marks": [
+      [
+        "TRADE",
+        2000,
+        102
+      ]
+    ],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "ORB-SHORT-NO_FILL",
+    "side": -1,
+    "parent": "ORB",
+    "outcome": "NO_FILL",
+    "mode": "TRADE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "too-late",
+        1041,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "ORB-SHORT-TIME",
+    "side": -1,
+    "parent": "ORB",
+    "outcome": "TIME",
+    "mode": "TRADE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "exit",
+        1801020,
+        100,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "ORB-SHORT-INCOMPLETE",
+    "side": -1,
+    "parent": "ORB",
+    "outcome": "INCOMPLETE",
+    "mode": "TRADE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": false,
+    "slip": 0
+  },
+  {
+    "id": "ORB-SHORT-ADVERSE_COST",
+    "side": -1,
+    "parent": "ORB",
+    "outcome": "ADVERSE_COST",
+    "mode": "TRADE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        104,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        106,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 1
+  },
+  {
+    "id": "ORB-SHORT-CONFLICT",
+    "side": -1,
+    "parent": "ORB",
+    "outcome": "CONFLICT",
+    "mode": "TRADE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "tie-stop",
+        2000,
+        104,
+        2,
+        1
+      ],
+      [
+        "tie-target",
+        2000,
+        96,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "MOMENTUM-LONG-TARGET",
+    "side": 1,
+    "parent": "MOMENTUM",
+    "outcome": "TARGET",
+    "mode": "CLOSE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "target",
+        2000,
+        104,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        104,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "MOMENTUM-LONG-STOP",
+    "side": 1,
+    "parent": "MOMENTUM",
+    "outcome": "STOP",
+    "mode": "CLOSE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        96,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        96,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "MOMENTUM-LONG-INVALIDATION",
+    "side": 1,
+    "parent": "MOMENTUM",
+    "outcome": "INVALIDATION",
+    "mode": "CLOSE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        98,
+        3,
+        1
+      ]
+    ],
+    "marks": [
+      [
+        "CLOSE",
+        2000,
+        98
+      ]
+    ],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "MOMENTUM-LONG-NO_FILL",
+    "side": 1,
+    "parent": "MOMENTUM",
+    "outcome": "NO_FILL",
+    "mode": "CLOSE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "too-late",
+        1041,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "MOMENTUM-LONG-TIME",
+    "side": 1,
+    "parent": "MOMENTUM",
+    "outcome": "TIME",
+    "mode": "CLOSE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "exit",
+        1801020,
+        100,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "MOMENTUM-LONG-INCOMPLETE",
+    "side": 1,
+    "parent": "MOMENTUM",
+    "outcome": "INCOMPLETE",
+    "mode": "CLOSE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": false,
+    "slip": 0
+  },
+  {
+    "id": "MOMENTUM-LONG-ADVERSE_COST",
+    "side": 1,
+    "parent": "MOMENTUM",
+    "outcome": "ADVERSE_COST",
+    "mode": "CLOSE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        96,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        94,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 1
+  },
+  {
+    "id": "MOMENTUM-LONG-CONFLICT",
+    "side": 1,
+    "parent": "MOMENTUM",
+    "outcome": "CONFLICT",
+    "mode": "CLOSE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "tie-stop",
+        2000,
+        96,
+        2,
+        1
+      ],
+      [
+        "tie-target",
+        2000,
+        104,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "MOMENTUM-SHORT-TARGET",
+    "side": -1,
+    "parent": "MOMENTUM",
+    "outcome": "TARGET",
+    "mode": "CLOSE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "target",
+        2000,
+        96,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        96,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "MOMENTUM-SHORT-STOP",
+    "side": -1,
+    "parent": "MOMENTUM",
+    "outcome": "STOP",
+    "mode": "CLOSE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        104,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        104,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "MOMENTUM-SHORT-INVALIDATION",
+    "side": -1,
+    "parent": "MOMENTUM",
+    "outcome": "INVALIDATION",
+    "mode": "CLOSE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        102,
+        3,
+        1
+      ]
+    ],
+    "marks": [
+      [
+        "CLOSE",
+        2000,
+        102
+      ]
+    ],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "MOMENTUM-SHORT-NO_FILL",
+    "side": -1,
+    "parent": "MOMENTUM",
+    "outcome": "NO_FILL",
+    "mode": "CLOSE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "too-late",
+        1041,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "MOMENTUM-SHORT-TIME",
+    "side": -1,
+    "parent": "MOMENTUM",
+    "outcome": "TIME",
+    "mode": "CLOSE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "exit",
+        1801020,
+        100,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "MOMENTUM-SHORT-INCOMPLETE",
+    "side": -1,
+    "parent": "MOMENTUM",
+    "outcome": "INCOMPLETE",
+    "mode": "CLOSE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": false,
+    "slip": 0
+  },
+  {
+    "id": "MOMENTUM-SHORT-ADVERSE_COST",
+    "side": -1,
+    "parent": "MOMENTUM",
+    "outcome": "ADVERSE_COST",
+    "mode": "CLOSE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        104,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        106,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 1
+  },
+  {
+    "id": "MOMENTUM-SHORT-CONFLICT",
+    "side": -1,
+    "parent": "MOMENTUM",
+    "outcome": "CONFLICT",
+    "mode": "CLOSE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "tie-stop",
+        2000,
+        104,
+        2,
+        1
+      ],
+      [
+        "tie-target",
+        2000,
+        96,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "PULLBACK-LONG-TARGET",
+    "side": 1,
+    "parent": "PULLBACK",
+    "outcome": "TARGET",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 98,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "target",
+        2000,
+        104,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        104,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 2400000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "PULLBACK-LONG-STOP",
+    "side": 1,
+    "parent": "PULLBACK",
+    "outcome": "STOP",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 98,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        98,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        98,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 2400000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "PULLBACK-LONG-INVALIDATION",
+    "side": 1,
+    "parent": "PULLBACK",
+    "outcome": "INVALIDATION",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 98,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        98,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        98,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 2400000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "PULLBACK-LONG-NO_FILL",
+    "side": 1,
+    "parent": "PULLBACK",
+    "outcome": "NO_FILL",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 98,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "too-late",
+        1041,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 2400000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "PULLBACK-LONG-TIME",
+    "side": 1,
+    "parent": "PULLBACK",
+    "outcome": "TIME",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 98,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "exit",
+        2401020,
+        100,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 2400000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "PULLBACK-LONG-INCOMPLETE",
+    "side": 1,
+    "parent": "PULLBACK",
+    "outcome": "INCOMPLETE",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 98,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 2400000,
+    "complete": false,
+    "slip": 0
+  },
+  {
+    "id": "PULLBACK-LONG-ADVERSE_COST",
+    "side": 1,
+    "parent": "PULLBACK",
+    "outcome": "ADVERSE_COST",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 98,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        98,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        96,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 2400000,
+    "complete": true,
+    "slip": 1
+  },
+  {
+    "id": "PULLBACK-LONG-CONFLICT",
+    "side": 1,
+    "parent": "PULLBACK",
+    "outcome": "CONFLICT",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 98,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "tie-stop",
+        2000,
+        98,
+        2,
+        1
+      ],
+      [
+        "tie-target",
+        2000,
+        104,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 2400000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "PULLBACK-SHORT-TARGET",
+    "side": -1,
+    "parent": "PULLBACK",
+    "outcome": "TARGET",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 102,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "target",
+        2000,
+        96,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        96,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 2400000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "PULLBACK-SHORT-STOP",
+    "side": -1,
+    "parent": "PULLBACK",
+    "outcome": "STOP",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 102,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        102,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        102,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 2400000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "PULLBACK-SHORT-INVALIDATION",
+    "side": -1,
+    "parent": "PULLBACK",
+    "outcome": "INVALIDATION",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 102,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        102,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        102,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 2400000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "PULLBACK-SHORT-NO_FILL",
+    "side": -1,
+    "parent": "PULLBACK",
+    "outcome": "NO_FILL",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 102,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "too-late",
+        1041,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 2400000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "PULLBACK-SHORT-TIME",
+    "side": -1,
+    "parent": "PULLBACK",
+    "outcome": "TIME",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 102,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "exit",
+        2401020,
+        100,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 2400000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "PULLBACK-SHORT-INCOMPLETE",
+    "side": -1,
+    "parent": "PULLBACK",
+    "outcome": "INCOMPLETE",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 102,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 2400000,
+    "complete": false,
+    "slip": 0
+  },
+  {
+    "id": "PULLBACK-SHORT-ADVERSE_COST",
+    "side": -1,
+    "parent": "PULLBACK",
+    "outcome": "ADVERSE_COST",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 102,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        102,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        104,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 2400000,
+    "complete": true,
+    "slip": 1
+  },
+  {
+    "id": "PULLBACK-SHORT-CONFLICT",
+    "side": -1,
+    "parent": "PULLBACK",
+    "outcome": "CONFLICT",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 102,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "tie-stop",
+        2000,
+        102,
+        2,
+        1
+      ],
+      [
+        "tie-target",
+        2000,
+        96,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 2400000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "COMPRESSION-LONG-TARGET",
+    "side": 1,
+    "parent": "COMPRESSION",
+    "outcome": "TARGET",
+    "mode": "CLOSE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "target",
+        2000,
+        104,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        104,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "COMPRESSION-LONG-STOP",
+    "side": 1,
+    "parent": "COMPRESSION",
+    "outcome": "STOP",
+    "mode": "CLOSE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        96,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        96,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "COMPRESSION-LONG-INVALIDATION",
+    "side": 1,
+    "parent": "COMPRESSION",
+    "outcome": "INVALIDATION",
+    "mode": "CLOSE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        98,
+        3,
+        1
+      ]
+    ],
+    "marks": [
+      [
+        "CLOSE",
+        2000,
+        98
+      ]
+    ],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "COMPRESSION-LONG-NO_FILL",
+    "side": 1,
+    "parent": "COMPRESSION",
+    "outcome": "NO_FILL",
+    "mode": "CLOSE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "too-late",
+        1041,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "COMPRESSION-LONG-TIME",
+    "side": 1,
+    "parent": "COMPRESSION",
+    "outcome": "TIME",
+    "mode": "CLOSE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "exit",
+        1801020,
+        100,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "COMPRESSION-LONG-INCOMPLETE",
+    "side": 1,
+    "parent": "COMPRESSION",
+    "outcome": "INCOMPLETE",
+    "mode": "CLOSE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": false,
+    "slip": 0
+  },
+  {
+    "id": "COMPRESSION-LONG-ADVERSE_COST",
+    "side": 1,
+    "parent": "COMPRESSION",
+    "outcome": "ADVERSE_COST",
+    "mode": "CLOSE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        96,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        94,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 1
+  },
+  {
+    "id": "COMPRESSION-LONG-CONFLICT",
+    "side": 1,
+    "parent": "COMPRESSION",
+    "outcome": "CONFLICT",
+    "mode": "CLOSE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "tie-stop",
+        2000,
+        96,
+        2,
+        1
+      ],
+      [
+        "tie-target",
+        2000,
+        104,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "COMPRESSION-SHORT-TARGET",
+    "side": -1,
+    "parent": "COMPRESSION",
+    "outcome": "TARGET",
+    "mode": "CLOSE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "target",
+        2000,
+        96,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        96,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "COMPRESSION-SHORT-STOP",
+    "side": -1,
+    "parent": "COMPRESSION",
+    "outcome": "STOP",
+    "mode": "CLOSE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        104,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        104,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "COMPRESSION-SHORT-INVALIDATION",
+    "side": -1,
+    "parent": "COMPRESSION",
+    "outcome": "INVALIDATION",
+    "mode": "CLOSE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        102,
+        3,
+        1
+      ]
+    ],
+    "marks": [
+      [
+        "CLOSE",
+        2000,
+        102
+      ]
+    ],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "COMPRESSION-SHORT-NO_FILL",
+    "side": -1,
+    "parent": "COMPRESSION",
+    "outcome": "NO_FILL",
+    "mode": "CLOSE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "too-late",
+        1041,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "COMPRESSION-SHORT-TIME",
+    "side": -1,
+    "parent": "COMPRESSION",
+    "outcome": "TIME",
+    "mode": "CLOSE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "exit",
+        1801020,
+        100,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "COMPRESSION-SHORT-INCOMPLETE",
+    "side": -1,
+    "parent": "COMPRESSION",
+    "outcome": "INCOMPLETE",
+    "mode": "CLOSE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": false,
+    "slip": 0
+  },
+  {
+    "id": "COMPRESSION-SHORT-ADVERSE_COST",
+    "side": -1,
+    "parent": "COMPRESSION",
+    "outcome": "ADVERSE_COST",
+    "mode": "CLOSE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        104,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        106,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 1
+  },
+  {
+    "id": "COMPRESSION-SHORT-CONFLICT",
+    "side": -1,
+    "parent": "COMPRESSION",
+    "outcome": "CONFLICT",
+    "mode": "CLOSE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "tie-stop",
+        2000,
+        104,
+        2,
+        1
+      ],
+      [
+        "tie-target",
+        2000,
+        96,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "REVERSION-LONG-TARGET",
+    "side": 1,
+    "parent": "REVERSION",
+    "outcome": "TARGET",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 98,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "target",
+        2000,
+        104,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        104,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "REVERSION-LONG-STOP",
+    "side": 1,
+    "parent": "REVERSION",
+    "outcome": "STOP",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 98,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        98,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        98,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "REVERSION-LONG-INVALIDATION",
+    "side": 1,
+    "parent": "REVERSION",
+    "outcome": "INVALIDATION",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 98,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        98,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        98,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "REVERSION-LONG-NO_FILL",
+    "side": 1,
+    "parent": "REVERSION",
+    "outcome": "NO_FILL",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 98,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "too-late",
+        1041,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "REVERSION-LONG-TIME",
+    "side": 1,
+    "parent": "REVERSION",
+    "outcome": "TIME",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 98,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "exit",
+        1801020,
+        100,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "REVERSION-LONG-INCOMPLETE",
+    "side": 1,
+    "parent": "REVERSION",
+    "outcome": "INCOMPLETE",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 98,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": false,
+    "slip": 0
+  },
+  {
+    "id": "REVERSION-LONG-ADVERSE_COST",
+    "side": 1,
+    "parent": "REVERSION",
+    "outcome": "ADVERSE_COST",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 98,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        98,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        96,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 1
+  },
+  {
+    "id": "REVERSION-LONG-CONFLICT",
+    "side": 1,
+    "parent": "REVERSION",
+    "outcome": "CONFLICT",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 98,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "tie-stop",
+        2000,
+        98,
+        2,
+        1
+      ],
+      [
+        "tie-target",
+        2000,
+        104,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "REVERSION-SHORT-TARGET",
+    "side": -1,
+    "parent": "REVERSION",
+    "outcome": "TARGET",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 102,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "target",
+        2000,
+        96,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        96,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "REVERSION-SHORT-STOP",
+    "side": -1,
+    "parent": "REVERSION",
+    "outcome": "STOP",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 102,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        102,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        102,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "REVERSION-SHORT-INVALIDATION",
+    "side": -1,
+    "parent": "REVERSION",
+    "outcome": "INVALIDATION",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 102,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        102,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        102,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "REVERSION-SHORT-NO_FILL",
+    "side": -1,
+    "parent": "REVERSION",
+    "outcome": "NO_FILL",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 102,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "too-late",
+        1041,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "REVERSION-SHORT-TIME",
+    "side": -1,
+    "parent": "REVERSION",
+    "outcome": "TIME",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 102,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "exit",
+        1801020,
+        100,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "REVERSION-SHORT-INCOMPLETE",
+    "side": -1,
+    "parent": "REVERSION",
+    "outcome": "INCOMPLETE",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 102,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": false,
+    "slip": 0
+  },
+  {
+    "id": "REVERSION-SHORT-ADVERSE_COST",
+    "side": -1,
+    "parent": "REVERSION",
+    "outcome": "ADVERSE_COST",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 102,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        102,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        104,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 1
+  },
+  {
+    "id": "REVERSION-SHORT-CONFLICT",
+    "side": -1,
+    "parent": "REVERSION",
+    "outcome": "CONFLICT",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 102,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "tie-stop",
+        2000,
+        102,
+        2,
+        1
+      ],
+      [
+        "tie-target",
+        2000,
+        96,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "REJECTION-LONG-TARGET",
+    "side": 1,
+    "parent": "REJECTION",
+    "outcome": "TARGET",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 98,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "target",
+        2000,
+        104,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        104,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "REJECTION-LONG-STOP",
+    "side": 1,
+    "parent": "REJECTION",
+    "outcome": "STOP",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 98,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        98,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        98,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "REJECTION-LONG-INVALIDATION",
+    "side": 1,
+    "parent": "REJECTION",
+    "outcome": "INVALIDATION",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 98,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        98,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        98,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "REJECTION-LONG-NO_FILL",
+    "side": 1,
+    "parent": "REJECTION",
+    "outcome": "NO_FILL",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 98,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "too-late",
+        1041,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "REJECTION-LONG-TIME",
+    "side": 1,
+    "parent": "REJECTION",
+    "outcome": "TIME",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 98,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "exit",
+        1801020,
+        100,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "REJECTION-LONG-INCOMPLETE",
+    "side": 1,
+    "parent": "REJECTION",
+    "outcome": "INCOMPLETE",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 98,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": false,
+    "slip": 0
+  },
+  {
+    "id": "REJECTION-LONG-ADVERSE_COST",
+    "side": 1,
+    "parent": "REJECTION",
+    "outcome": "ADVERSE_COST",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 98,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        98,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        96,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 1
+  },
+  {
+    "id": "REJECTION-LONG-CONFLICT",
+    "side": 1,
+    "parent": "REJECTION",
+    "outcome": "CONFLICT",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 98,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "tie-stop",
+        2000,
+        98,
+        2,
+        1
+      ],
+      [
+        "tie-target",
+        2000,
+        104,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "REJECTION-SHORT-TARGET",
+    "side": -1,
+    "parent": "REJECTION",
+    "outcome": "TARGET",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 102,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "target",
+        2000,
+        96,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        96,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "REJECTION-SHORT-STOP",
+    "side": -1,
+    "parent": "REJECTION",
+    "outcome": "STOP",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 102,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        102,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        102,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "REJECTION-SHORT-INVALIDATION",
+    "side": -1,
+    "parent": "REJECTION",
+    "outcome": "INVALIDATION",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 102,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        102,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        102,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "REJECTION-SHORT-NO_FILL",
+    "side": -1,
+    "parent": "REJECTION",
+    "outcome": "NO_FILL",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 102,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "too-late",
+        1041,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "REJECTION-SHORT-TIME",
+    "side": -1,
+    "parent": "REJECTION",
+    "outcome": "TIME",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 102,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "exit",
+        1801020,
+        100,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "REJECTION-SHORT-INCOMPLETE",
+    "side": -1,
+    "parent": "REJECTION",
+    "outcome": "INCOMPLETE",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 102,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": false,
+    "slip": 0
+  },
+  {
+    "id": "REJECTION-SHORT-ADVERSE_COST",
+    "side": -1,
+    "parent": "REJECTION",
+    "outcome": "ADVERSE_COST",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 102,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        102,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        104,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 1
+  },
+  {
+    "id": "REJECTION-SHORT-CONFLICT",
+    "side": -1,
+    "parent": "REJECTION",
+    "outcome": "CONFLICT",
+    "mode": "STRUCTURAL_STOP",
+    "stop": 102,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "tie-stop",
+        2000,
+        102,
+        2,
+        1
+      ],
+      [
+        "tie-target",
+        2000,
+        96,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "OI_VOLUME_ORB-LONG-TARGET",
+    "side": 1,
+    "parent": "OI_VOLUME_ORB",
+    "outcome": "TARGET",
+    "mode": "TRADE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "target",
+        2000,
+        104,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        104,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "OI_VOLUME_ORB-LONG-STOP",
+    "side": 1,
+    "parent": "OI_VOLUME_ORB",
+    "outcome": "STOP",
+    "mode": "TRADE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        96,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        96,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "OI_VOLUME_ORB-LONG-INVALIDATION",
+    "side": 1,
+    "parent": "OI_VOLUME_ORB",
+    "outcome": "INVALIDATION",
+    "mode": "TRADE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        98,
+        3,
+        1
+      ]
+    ],
+    "marks": [
+      [
+        "TRADE",
+        2000,
+        98
+      ]
+    ],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "OI_VOLUME_ORB-LONG-NO_FILL",
+    "side": 1,
+    "parent": "OI_VOLUME_ORB",
+    "outcome": "NO_FILL",
+    "mode": "TRADE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "too-late",
+        1041,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "OI_VOLUME_ORB-LONG-TIME",
+    "side": 1,
+    "parent": "OI_VOLUME_ORB",
+    "outcome": "TIME",
+    "mode": "TRADE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "exit",
+        1801020,
+        100,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "OI_VOLUME_ORB-LONG-INCOMPLETE",
+    "side": 1,
+    "parent": "OI_VOLUME_ORB",
+    "outcome": "INCOMPLETE",
+    "mode": "TRADE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": false,
+    "slip": 0
+  },
+  {
+    "id": "OI_VOLUME_ORB-LONG-ADVERSE_COST",
+    "side": 1,
+    "parent": "OI_VOLUME_ORB",
+    "outcome": "ADVERSE_COST",
+    "mode": "TRADE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        96,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        94,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 1
+  },
+  {
+    "id": "OI_VOLUME_ORB-LONG-CONFLICT",
+    "side": 1,
+    "parent": "OI_VOLUME_ORB",
+    "outcome": "CONFLICT",
+    "mode": "TRADE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "tie-stop",
+        2000,
+        96,
+        2,
+        1
+      ],
+      [
+        "tie-target",
+        2000,
+        104,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "OI_VOLUME_ORB-SHORT-TARGET",
+    "side": -1,
+    "parent": "OI_VOLUME_ORB",
+    "outcome": "TARGET",
+    "mode": "TRADE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "target",
+        2000,
+        96,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        96,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "OI_VOLUME_ORB-SHORT-STOP",
+    "side": -1,
+    "parent": "OI_VOLUME_ORB",
+    "outcome": "STOP",
+    "mode": "TRADE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        104,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        104,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "OI_VOLUME_ORB-SHORT-INVALIDATION",
+    "side": -1,
+    "parent": "OI_VOLUME_ORB",
+    "outcome": "INVALIDATION",
+    "mode": "TRADE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        102,
+        3,
+        1
+      ]
+    ],
+    "marks": [
+      [
+        "TRADE",
+        2000,
+        102
+      ]
+    ],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "OI_VOLUME_ORB-SHORT-NO_FILL",
+    "side": -1,
+    "parent": "OI_VOLUME_ORB",
+    "outcome": "NO_FILL",
+    "mode": "TRADE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "too-late",
+        1041,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "OI_VOLUME_ORB-SHORT-TIME",
+    "side": -1,
+    "parent": "OI_VOLUME_ORB",
+    "outcome": "TIME",
+    "mode": "TRADE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "exit",
+        1801020,
+        100,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "OI_VOLUME_ORB-SHORT-INCOMPLETE",
+    "side": -1,
+    "parent": "OI_VOLUME_ORB",
+    "outcome": "INCOMPLETE",
+    "mode": "TRADE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": false,
+    "slip": 0
+  },
+  {
+    "id": "OI_VOLUME_ORB-SHORT-ADVERSE_COST",
+    "side": -1,
+    "parent": "OI_VOLUME_ORB",
+    "outcome": "ADVERSE_COST",
+    "mode": "TRADE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        104,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        106,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 1
+  },
+  {
+    "id": "OI_VOLUME_ORB-SHORT-CONFLICT",
+    "side": -1,
+    "parent": "OI_VOLUME_ORB",
+    "outcome": "CONFLICT",
+    "mode": "TRADE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "tie-stop",
+        2000,
+        104,
+        2,
+        1
+      ],
+      [
+        "tie-target",
+        2000,
+        96,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "EIA-LONG-TARGET",
+    "side": 1,
+    "parent": "EIA",
+    "outcome": "TARGET",
+    "mode": "CLOSE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "target",
+        2000,
+        104,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        104,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "EIA-LONG-STOP",
+    "side": 1,
+    "parent": "EIA",
+    "outcome": "STOP",
+    "mode": "CLOSE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        96,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        96,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "EIA-LONG-INVALIDATION",
+    "side": 1,
+    "parent": "EIA",
+    "outcome": "INVALIDATION",
+    "mode": "CLOSE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        98,
+        3,
+        1
+      ]
+    ],
+    "marks": [
+      [
+        "CLOSE",
+        2000,
+        98
+      ]
+    ],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "EIA-LONG-NO_FILL",
+    "side": 1,
+    "parent": "EIA",
+    "outcome": "NO_FILL",
+    "mode": "CLOSE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "too-late",
+        1041,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "EIA-LONG-TIME",
+    "side": 1,
+    "parent": "EIA",
+    "outcome": "TIME",
+    "mode": "CLOSE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "exit",
+        1801020,
+        100,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "EIA-LONG-INCOMPLETE",
+    "side": 1,
+    "parent": "EIA",
+    "outcome": "INCOMPLETE",
+    "mode": "CLOSE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": false,
+    "slip": 0
+  },
+  {
+    "id": "EIA-LONG-ADVERSE_COST",
+    "side": 1,
+    "parent": "EIA",
+    "outcome": "ADVERSE_COST",
+    "mode": "CLOSE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        96,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        94,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 1
+  },
+  {
+    "id": "EIA-LONG-CONFLICT",
+    "side": 1,
+    "parent": "EIA",
+    "outcome": "CONFLICT",
+    "mode": "CLOSE",
+    "stop": 96,
+    "invalid": 98,
+    "target": 104,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "tie-stop",
+        2000,
+        96,
+        2,
+        1
+      ],
+      [
+        "tie-target",
+        2000,
+        104,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "EIA-SHORT-TARGET",
+    "side": -1,
+    "parent": "EIA",
+    "outcome": "TARGET",
+    "mode": "CLOSE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "target",
+        2000,
+        96,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        96,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "EIA-SHORT-STOP",
+    "side": -1,
+    "parent": "EIA",
+    "outcome": "STOP",
+    "mode": "CLOSE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        104,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        104,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "EIA-SHORT-INVALIDATION",
+    "side": -1,
+    "parent": "EIA",
+    "outcome": "INVALIDATION",
+    "mode": "CLOSE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        102,
+        3,
+        1
+      ]
+    ],
+    "marks": [
+      [
+        "CLOSE",
+        2000,
+        102
+      ]
+    ],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "EIA-SHORT-NO_FILL",
+    "side": -1,
+    "parent": "EIA",
+    "outcome": "NO_FILL",
+    "mode": "CLOSE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "too-late",
+        1041,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "EIA-SHORT-TIME",
+    "side": -1,
+    "parent": "EIA",
+    "outcome": "TIME",
+    "mode": "CLOSE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "exit",
+        1801020,
+        100,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  },
+  {
+    "id": "EIA-SHORT-INCOMPLETE",
+    "side": -1,
+    "parent": "EIA",
+    "outcome": "INCOMPLETE",
+    "mode": "CLOSE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": false,
+    "slip": 0
+  },
+  {
+    "id": "EIA-SHORT-ADVERSE_COST",
+    "side": -1,
+    "parent": "EIA",
+    "outcome": "ADVERSE_COST",
+    "mode": "CLOSE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "stop",
+        2000,
+        104,
+        2,
+        1
+      ],
+      [
+        "exit",
+        2010,
+        106,
+        3,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 1
+  },
+  {
+    "id": "EIA-SHORT-CONFLICT",
+    "side": -1,
+    "parent": "EIA",
+    "outcome": "CONFLICT",
+    "mode": "CLOSE",
+    "stop": 104,
+    "invalid": 102,
+    "target": 96,
+    "quotes": [
+      [
+        "entry",
+        1010,
+        100,
+        1,
+        1
+      ],
+      [
+        "tie-stop",
+        2000,
+        104,
+        2,
+        1
+      ],
+      [
+        "tie-target",
+        2000,
+        96,
+        2,
+        1
+      ]
+    ],
+    "marks": [],
+    "hold_ms": 1800000,
+    "complete": true,
+    "slip": 0
+  }
+]

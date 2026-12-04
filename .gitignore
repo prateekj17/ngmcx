@@ -4,3 +4,6 @@ out
 .env.local
 .vercel
 .DS_Store
+
+# Unpacked, checksum-verified DE synthetic fixture
+/integrations/de-local-0.1.0/weekend.sqlite

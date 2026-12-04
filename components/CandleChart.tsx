@@ -3,7 +3,9 @@ import {useEffect,useRef} from "react";
 import type {MarketBar as Bar} from "@/lib/terminal-market";
 const price=(value:number)=>new Intl.NumberFormat("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2}).format(value);
 const formatDay=(value:string)=>new Intl.DateTimeFormat("en-IN",{day:"2-digit",month:"short",timeZone:"UTC"}).format(new Date(value));
-export default function CandleChart({bars, average, active, setActive, formatLabel=formatDay, overlayLabel="SMA 20"}: {bars: Bar[]; average: (number|null)[]; active: number | null; setActive: (i:number|null)=>void; formatLabel?:(value:string)=>string; overlayLabel?:string}) {
+export default function CandleChart({bars, average, active, setActive, formatLabel=formatDay, overlayLabel="SMA 20", slotMs}: {bars: Bar[]; average: (number|null)[]; active: number | null; setActive: (i:number|null)=>void; formatLabel?:(value:string)=>string; overlayLabel?:string;slotMs?:number}) {
+  const slots=bars.map((bar,i)=>slotMs?(Date.parse(bar[0])-Date.parse(bars[0][0]))/slotMs:i);
+  const span=(slots.at(-1)??0)+1;
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const element = canvas.current;
@@ -23,7 +25,7 @@ export default function CandleChart({bars, average, active, setActive, formatLab
       const low=Math.min(...bars.map(bar=>bar[3]),...values),high=Math.max(...bars.map(bar=>bar[2]),...values);
       const pad=Math.max((high-low)*.13, 0.5), min=low-pad, max=high+pad;
       const y=(value:number)=>floor-(value-min)/(max-min)*(floor-top);
-      const step=(right-left)/bars.length;
+      const step=(right-left)/span;
       const volume=Math.max(...bars.map(bar=>bar[5]),1);
       ctx.font="11px ui-monospace, monospace";
       for(let i=0;i<=4;i++){
@@ -33,7 +35,7 @@ export default function CandleChart({bars, average, active, setActive, formatLab
       }
       ctx.strokeStyle="#263549";ctx.beginPath();ctx.moveTo(left,height-30);ctx.lineTo(right,height-30);ctx.stroke();
       bars.forEach(([date,open,peak,trough,close,lots],i)=>{
-        const x=left+step*(i+.5), body=Math.min(10,Math.max(2,step*.59));
+        const x=left+step*(slots[i]+.5), body=Math.min(10,Math.max(2,step*.59));
         const color=close>=open?"#36CBA1":"#F16F79";
         ctx.strokeStyle=color;ctx.fillStyle=color;
         ctx.beginPath();ctx.moveTo(x,y(peak));ctx.lineTo(x,y(trough));ctx.stroke();
@@ -53,7 +55,7 @@ export default function CandleChart({bars, average, active, setActive, formatLab
       ctx.beginPath();
       average.forEach((value,i)=>{
         if(value===null){started=false;return;}
-        const x=left+step*(i+.5);
+        const x=left+step*(slots[i]+.5);
         if(started)ctx.lineTo(x,y(value));else ctx.moveTo(x,y(value));
         started=true;
       });
@@ -61,13 +63,16 @@ export default function CandleChart({bars, average, active, setActive, formatLab
     }
     const resize=new ResizeObserver(draw);resize.observe(element);draw();
     return ()=>resize.disconnect();
-  },[bars,average,active,formatLabel]);
+  },[bars,average,active,formatLabel,slotMs]);
   return <canvas ref={canvas} className="ft-chart-canvas" tabIndex={0}
     aria-label={`Candlestick and volume chart with ${overlayLabel}. Use arrow keys to inspect candles.`}
     onPointerMove={event=>{
       const rect=event.currentTarget.getBoundingClientRect();
       const fraction=(event.clientX-rect.left-10)/Math.max(1,rect.width-70);
-      setActive(Math.max(0,Math.min(bars.length-1,Math.floor(fraction*bars.length))));
+      const target=fraction*span-.5;
+      let nearest=0;
+      for(let i=1;i<slots.length;i++)if(Math.abs(slots[i]-target)<Math.abs(slots[nearest]-target))nearest=i;
+      setActive(nearest);
     }} onPointerLeave={()=>setActive(null)}
     onKeyDown={event=>{
       if(event.key!=="ArrowLeft"&&event.key!=="ArrowRight")return;

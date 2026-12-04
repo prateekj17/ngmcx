@@ -46,7 +46,7 @@ function check(id,expected,actual){
     for(let attempt=0;attempt<50;attempt++){
       try{await fetch(url);break;}catch{await new Promise(resolve=>setTimeout(resolve,150));}
     }
-    check("anonymous integrated terminal locked",401,(await fetch(url+"/integrated-research")).status);
+    check("anonymous integrated terminal locked",401,(await fetch(url+"/integrated-research/sprint-001")).status);
     check("anonymous scientific readiness locked",401,(await fetch(url+"/scientific-readiness")).status);
     check("anonymous Navigator locked",401,(await fetch(url+"/navigator")).status);
     const owner=await fetch(url+"/navigator",{headers:{authorization}});
@@ -143,7 +143,7 @@ function check(id,expected,actual){
       check(`readiness layout fits ${width}`,true,await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
       check(`readiness external requests ${width}`,[],external);
       await page.screenshot({path:join(output,`scientific-readiness-${width}.png`),fullPage:true});
-      await page.goto(url+"/integrated-research");
+      await page.goto(url+"/integrated-research/sprint-001");
       await page.getByRole("heading",{name:"Integrated Research Terminal"}).waitFor();
       check(`header identifies synthetic UAT ${width}`,1,
         await page.getByText("Synthetic UAT · December 2026 and January 2027 MCX fixtures",{exact:true}).count());

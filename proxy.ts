@@ -1,7 +1,7 @@
 import {createHash,createHmac,timingSafeEqual} from "node:crypto";
 import {NextResponse,type NextRequest} from "next/server";
 
-import {isSyntheticPreview,previewHome,previewRoutes} from "./lib/research-preview";
+import {isSyntheticPreview,previewApi,previewHome,previewRoutes} from "./lib/research-preview";
 
 const digest=(value:string)=>createHash("sha256").update(value).digest();
 export function proxy(request:NextRequest) {
@@ -23,7 +23,7 @@ export function proxy(request:NextRequest) {
   const pathname=request.nextUrl.pathname;
   const isolated=isSyntheticPreview();
   const previewRoot=isolated&&pathname==="/";
-  if(isolated&&!previewRoot&&!previewRoutes.includes(pathname)&&!pathname.startsWith("/_next/static/")&&pathname!=="/favicon.ico"){
+  if(isolated&&!previewRoot&&!previewRoutes.includes(pathname)&&pathname!==previewApi&&!pathname.startsWith("/_next/static/")&&pathname!=="/favicon.ico"){
     return new NextResponse("Unavailable in synthetic preview.",{status:404,headers});
   }
   const response=previewRoot?NextResponse.redirect(new URL(previewHome,request.url)):NextResponse.next();

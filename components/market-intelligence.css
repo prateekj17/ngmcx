@@ -39,3 +39,7 @@
 .mi-ohlc { display:flex; flex-wrap:wrap; gap:6px 14px; color:#a9bdd5; font-variant-numeric:tabular-nums; }
 .mi-ohlc b { color:#edf4fc; }
 .mi-dashboard section[id] { scroll-margin-top:60px; }
+.mi-dashboard .mi-controls select { max-width:100%; }
+.mi-dashboard .mi-levels dd { text-align:right; overflow-wrap:anywhere; }
+.mi-state[data-state="AVAILABLE"] { color:#78ceee; }
+.mi-state[data-state="INVALID"],.mi-state[data-state="UNRESOLVED"] { color:#f29b9f; }

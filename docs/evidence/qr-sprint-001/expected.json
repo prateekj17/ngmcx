@@ -1,0 +1,1282 @@
+[
+  {
+    "id": "ORB-LONG-TARGET",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 104,
+    "trigger": "TARGET",
+    "residual": 0,
+    "net_fixture_currency": 37
+  },
+  {
+    "id": "ORB-LONG-STOP",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 96,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -43
+  },
+  {
+    "id": "ORB-LONG-INVALIDATION",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 98,
+    "trigger": "INVALIDATION",
+    "residual": 0,
+    "net_fixture_currency": -23
+  },
+  {
+    "id": "ORB-LONG-NO_FILL",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "NO_FILL",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "ORB-LONG-TIME",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 100,
+    "trigger": "TIME",
+    "residual": 0,
+    "net_fixture_currency": -3
+  },
+  {
+    "id": "ORB-LONG-INCOMPLETE",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNAVAILABLE",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "ORB-LONG-ADVERSE_COST",
+    "entry": "entry",
+    "entry_price": 101,
+    "exit": "exit",
+    "exit_price": 93,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -83
+  },
+  {
+    "id": "ORB-LONG-CONFLICT",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNRESOLVED_EXIT",
+    "residual": 1,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "ORB-SHORT-TARGET",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 96,
+    "trigger": "TARGET",
+    "residual": 0,
+    "net_fixture_currency": 37
+  },
+  {
+    "id": "ORB-SHORT-STOP",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 104,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -43
+  },
+  {
+    "id": "ORB-SHORT-INVALIDATION",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 102,
+    "trigger": "INVALIDATION",
+    "residual": 0,
+    "net_fixture_currency": -23
+  },
+  {
+    "id": "ORB-SHORT-NO_FILL",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "NO_FILL",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "ORB-SHORT-TIME",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 100,
+    "trigger": "TIME",
+    "residual": 0,
+    "net_fixture_currency": -3
+  },
+  {
+    "id": "ORB-SHORT-INCOMPLETE",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNAVAILABLE",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "ORB-SHORT-ADVERSE_COST",
+    "entry": "entry",
+    "entry_price": 99,
+    "exit": "exit",
+    "exit_price": 107,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -83
+  },
+  {
+    "id": "ORB-SHORT-CONFLICT",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNRESOLVED_EXIT",
+    "residual": 1,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "MOMENTUM-LONG-TARGET",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 104,
+    "trigger": "TARGET",
+    "residual": 0,
+    "net_fixture_currency": 37
+  },
+  {
+    "id": "MOMENTUM-LONG-STOP",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 96,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -43
+  },
+  {
+    "id": "MOMENTUM-LONG-INVALIDATION",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 98,
+    "trigger": "INVALIDATION",
+    "residual": 0,
+    "net_fixture_currency": -23
+  },
+  {
+    "id": "MOMENTUM-LONG-NO_FILL",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "NO_FILL",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "MOMENTUM-LONG-TIME",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 100,
+    "trigger": "TIME",
+    "residual": 0,
+    "net_fixture_currency": -3
+  },
+  {
+    "id": "MOMENTUM-LONG-INCOMPLETE",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNAVAILABLE",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "MOMENTUM-LONG-ADVERSE_COST",
+    "entry": "entry",
+    "entry_price": 101,
+    "exit": "exit",
+    "exit_price": 93,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -83
+  },
+  {
+    "id": "MOMENTUM-LONG-CONFLICT",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNRESOLVED_EXIT",
+    "residual": 1,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "MOMENTUM-SHORT-TARGET",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 96,
+    "trigger": "TARGET",
+    "residual": 0,
+    "net_fixture_currency": 37
+  },
+  {
+    "id": "MOMENTUM-SHORT-STOP",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 104,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -43
+  },
+  {
+    "id": "MOMENTUM-SHORT-INVALIDATION",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 102,
+    "trigger": "INVALIDATION",
+    "residual": 0,
+    "net_fixture_currency": -23
+  },
+  {
+    "id": "MOMENTUM-SHORT-NO_FILL",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "NO_FILL",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "MOMENTUM-SHORT-TIME",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 100,
+    "trigger": "TIME",
+    "residual": 0,
+    "net_fixture_currency": -3
+  },
+  {
+    "id": "MOMENTUM-SHORT-INCOMPLETE",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNAVAILABLE",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "MOMENTUM-SHORT-ADVERSE_COST",
+    "entry": "entry",
+    "entry_price": 99,
+    "exit": "exit",
+    "exit_price": 107,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -83
+  },
+  {
+    "id": "MOMENTUM-SHORT-CONFLICT",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNRESOLVED_EXIT",
+    "residual": 1,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "PULLBACK-LONG-TARGET",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 104,
+    "trigger": "TARGET",
+    "residual": 0,
+    "net_fixture_currency": 37
+  },
+  {
+    "id": "PULLBACK-LONG-STOP",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 98,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -23
+  },
+  {
+    "id": "PULLBACK-LONG-INVALIDATION",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 98,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -23
+  },
+  {
+    "id": "PULLBACK-LONG-NO_FILL",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "NO_FILL",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "PULLBACK-LONG-TIME",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 100,
+    "trigger": "TIME",
+    "residual": 0,
+    "net_fixture_currency": -3
+  },
+  {
+    "id": "PULLBACK-LONG-INCOMPLETE",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNAVAILABLE",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "PULLBACK-LONG-ADVERSE_COST",
+    "entry": "entry",
+    "entry_price": 101,
+    "exit": "exit",
+    "exit_price": 95,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -63
+  },
+  {
+    "id": "PULLBACK-LONG-CONFLICT",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNRESOLVED_EXIT",
+    "residual": 1,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "PULLBACK-SHORT-TARGET",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 96,
+    "trigger": "TARGET",
+    "residual": 0,
+    "net_fixture_currency": 37
+  },
+  {
+    "id": "PULLBACK-SHORT-STOP",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 102,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -23
+  },
+  {
+    "id": "PULLBACK-SHORT-INVALIDATION",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 102,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -23
+  },
+  {
+    "id": "PULLBACK-SHORT-NO_FILL",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "NO_FILL",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "PULLBACK-SHORT-TIME",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 100,
+    "trigger": "TIME",
+    "residual": 0,
+    "net_fixture_currency": -3
+  },
+  {
+    "id": "PULLBACK-SHORT-INCOMPLETE",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNAVAILABLE",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "PULLBACK-SHORT-ADVERSE_COST",
+    "entry": "entry",
+    "entry_price": 99,
+    "exit": "exit",
+    "exit_price": 105,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -63
+  },
+  {
+    "id": "PULLBACK-SHORT-CONFLICT",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNRESOLVED_EXIT",
+    "residual": 1,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "COMPRESSION-LONG-TARGET",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 104,
+    "trigger": "TARGET",
+    "residual": 0,
+    "net_fixture_currency": 37
+  },
+  {
+    "id": "COMPRESSION-LONG-STOP",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 96,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -43
+  },
+  {
+    "id": "COMPRESSION-LONG-INVALIDATION",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 98,
+    "trigger": "INVALIDATION",
+    "residual": 0,
+    "net_fixture_currency": -23
+  },
+  {
+    "id": "COMPRESSION-LONG-NO_FILL",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "NO_FILL",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "COMPRESSION-LONG-TIME",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 100,
+    "trigger": "TIME",
+    "residual": 0,
+    "net_fixture_currency": -3
+  },
+  {
+    "id": "COMPRESSION-LONG-INCOMPLETE",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNAVAILABLE",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "COMPRESSION-LONG-ADVERSE_COST",
+    "entry": "entry",
+    "entry_price": 101,
+    "exit": "exit",
+    "exit_price": 93,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -83
+  },
+  {
+    "id": "COMPRESSION-LONG-CONFLICT",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNRESOLVED_EXIT",
+    "residual": 1,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "COMPRESSION-SHORT-TARGET",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 96,
+    "trigger": "TARGET",
+    "residual": 0,
+    "net_fixture_currency": 37
+  },
+  {
+    "id": "COMPRESSION-SHORT-STOP",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 104,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -43
+  },
+  {
+    "id": "COMPRESSION-SHORT-INVALIDATION",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 102,
+    "trigger": "INVALIDATION",
+    "residual": 0,
+    "net_fixture_currency": -23
+  },
+  {
+    "id": "COMPRESSION-SHORT-NO_FILL",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "NO_FILL",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "COMPRESSION-SHORT-TIME",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 100,
+    "trigger": "TIME",
+    "residual": 0,
+    "net_fixture_currency": -3
+  },
+  {
+    "id": "COMPRESSION-SHORT-INCOMPLETE",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNAVAILABLE",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "COMPRESSION-SHORT-ADVERSE_COST",
+    "entry": "entry",
+    "entry_price": 99,
+    "exit": "exit",
+    "exit_price": 107,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -83
+  },
+  {
+    "id": "COMPRESSION-SHORT-CONFLICT",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNRESOLVED_EXIT",
+    "residual": 1,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "REVERSION-LONG-TARGET",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 104,
+    "trigger": "TARGET",
+    "residual": 0,
+    "net_fixture_currency": 37
+  },
+  {
+    "id": "REVERSION-LONG-STOP",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 98,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -23
+  },
+  {
+    "id": "REVERSION-LONG-INVALIDATION",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 98,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -23
+  },
+  {
+    "id": "REVERSION-LONG-NO_FILL",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "NO_FILL",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "REVERSION-LONG-TIME",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 100,
+    "trigger": "TIME",
+    "residual": 0,
+    "net_fixture_currency": -3
+  },
+  {
+    "id": "REVERSION-LONG-INCOMPLETE",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNAVAILABLE",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "REVERSION-LONG-ADVERSE_COST",
+    "entry": "entry",
+    "entry_price": 101,
+    "exit": "exit",
+    "exit_price": 95,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -63
+  },
+  {
+    "id": "REVERSION-LONG-CONFLICT",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNRESOLVED_EXIT",
+    "residual": 1,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "REVERSION-SHORT-TARGET",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 96,
+    "trigger": "TARGET",
+    "residual": 0,
+    "net_fixture_currency": 37
+  },
+  {
+    "id": "REVERSION-SHORT-STOP",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 102,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -23
+  },
+  {
+    "id": "REVERSION-SHORT-INVALIDATION",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 102,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -23
+  },
+  {
+    "id": "REVERSION-SHORT-NO_FILL",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "NO_FILL",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "REVERSION-SHORT-TIME",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 100,
+    "trigger": "TIME",
+    "residual": 0,
+    "net_fixture_currency": -3
+  },
+  {
+    "id": "REVERSION-SHORT-INCOMPLETE",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNAVAILABLE",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "REVERSION-SHORT-ADVERSE_COST",
+    "entry": "entry",
+    "entry_price": 99,
+    "exit": "exit",
+    "exit_price": 105,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -63
+  },
+  {
+    "id": "REVERSION-SHORT-CONFLICT",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNRESOLVED_EXIT",
+    "residual": 1,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "REJECTION-LONG-TARGET",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 104,
+    "trigger": "TARGET",
+    "residual": 0,
+    "net_fixture_currency": 37
+  },
+  {
+    "id": "REJECTION-LONG-STOP",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 98,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -23
+  },
+  {
+    "id": "REJECTION-LONG-INVALIDATION",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 98,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -23
+  },
+  {
+    "id": "REJECTION-LONG-NO_FILL",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "NO_FILL",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "REJECTION-LONG-TIME",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 100,
+    "trigger": "TIME",
+    "residual": 0,
+    "net_fixture_currency": -3
+  },
+  {
+    "id": "REJECTION-LONG-INCOMPLETE",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNAVAILABLE",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "REJECTION-LONG-ADVERSE_COST",
+    "entry": "entry",
+    "entry_price": 101,
+    "exit": "exit",
+    "exit_price": 95,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -63
+  },
+  {
+    "id": "REJECTION-LONG-CONFLICT",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNRESOLVED_EXIT",
+    "residual": 1,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "REJECTION-SHORT-TARGET",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 96,
+    "trigger": "TARGET",
+    "residual": 0,
+    "net_fixture_currency": 37
+  },
+  {
+    "id": "REJECTION-SHORT-STOP",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 102,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -23
+  },
+  {
+    "id": "REJECTION-SHORT-INVALIDATION",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 102,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -23
+  },
+  {
+    "id": "REJECTION-SHORT-NO_FILL",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "NO_FILL",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "REJECTION-SHORT-TIME",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 100,
+    "trigger": "TIME",
+    "residual": 0,
+    "net_fixture_currency": -3
+  },
+  {
+    "id": "REJECTION-SHORT-INCOMPLETE",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNAVAILABLE",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "REJECTION-SHORT-ADVERSE_COST",
+    "entry": "entry",
+    "entry_price": 99,
+    "exit": "exit",
+    "exit_price": 105,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -63
+  },
+  {
+    "id": "REJECTION-SHORT-CONFLICT",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNRESOLVED_EXIT",
+    "residual": 1,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "OI_VOLUME_ORB-LONG-TARGET",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 104,
+    "trigger": "TARGET",
+    "residual": 0,
+    "net_fixture_currency": 37
+  },
+  {
+    "id": "OI_VOLUME_ORB-LONG-STOP",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 96,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -43
+  },
+  {
+    "id": "OI_VOLUME_ORB-LONG-INVALIDATION",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 98,
+    "trigger": "INVALIDATION",
+    "residual": 0,
+    "net_fixture_currency": -23
+  },
+  {
+    "id": "OI_VOLUME_ORB-LONG-NO_FILL",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "NO_FILL",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "OI_VOLUME_ORB-LONG-TIME",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 100,
+    "trigger": "TIME",
+    "residual": 0,
+    "net_fixture_currency": -3
+  },
+  {
+    "id": "OI_VOLUME_ORB-LONG-INCOMPLETE",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNAVAILABLE",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "OI_VOLUME_ORB-LONG-ADVERSE_COST",
+    "entry": "entry",
+    "entry_price": 101,
+    "exit": "exit",
+    "exit_price": 93,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -83
+  },
+  {
+    "id": "OI_VOLUME_ORB-LONG-CONFLICT",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNRESOLVED_EXIT",
+    "residual": 1,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "OI_VOLUME_ORB-SHORT-TARGET",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 96,
+    "trigger": "TARGET",
+    "residual": 0,
+    "net_fixture_currency": 37
+  },
+  {
+    "id": "OI_VOLUME_ORB-SHORT-STOP",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 104,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -43
+  },
+  {
+    "id": "OI_VOLUME_ORB-SHORT-INVALIDATION",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 102,
+    "trigger": "INVALIDATION",
+    "residual": 0,
+    "net_fixture_currency": -23
+  },
+  {
+    "id": "OI_VOLUME_ORB-SHORT-NO_FILL",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "NO_FILL",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "OI_VOLUME_ORB-SHORT-TIME",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 100,
+    "trigger": "TIME",
+    "residual": 0,
+    "net_fixture_currency": -3
+  },
+  {
+    "id": "OI_VOLUME_ORB-SHORT-INCOMPLETE",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNAVAILABLE",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "OI_VOLUME_ORB-SHORT-ADVERSE_COST",
+    "entry": "entry",
+    "entry_price": 99,
+    "exit": "exit",
+    "exit_price": 107,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -83
+  },
+  {
+    "id": "OI_VOLUME_ORB-SHORT-CONFLICT",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNRESOLVED_EXIT",
+    "residual": 1,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "EIA-LONG-TARGET",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 104,
+    "trigger": "TARGET",
+    "residual": 0,
+    "net_fixture_currency": 37
+  },
+  {
+    "id": "EIA-LONG-STOP",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 96,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -43
+  },
+  {
+    "id": "EIA-LONG-INVALIDATION",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 98,
+    "trigger": "INVALIDATION",
+    "residual": 0,
+    "net_fixture_currency": -23
+  },
+  {
+    "id": "EIA-LONG-NO_FILL",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "NO_FILL",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "EIA-LONG-TIME",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 100,
+    "trigger": "TIME",
+    "residual": 0,
+    "net_fixture_currency": -3
+  },
+  {
+    "id": "EIA-LONG-INCOMPLETE",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNAVAILABLE",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "EIA-LONG-ADVERSE_COST",
+    "entry": "entry",
+    "entry_price": 101,
+    "exit": "exit",
+    "exit_price": 93,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -83
+  },
+  {
+    "id": "EIA-LONG-CONFLICT",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNRESOLVED_EXIT",
+    "residual": 1,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "EIA-SHORT-TARGET",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 96,
+    "trigger": "TARGET",
+    "residual": 0,
+    "net_fixture_currency": 37
+  },
+  {
+    "id": "EIA-SHORT-STOP",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 104,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -43
+  },
+  {
+    "id": "EIA-SHORT-INVALIDATION",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 102,
+    "trigger": "INVALIDATION",
+    "residual": 0,
+    "net_fixture_currency": -23
+  },
+  {
+    "id": "EIA-SHORT-NO_FILL",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "NO_FILL",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "EIA-SHORT-TIME",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": "exit",
+    "exit_price": 100,
+    "trigger": "TIME",
+    "residual": 0,
+    "net_fixture_currency": -3
+  },
+  {
+    "id": "EIA-SHORT-INCOMPLETE",
+    "entry": null,
+    "entry_price": null,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNAVAILABLE",
+    "residual": 0,
+    "net_fixture_currency": null
+  },
+  {
+    "id": "EIA-SHORT-ADVERSE_COST",
+    "entry": "entry",
+    "entry_price": 99,
+    "exit": "exit",
+    "exit_price": 107,
+    "trigger": "STOP",
+    "residual": 0,
+    "net_fixture_currency": -83
+  },
+  {
+    "id": "EIA-SHORT-CONFLICT",
+    "entry": "entry",
+    "entry_price": 100,
+    "exit": null,
+    "exit_price": null,
+    "trigger": "UNRESOLVED_EXIT",
+    "residual": 1,
+    "net_fixture_currency": null
+  }
+]

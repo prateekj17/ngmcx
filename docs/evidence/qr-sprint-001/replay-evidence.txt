@@ -1,0 +1,2 @@
+Sealed normalized lifecycle replay: 128/128 match
+Cross-cutting transformations: 128 arrival permutations + 128 exact retries match

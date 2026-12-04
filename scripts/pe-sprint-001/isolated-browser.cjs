@@ -43,9 +43,9 @@ async function run(){
         return route.abort();
       });
       const page=await context.newPage();
-      await page.goto(origin);
+      await page.goto(origin+"/integrated-research/sprint-001");
       await page.getByRole("heading",{name:"Integrated Research Terminal"}).waitFor();
-      check(`isolated landing ${width}`,new URL(page.url()).pathname,"/integrated-research");
+      check(`isolated landing ${width}`,new URL(page.url()).pathname,"/integrated-research/sprint-001");
       const product=page.getByLabel("Product",{exact:true});
       const expiry=page.getByLabel("Contract expiry");
       for(const [symbol,date,id] of [

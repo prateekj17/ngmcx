@@ -6,10 +6,11 @@ import {validBar,validDate,validSymbol,type MarketArchive} from "@/lib/terminal-
 
 const fallback:MarketArchive={...snapshot,contracts:snapshot.contracts as MarketArchive["contracts"],origin:"SNAPSHOT",ingestedAt:null};
 
-export default function useMarketArchive(){
+export default function useMarketArchive(enabled=true){
   const [archive,setArchive]=useState(fallback);
   const [connection,setConnection]=useState("CHECKING");
   useEffect(()=>{
+    if(!enabled)return;
     const controller=new AbortController();
     const timer=window.setTimeout(()=>controller.abort(),10_000);
     let disposed=false;
@@ -27,6 +28,6 @@ export default function useMarketArchive(){
       if(value.through>=fallback.through)setArchive(value);
     }).catch(()=>{if(!disposed)setConnection("UNAVAILABLE");}).finally(()=>window.clearTimeout(timer));
     return ()=>{disposed=true;window.clearTimeout(timer);controller.abort();};
-  },[]);
+  },[enabled]);
   return {archive,connection};
 }
