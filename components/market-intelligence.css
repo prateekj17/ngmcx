@@ -28,3 +28,14 @@
 .mi-panel .ft-table-wrap { overflow:auto; }
 .mi-panel p { margin:8px 0; }
 @media(max-width:900px) { .mi-primary { grid-template-columns:minmax(0,1fr); } .mi-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+.mi-jump { display:flex; flex-wrap:wrap; gap:8px; }
+.mi-jump a { background:#111d2c; border:1px solid #293b50; border-radius:6px; color:#d0deed; padding:8px 12px; }
+.mi-metric h2,.mi-panel h2 { overflow-wrap:anywhere; }
+.mi-metric h2 svg,.mi-panel h2 svg { display:inline-block; vertical-align:middle; }
+.mi-state { letter-spacing:.04em; font-weight:700; }
+.mi-state[data-state="SYNTHETIC"] { color:#78ceee; }
+.mi-state[data-state="STALE"] { color:#f5c071; }
+.mi-ohlc { display:flex; flex-wrap:wrap; gap:6px 14px; color:#a9bdd5; font-variant-numeric:tabular-nums; }
+.mi-ohlc b { color:#edf4fc; }
+.mi-dashboard section[id] { scroll-margin-top:60px; }

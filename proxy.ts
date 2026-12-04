@@ -1,6 +1,8 @@
 import {createHash,createHmac,timingSafeEqual} from "node:crypto";
 import {NextResponse,type NextRequest} from "next/server";
 
+import {isSyntheticPreview,previewHome,previewRoutes} from "./lib/research-preview";
+
 const digest=(value:string)=>createHash("sha256").update(value).digest();
 export function proxy(request:NextRequest) {
   const password=process.env.FALCON_OWNER_PASSWORD;
@@ -18,7 +20,13 @@ export function proxy(request:NextRequest) {
   if (!authenticated && !hasSession) {
     return new NextResponse("Owner authentication required.",{status:401,headers:{...headers,"WWW-Authenticate":'Basic realm="FALCON Research Edition", charset="UTF-8"'}});
   }
-  const response=NextResponse.next();
+  const pathname=request.nextUrl.pathname;
+  const isolated=isSyntheticPreview();
+  const previewRoot=isolated&&pathname==="/";
+  if(isolated&&!previewRoot&&!previewRoutes.includes(pathname)&&!pathname.startsWith("/_next/static/")&&pathname!=="/favicon.ico"){
+    return new NextResponse("Unavailable in synthetic preview.",{status:404,headers});
+  }
+  const response=previewRoot?NextResponse.redirect(new URL(previewHome,request.url)):NextResponse.next();
   response.headers.set("Cache-Control","private, no-store");
   if (authenticated && !hasSession) response.cookies.set("falcon_owner",`${now+3600}.${sign(String(now+3600))}`,{
     httpOnly:true,secure:request.nextUrl.protocol==="https:",sameSite:"strict",maxAge:3600,path:"/",

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { ChevronDown, Flame, Menu, PanelLeftClose, ShieldCheck } from "lucide-react";
 import "./intelligence-terminal.css";
+import {previewHome,previewRoutes} from "@/lib/research-preview";
 
 const groups = [
   ["Command Centre", [["360° Dashboard","/"],["Classic Overview","/terminal-overview"],["Flight Readiness","/flight"],["Scientific Readiness","/scientific-readiness"],["Integrated Research","/integrated-research"],["Markets & Contracts","/markets"],["Opportunity Scanner","/opportunity-scanner"],["Paper Navigator","/navigator"]]],
@@ -13,7 +14,9 @@ const groups = [
   ["Risk & Operations", [["Risk & Position Manager","/risk"],["Research Journal","/journal"],["Data Vault & Health","/vault"],["Manual Workspace","/manual-workspace"]]],
 ] as const;
 
-export default function TerminalLayout({children}:{children:ReactNode}){
+export default function TerminalLayout({children,isolated=false}:{children:ReactNode;isolated?:boolean}){
+  const visibleGroups=isolated?groups.map(([name,items])=>[name,items.filter(([,href])=>previewRoutes.includes(href))] as const)
+    .filter(([,items])=>items.length):groups;
   const pathname=usePathname();
   const [collapsed,setCollapsed]=useState(false);
   const [hidden,setHidden]=useState<string[]>([]);
@@ -34,11 +37,11 @@ export default function TerminalLayout({children}:{children:ReactNode}){
   const activeLabel=groups.flatMap(group=>[...group[1]]).find(([,href])=>href===activePath)?.[0]??"FALCON NG";
   return <div className={`ft-shell ${collapsed?"ft-collapsed":""}`}>
     <aside id="ft-sidebar" className={`ft-sidebar ${mobileOpen?"ft-mobile-open":""}`}>
-      <Link className="ft-brand" href="/" aria-label="FALCON NG Overview">
+      <Link className="ft-brand" href={isolated?previewHome:"/"} aria-label="FALCON NG Overview">
         <span className="ft-brand-mark"><Flame size={22} aria-hidden/></span><span className="ft-nav-label"><b>FALCON NG</b><small>INTELLIGENCE TERMINAL</small></span>
       </Link>
       <nav className="ft-nav ft-group-nav" aria-label="Terminal navigation">
-        {groups.map(([name,items],index)=>{
+        {visibleGroups.map(([name,items],index)=>{
           const open=!hidden.includes(name);
           return <section key={name} className="ft-group">
             <button type="button" className="ft-group-title ft-nav-label" aria-expanded={open}

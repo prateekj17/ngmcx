@@ -22,6 +22,7 @@ export type ExecutionEnvelope=QuantScope&{schema:"quant-execution.mock.v1";inten
 export type ResearchEnvelope=FeatureEnvelope|IntentEnvelope|ExecutionEnvelope;
 export type LedgerEvent=Scope&{schema:"research-ledger.mock.v1";id:string;recordedMs:number;
   event:{type:"EVIDENCE";envelope:ResearchEnvelope}|{type:"CORRECTION";supersedes:string;reason:string}};
+type FixtureMetric={value:string;clocks:Clocks};
 export interface SyntheticResearchAdapter {
   version:"terminal.mock.v1";
   catalog:readonly ContractContext[];
@@ -29,6 +30,7 @@ export interface SyntheticResearchAdapter {
     observations:readonly ObservationEnvelope[];
     candles:readonly CandleEnvelope[];
     ledger:readonly LedgerEvent[];
+    market?:{openInterest:FixtureMetric|null;depth:FixtureMetric|null};
   };
 }
 export const frames=[1,5,10,15,60] as const;
@@ -79,7 +81,7 @@ export function assembleTerminal(adapter:SyntheticResearchAdapter,context:Contra
   const selected=resolveContext(adapter.catalog,context.product,context.expiry);
   if(!selected||!sameContext(selected,context)||!Number.isSafeInteger(cutoffMs)||
     cutoffMs<context.sessionOpenMs||cutoffMs>context.sessionCloseMs)return null;
-  const {observations,candles,ledger}=adapter.read(context,cutoffMs);
+  const {observations,candles,ledger,market}=adapter.read(context,cutoffMs);
   const inScope=<T extends Scope>(row:T)=>sameContext(row.context,context);
   const available=unambiguous(observations.filter(row=>inScope(row)&&visible(row.clocks,cutoffMs)));
   const accepted=available.filter(row=>row.status==="FIXTURE_ACCEPTED");
@@ -122,7 +124,14 @@ export function assembleTerminal(adapter:SyntheticResearchAdapter,context:Contra
     events.push(row);
   }
   const quarantined=available.filter(row=>row.status==="QUARANTINED");
+  const metric=(sample:FixtureMetric|null|undefined)=>{
+    if(!sample||!visible(sample.clocks,cutoffMs))return {state:"UNAVAILABLE",value:null,receiptMs:null} as const;
+    // Presentation age against fixture cutoff only. Genuine feed thresholds require acceptance.
+    const state=cutoffMs-sample.clocks.receiptMs>10*60000?"STALE":"SYNTHETIC";
+    return {state,value:state==="STALE"?null:sample.value,receiptMs:sample.clocks.receiptMs} as const;
+  };
   return {context,cutoffMs,candles:candlesVisible,events,quarantined,
+    market:{openInterest:metric(market?.openInterest),depth:metric(market?.depth)},
     fixtureLatestReceipt,qualifiedFreshness:"UNAVAILABLE" as const};
 }
 
@@ -132,4 +141,8 @@ export function internalPreviews(view:NonNullable<ReturnType<typeof assembleTerm
     ...view.quarantined.map(row=>({id:"quality:"+row.id,message:"Synthetic data-quality interruption · "+(row.reason??"Quarantined")})),
     {id:"scenario:"+view.context.contractId+":"+scenario,message:"Synthetic position-state preview · "+scenario},
   ] as const;
+}
+
+export function frameHistory(candles:readonly CandleEnvelope[],frame:Frame){
+  return candles.filter(row=>row.frame===frame).sort((a,b)=>a.startMs-b.startMs);
 }

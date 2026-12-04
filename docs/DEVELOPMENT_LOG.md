@@ -123,3 +123,9 @@ Existing app/storage-intelligence/page.tsx and app/api/vault/storage-intelligenc
 - Froze the independently reviewed synthetic Product baseline at `92dd6585e52cb1d745894fc0290ead38b48035b3`.
 - The header and Lab now reflect QRI-005A v0.1.1-review acceptance for tested synthetic corrections. Scientific qualification, genuine-data enrollment and predictive activation remain pending.
 - Added the provisional eleven-item Product capability crosswalk. Authoritative FDR v1.1 and the joint PE/DE/QR contract remain release dependencies.
+
+## 2026-12-04 IST — PE Integrated Development Sprint 001
+
+- Branched from the published Sprint 003 status revision. Expanded the integrated terminal with contract-specific multi-timeframe candles, inspected OHLC/volume, independent OI and depth receipts, and navigation to Radar, Guardian, Paper Navigator and Strategy Lab.
+- Added a runtime isolation profile that allows only the synthetic desk and local research views after owner authentication. Preserved the existing Dashboard and working legacy modules in the normal application profile.
+- Kept qualified freshness unavailable, retained the read-only fixture ledger and left numeric risk rules and actionable outputs gated. The local-data checklist records the remaining DE, PE and QR integration steps.

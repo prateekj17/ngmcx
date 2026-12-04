@@ -2,7 +2,7 @@ import {frames,type CandleEnvelope,type ContractContext,type LedgerEvent,type Ob
   type SourceLineage,type SyntheticResearchAdapter,type FeatureEnvelope,type IntentEnvelope,type ExecutionEnvelope} from "./research-terminal";
 
 const open=Date.parse("2026-12-03T09:00:00+05:30");
-export const previewCutoff=open+66*60000;
+export const previewCutoff=open+186*60000;
 const catalog:ContractContext[]=(["NATURALGAS","NATGASMINI"] as const).flatMap((product,p)=>
   ["2026-12-28","2027-01-25"].map((expiry,e)=>({
     version:"synthetic-contract.v1",contractId:`fixture:${product}:${expiry}`,instrument:`fixture-MCX-${p*2+e+1}`,
@@ -20,22 +20,32 @@ export const terminalFixture:SyntheticResearchAdapter={
     const lineage=(ids:readonly string[]):SourceLineage=>({
       adapterVersion:"terminal.mock.v1",calendarVersion:"fixture-session.v1",fixtureId:context.contractId,contributorIds:ids,
     });
-    const candles=frames.map((frame):CandleEnvelope=>{
-      const endMs=open+60*60000;
-      const id=`bar-${index}-${frame}`;
-      const state=index===1&&frame===15?"MISSING":index===2&&frame===60?"UNRESOLVED":
+    const base=300+index*30;
+    const price=(minute:number)=>Math.round((base+Math.sin(minute/5)*1.8+minute*(index%2===0?0.041:-0.041))*10)/10;
+    const minutes=Array.from({length:180},(_,minute)=>({
+      open:price(minute),close:price(minute+1),
+      high:Math.max(price(minute),price(minute+1))+0.4,low:Math.min(price(minute),price(minute+1))-0.4,
+      volume:10+(minute*17+index*7)%37,
+    }));
+    // Frames derive from the same synthetic minute path, while final slots exercise the reviewed quality states.
+    const candles=frames.flatMap(frame=>Array.from({length:minutes.length/frame},(_,slot):CandleEnvelope=>{
+      const offset=slot*frame;
+      const endMs=open+(offset+frame)*60000;
+      const id=`bar-${index}-${frame}-${slot}`;
+      const finalSlot=offset+frame===minutes.length;
+      const state=!finalSlot?"COMPLETE":index===1&&frame===15?"MISSING":index===2&&frame===60?"UNRESOLVED":
         index===3&&frame===5?"INVALID":"COMPLETE";
-      const shell={schema:"canonical-candle.mock.v1" as const,context,id,frame,startMs:endMs-frame*60000,endMs};
+      const shell={schema:"canonical-candle.mock.v1" as const,context,id,frame,startMs:open+offset*60000,endMs};
       if(state!=="COMPLETE")return {...shell,lineage:lineage([]),state,revision:state==="UNRESOLVED"?"CONFLICT":"NONE"};
       const clocks={eventMs:endMs,availableMs:endMs+1,receiptMs:endMs+2};
       const inputId="input-"+id;
       observations.push({schema:"de-observation.mock.v1",context,lineage:lineage([inputId]),id:inputId,clocks,status:"FIXTURE_ACCEPTED"});
-      const base=300+index*30;
-      const close=base+(index%2===0?frame/10:-frame/10);
+      const group=minutes.slice(offset,offset+frame);
       return {...shell,lineage:lineage([inputId]),state,revision:"FIXED_FIXTURE",clocks,
-        ohlcv:{open:base.toFixed(1),high:(Math.max(base,close)+1).toFixed(1),low:(Math.min(base,close)-1).toFixed(1),
-          close:close.toFixed(1),volume:String(frame*10)}};
-    });
+        ohlcv:{open:group[0].open.toFixed(1),high:Math.max(...group.map(row=>row.high)).toFixed(1),
+          low:Math.min(...group.map(row=>row.low)).toFixed(1),close:group.at(-1)!.close.toFixed(1),
+          volume:String(group.reduce((sum,row)=>sum+row.volume,0))}};
+    }));
     const rejectionId="quarantine-"+index;
     const rejectedAt=previewCutoff-60000;
     observations.push({schema:"de-observation.mock.v1",context,lineage:lineage([rejectionId]),id:rejectionId,
@@ -60,6 +70,14 @@ export const terminalFixture:SyntheticResearchAdapter={
       ledger.push({schema:"research-ledger.mock.v1",context,lineage:common.lineage,id:"log-correction",
         recordedMs:cutoffMs+3,event:{type:"CORRECTION",supersedes:"log-example-execution",reason:"Fixture execution evidence withdrawn"}});
     }
-    return {observations,candles,ledger};
+    const receivedMs=previewCutoff-30000;
+    const sample=(value: string, receiptMs=receivedMs)=>({
+      value,clocks:{eventMs:receiptMs-2,availableMs:receiptMs-1,receiptMs},
+    });
+    return {observations,candles,ledger,market:{
+      openInterest:index===2?null:sample(String(1400+index*130),index===1?receivedMs-12*60000:receivedMs),
+      depth:index===0||index===2?sample(`${(price(180)-0.1).toFixed(1)} × 18 bid / ${(price(180)+0.1).toFixed(1)} × 21 ask`,
+        index===2?receivedMs-12*60000:receivedMs):null,
+    }};
   },
 };

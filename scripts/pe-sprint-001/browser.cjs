@@ -3,7 +3,11 @@ const {spawn}=require("node:child_process");
 const {mkdirSync,writeFileSync}=require("node:fs");
 const {join}=require("node:path");
 const {chromium}=require("playwright");
-const chromiumBundle=require("@sparticuz/chromium").default;
+async function launchBrowser(){
+  if(process.env.CHROMIUM_PATH)return chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:["--no-sandbox"]});
+  const bundle=require("@sparticuz/chromium").default;
+  return chromium.launch({executablePath:await bundle.executablePath(),args:bundle.args});
+}
 const password="local-paper-preview-fixture-only";
 const authorization="Basic "+Buffer.from("owner:"+password).toString("base64");
 const port=49361;
@@ -48,7 +52,7 @@ function check(id,expected,actual){
     const owner=await fetch(url+"/navigator",{headers:{authorization}});
     check("owner admitted",200,owner.status);
     check("private no-store","private, no-store",owner.headers.get("cache-control"));
-    browser=await chromium.launch({executablePath:await chromiumBundle.executablePath(),args:chromiumBundle.args});
+    browser=await launchBrowser();
     for(const width of [1440,375]){
       const context=await browser.newContext({viewport:{width,height:960},extraHTTPHeaders:{authorization}});
       const external=[];
@@ -141,8 +145,10 @@ function check(id,expected,actual){
       await page.screenshot({path:join(output,`scientific-readiness-${width}.png`),fullPage:true});
       await page.goto(url+"/integrated-research");
       await page.getByRole("heading",{name:"Integrated Research Terminal"}).waitFor();
-      check(`header reflects synthetic corrective acceptance ${width}`,1,
-        await page.getByText("Synthetic fixture · QRI-005A corrective scope accepted",{exact:true}).count());
+      check(`header identifies synthetic UAT ${width}`,1,
+        await page.getByText("Synthetic UAT · December 2026 and January 2027 MCX fixtures",{exact:true}).count());
+      check(`Lab reflects synthetic corrective acceptance ${width}`,1,
+        await page.getByText("QRI-005A v0.1.1-review · PASS for the tested synthetic corrective scope.",{exact:true}).count());
       check(`Lab keeps genuine qualification pending ${width}`,1,
         await page.getByText(/Independent scientific validation, genuine-data enrollment and predictive activation remain pending/).count());
       check(`integrated starts without expiry ${width}`,"",await page.getByLabel("Contract expiry").inputValue());
